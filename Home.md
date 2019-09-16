@@ -5,36 +5,6 @@ should have an understanding of the
 *VacuumWorld*environment and be comfortable beginning
 development of simple agent behaviours in Python.
 
-
-Tips, Tricks and Additional Options {#sec:tips}
-===================================
-
-*vacuumworld.run*
-------------------------------
-
-There are a number of additional arguments that can be passed when
-running vacuumworld to make your life easier.
-
--   *skip*: *True* will skip the initial
-    screen and take you directly to the main simulation screen. This
-    saves you having to click *start*! **default:**
-    *False*.
-
--   *play*: *True* will automatically start
-    the simulation on run. Must be used in conjunction with
-    *load*. **default:** *False*.
-
--   *load*: The name of file you wish to load. **default**:
-    *None*.
-
--   *speed*: `[0-1]` sets the simulation speed, 0 = slow, 1
-    = fast. **default:** 0.
-
-**Example:** [vacuumworld.run(MyMind(), skip=True, load='mygrid.vw',
-play=True)]{.sans-serif} will automatically start a saved configuration
-with the specified mind.\
-**IMPORTANT:** additional parameters will be ignored during marking.
-
 Python
 ======
 
