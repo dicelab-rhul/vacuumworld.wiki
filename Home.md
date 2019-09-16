@@ -11,8 +11,8 @@ Automated Decision Making {#cycle}
 Each actor in the environment is organised along the lines of the agent
 architecture described in [@Stefano2008], but simplified for the
 purposes of this course. Actors have a *body* to situate themselves in
-an environment and a *mind *that provides them with an autonomous
-decision-making capability. The *mind *runs in a cycle calling the
+an environment and a *mind *that provides them with an autonomous
+decision-making capability. The *mind *runs in a cycle calling the
 following methods:
 
 -   *revise*: The *revise* method changes the
@@ -39,13 +39,13 @@ At each environment cycle an agent agent will receive a set of
 perceptions. Each perception is received through one of the agents
 sensors. Perceptions are given to the *revise* method as an
 argument for processing in the agents mind. An agent can only see in a
-$2 \times 3$ area as indicated in figure
+`2 \times 3` area as indicated in figure
 [3](#fig:perceptiongrid){reference-type="ref"
 reference="fig:perceptiongrid"}. The perception API is outlined below.
 
-![Agents perceive a $2 \times 3$ or $3 \times 2$ area as indicated by
+![Agents perceive a `2 \times 3` or `3 \times 2` area as indicated by
 the grey locations. The origin of the grid is in the top left as
-indicated by $(0,0)$. The cardinal directions are given in the top
+indicated by `(0,0)`. The cardinal directions are given in the top
 right.[]{label="fig:perceptiongrid"}](figs/grid-2.png){#fig:perceptiongrid
 width="50%"}
 
@@ -177,34 +177,34 @@ change over time. There a number of *actions* available to
 a cleaning agent, each is described below:
 
 -   *move()*: The *move*
-    *action* moves an agent from one grid location to
+    *action* moves an agent from one grid location to
     another one step in the direction of the agents current orientation.
 
 -   *turn(direction)*: The *turn*
-    *action* turns an agent as specified by the parameter
+    *action* turns an agent as specified by the parameter
     *direction* - *direction.right* and
     *direction.left*.
 
 -   *clean()*: The *clean*
-    *action* cleans a compatible dirt. The
+    *action* cleans a compatible dirt. The
     *dirt*must be in the same *location*as the
     *agent*and be of the correct
     *colour*otherwise the *action*will have no
     effect.
 
 -   *idle()*: The *idle*
-    *action* makes no changes to the environment state - it
+    *action* makes no changes to the environment state - it
     is the do nothing *action*.
 
 -   *speak(content, \*recipients)*: The
-    *speak* *action* sends a
-    *message* to another *agent*. It requires
+    *speak* *action* sends a
+    *message* to another *agent*. It requires
     a set of recipient names and some content. If the set is empty the
     message will be **broadcasted** to all agents.
 
-An agent is able to send a single *message* (with 1 or more
+An agent is able to send a single *message* (with 1 or more
 recipient) per cycle, and perform single physical
-*action* per cycle. An example of the *do* and
+*action* per cycle. An example of the *do* and
 *speak* methods is given below:
 
 ```python
@@ -239,7 +239,7 @@ Install and Run *VacuumWorld*
 Install
 -------
 
-*VacuumWorld* requires Python $3.7+$ and a single
+*VacuumWorld* requires Python `3.7+` and a single
 dependency - *pystarworlds*. *pystarworlds* is
 a python based MAS develop platform developed here at RHUL by members of
 DiceLab, for details you can look at the [github
@@ -259,10 +259,10 @@ development is on going.
     -   *conda activate VacuumWorld*
 
     This will give you a fresh environment to work with and ensure you
-    are using Python $3.7+$. **Note:** you don't have to use conda to do
+    are using Python `3.7+`. **Note:** you don't have to use conda to do
     this.
 
-3.  *VacuumWorld* is installed using the pip command:
+3.  *VacuumWorld* is installed using the pip command:
 
     -   *pip install vacuumworld*
 
@@ -271,7 +271,7 @@ development is on going.
 Run
 ---
 
-To run *VacuumWorld* we must first create file that
+To run *VacuumWorld* we must first create file that
 contains the agent mind we want to use. The general structure of the
 file is outlined below:
 
@@ -304,10 +304,10 @@ green\_mind, orange\_mind)]{.sans-serif}.
 Interface
 =========
 
-After running *VacuumWorld* you will be presented the
+After running *VacuumWorld* you will be presented the
 following:
 
-!*[VacuumWorld* Main
+!*[VacuumWorld* Main
 Menu](figs/main_menu.png){width=".5\\textwidth"}
 
 [\[fig:main\_menu\]]{#fig:main_menu label="fig:main_menu"}
@@ -316,7 +316,7 @@ Press *Start* to continue to the simulation interface, see
 figure [4](#fig:ui){reference-type="ref" reference="fig:ui"} below. The
 simulation interface is described in detail in the subsequent sections.
 
-!*[VacuumWorld* Simulation
+!*[VacuumWorld* Simulation
 Interface[]{label="fig:ui"}](figs/ui.png){#fig:ui width=".5\\textwidth"}
 
 Agents, Dirts and Locations
@@ -340,8 +340,8 @@ Agents, Dirts and Locations
 -   Clicking on a *location* will select it.
 
 -   An *agent* can be move rotated by selecting its
-    *location* and pressing $\rightarrow$ or
-    *D* to rotate clockwise and $\leftarrow$ or
+    *location* and pressing `\rightarrow` or
+    *D* to rotate clockwise and `\leftarrow` or
     *A* to rotate anti-clockwise.
 
 Buttons
@@ -357,7 +357,7 @@ reference="sec:tips"} to see how to perform a quick load.
 
 [\[fig:my\_label\]]{#fig:my_label label="fig:my_label"}
 
- 
+ 
 
 ### Simulation Control
 
@@ -369,10 +369,10 @@ Additional Options and Information
 ----------------------------------
 
 -   The *size* slider can be used to change the size of the
-    grid, $3 \leq n \leq 13$.
+    grid, `3 \leq n \leq 13`.
 
 -   Hovering over a location will display its coordinate. **Remember**:
-    The origin $(0,0)$ is at the top left most location.
+    The origin `(0,0)` is at the top left most location.
 
 Teleoreactive Agents {#sec:teleoreactive}
 ====================
@@ -385,24 +385,24 @@ behaviours. A teleoreactive agent is a purely reactive agent, it uses a
 set of condition-action rules to make decisions.
 
 -   A TR program is a set of condition-action rules of the form
-    $$\begin{aligned}
+    ``\begin{aligned}
            & C_1   \rightarrow a_1 \\
            & C_2 \rightarrow a_2 \\ 
            & \ \ \ \ \ \ \ \  \vdots \\
            & C_k \rightarrow a_k \\
            & \top \rightarrow a_n
-        \end{aligned}$$
+        \end{aligned}``
 
--   $C_i$ is a set of conditions that must be satisfied before action
-    $a_i$ is selected for execution.
+-   `C_i` is a set of conditions that must be satisfied before action
+    `a_i` is selected for execution.
 
 -   Rules are partially ordered according to specificity; the most
     specific rule that succeeds selects the action to perform next.
 
--   If none of the $C_i$ hold, the default rule $\top \rightarrow a_n$
-    will always select the action $a_n$[^1].
+-   If none of the `C_i` hold, the default rule `\top \rightarrow a_n`
+    will always select the action `a_n`[^1].
 
--   An action $a_i$ may be atomic or may be a sub-goal.
+-   An action `a_i` may be atomic or may be a sub-goal.
 
 -   Goals and sub-goals correspond to evaluating sets of
     condition-action rules i.e. they are themselves a TR program.
@@ -419,10 +419,10 @@ programming languages. In our case, Python:
 -   Condition-action rules are represented by conditional and
     *return* statements.
 
--   The default rule $\top$ is represented by the `else` branch of an
+-   The default rule `\top` is represented by the `else` branch of an
     `if` statement, or by the `default` branch of a `switch` statement.
 
-For *VacuumWorld* we update our beliefs via the review
+For *VacuumWorld* we update our beliefs via the review
 method. An example of a TR agent is given below:
 
 ```python
@@ -473,7 +473,7 @@ running vacuumworld to make your life easier.
 -   *load*: The name of file you wish to load. **default**:
     *None*.
 
--   *speed*: $[0-1]$ sets the simulation speed, 0 = slow, 1
+-   *speed*: `[0-1]` sets the simulation speed, 0 = slow, 1
     = fast. **default:** 0.
 
 **Example:** [vacuumworld.run(MyMind(), skip=True, load='mygrid.vw',
@@ -506,11 +506,11 @@ Reporting Issues
 ================
 
 In the unlikely event that you encounter a bug with
-*VacuumWorld* we would be grateful if you would report this
+*VacuumWorld* we would be grateful if you would report this
 in the [git
 repository](https://github.com/dicelab-rhul/vacuumworld/issues) by
 creating a new issue, before doing so please ensure that it has not
 already been submitted! The repository is being monitored and we will
 work quickly to resolve any problems.
 
-[^1]: Recall that $\top$ is the *true* statement.
+[^1]: Recall that `\top` is the *true* statement.
