@@ -74,3 +74,5 @@ method. An example of a TR agent is given below:
 
 **Question:** Can you work out how this agent will behave? why not try
 it out and see if you are correct. Can you add sub-goals to the mix?
+
+[^1]: Recall that `\top` is the *true* statement.
