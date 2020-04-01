@@ -38,9 +38,7 @@ Each attribute of an `observation` is a `location`.
 -   `location.agent` the `agent` in the `location` (or `None` if no `agent` is present)
 -   `location.dirt` the `dirt` in the`location` (or `None` if no `dirt` is present)
 
-A location will be `None` if it is out of bounds (i.e. off grid). You should check this (e.g. `if location.forward: \...`) before accessing any fields to avoid exceptions. 
-
-**Q:** How could you find get the coordinates of the observing agent?
+A location will be `None` if it is out of bounds (i.e. off grid). You should check this (e.g. `if location.forward:`) before accessing any fields to avoid exceptions. 
 
 The coordinate `x` and `y` can be accessed using dot notation:
 -   `coordinate.x`
