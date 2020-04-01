@@ -1,7 +1,7 @@
 # The **Vacuum World** Environment
 
 <p align="justify">
-<b> Vacuum World </b> is a simulator for a specific grid environment. In this environment cleaning agents move around, clean up dirt and communicate with each other. The environment is a grid of n x m discrete locations, where `n, m >= 1`. For simplicity, in this course we will be looking at worlds where `n = m`, and `3 <= n <= 13`. The parameter `n` is referred to as the *grid size*. Each location is characterised by its coordinates, which consist of a pair of integers `(x, y)` with the origin `(0,0)` at the top-left corner. Think of the *x* coordinate as an identifier for columns and the *y* coordinate as an identifier for rows. Each grid location may contain an agent, a dirt or both. An example grid is given below:
+<b> Vacuum World </b> is a simulator for a specific grid environment. In this environment cleaning agents move around, clean up dirt and communicate with each other. The environment is a grid of [[images/eq/mxn.png]] discrete locations, where `n, m >= 1`. For simplicity, in this course we will be looking at worlds where `n = m`, and `3 <= n <= 13`. The parameter `n` is referred to as the *grid size*. Each location is characterised by its coordinates, which consist of a pair of integers `(x, y)` with the origin `(0,0)` at the top-left corner. Think of the *x* coordinate as an identifier for columns and the *y* coordinate as an identifier for rows. Each grid location may contain an agent, a dirt or both. An example grid is given below:
 </p>
 
 <div align="center">
@@ -22,7 +22,7 @@ A dirt is a passive object that is characterised by its colour - green or orange
 
 ### Cleaning Agents
 <p align="justify">
-Autonomous actors that are capable of performing <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/5)-Actions">actions</a> within the environment. An agent is characterised by its colour - *white*, *green* or *orange*. It is the job of agents to clean the grid of any dirt that may be present. Orange agents are able to clean only orange dirt, green agents, only green dirt, and white agents, both orange and green dirt. An agent can perform one physical action (e.g. *move*) and one communicative action (*speak*) per cycle.
+Autonomous actors that are capable of performing <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/5)-Actions">actions</a> within the environment. An agent is characterised by its colour - white, green or orange. It is the job of agents to clean the grid of any dirt that may be present. Orange agents are able to clean only orange dirt, green agents, only green dirt, and white agents, both orange and green dirt. An agent can perform one physical action (e.g. move) and one communicative action (speak) per cycle.
 </p>
 <div align="center">
 <img src=https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/locations/agent/green.png>
