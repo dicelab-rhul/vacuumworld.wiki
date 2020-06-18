@@ -44,12 +44,9 @@ from vacuumworld.vwc import action, direction
 
 class MyMind:
 
-    def do(self):
-        pass #return physical actions
+    def decide(self):
+        pass #return actions
         
-    def speak(self):
-        pass #return communicative actions
-    
     def revise(self, observation, messages):
         pass #belief revision
 
