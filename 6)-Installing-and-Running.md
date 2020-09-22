@@ -1,41 +1,67 @@
-# Install and Run *VacuumWorld*
+# Install and Run Vacuum World
 
 ## Install
 
-*VacuumWorld* requires Python *3.7+* and a single
-dependency - *pystarworlds*. *pystarworlds* is
+Vacuum World requires Python 3.7+ and two dependencies, `pillow` and `pystarworlds`. `pystarworlds` is
 a python based MAS develop platform developed here at RHUL by members of
 DiceLab, for details you can look at the [github
-repository](https://github.com/dicelab-rhul/pystarworlds/wiki), its
+repository](https://github.com/dicelab-rhul/pystarworlds/), its
 development is on going.
+ 
+-------------------------
 
-1.  **Recommended step:** Create a new virtual environment using
-    virtualenv.
+### Step 1 (Recommended): Create a Python virtual environment
 
-    -   install virtual
+#### Option 1: virtualenv 
 
-2.  **Recommended step:** Create a new virtual environment, using
-    [conda](https://www.anaconda.com/).
+Requires Python 3.7+ to be installed.
 
-    -   *conda create -n VacuumWorld python=3.7*
+First navigate to a directory where you want the virtual environment to be located.
 
-    -   *conda activate VacuumWorld*
+##### Windows
 
-    This will give you a fresh environment to work with and ensure you
-    are using Python *3.7+*. **Note:** you don't have to use conda to do
-    this.
+```
+python3 -m pip install virtualenv
+python3 -m venv vw
+./vw/Scripts/activate
+```
 
-3.  *VacuumWorld* is installed using the pip command:
+##### Linux / MacOS
 
-    -   *pip install vacuumworld*
+```
+python3 -m pip install virtualenv
+python3 -m venv vw
+source vw/bin/activate
+```
 
-    This command will also install *pystarworlds*.
+The virtual environment can be deactivated with `deactivate`.
 
-Run
+#### Option 2: Anaconda
+
+Install [Anaconda](https://docs.anaconda.com/anaconda/install/).
+```
+conda create -n vw python=3.7
+conda activate vw
+```
+
+The virtual environment can be deactivated with `deactivate`.
+
 ---
 
-To run *VacuumWorld* we must first create file that
-contains the agent mind we want to use. The general structure of the
+### Step 2: Install
+
+```
+pip install vacuumworld 
+```
+
+This command will also install the required dependencies.
+
+---
+
+## Run
+
+
+To run Vacuum World we must first create a Python file that contains the agent mind we want to use. The general structure of the
 file is outlined below:
 
 ```python
@@ -53,10 +79,7 @@ class MyMind:
 vacuumworld.run(MyMind())
 ```
 
-Running this file in an IDE (e.g. *spyder*,
-*vscode* or *pycharm*) or from command line
-using `python mymind.py` will start
-*VacuumWorld*. You will be presented with an interface
-which is described in detail in the next section. **Note:** minds for
-the different coloured agents can be given as: `run(white_mind,
-green_mind, orange_mind)`.
+Run this file in your chosen IDE or from the command line with `python mymind.py`. You will be presented with an interface
+which is described in detail in the next section. 
+
+**Note:** minds forthe different coloured agents can be given as: `vacuumworld.run(white_mind, green_mind, orange_mind)`, there are also some useful additional arguments which are discussed in further in later sections.
