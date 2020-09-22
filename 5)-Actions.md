@@ -45,7 +45,7 @@ Messages that are over the bandwidth 100 characters will be <b>trimmed to fit</b
 
 Some examples are given in the table below. For simplicity the bandwidth used in the examples below is 10 characters and show how different Python data types are being treated when put in the content of a message:
 
-|  **Original Message** |  ** Trimmed Message **  |
+|  Original Message |   Trimmed Message   |
 |-----------------------|-------------------------|
 | `[abcdefg, abcde]`       |  `[abcdefg]` |
 | `1.2345678910`           | `1.23456789` |
