@@ -45,7 +45,7 @@ The coordinate `x` and `y` can be accessed using dot notation:
 -   `coordinate.y`
 
 An agent can perceive other agents in the grid if they are within range. In the same way that you cannot read the thoughts of another person but can see what they are wearing, agents can only see the appearance of others. The appearance has the following attributes which can be accessed with dot notation.
--   `agent.name` the name of an `agent` it is unique identifier. Agents require the name of other agents if they wish to send messages to them.
+-   `agent.name` the name of an `agent` it is unique identifier. Agents require the name of other agents if they wish to send messages to them directly.
 -   `agent.colour` the `colour` of an `agent`. Remember this determines what kind of dirt the agent can clean.
 -   `agent.orientation` the `orientation` of an `agent` as a cardinal direction (`north`, `east`, `south`, `west`).
 
