@@ -1,7 +1,9 @@
 # Tips, Tricks and Additional Options
 
+## Running with `vacuumworld.run`
+
 There are a number of additional arguments that can be passed when
-running vacuumworld to make your life easier.
+running Vacuum World to make your life easier.
 
 -   `skip`: `True` will skip the initial screen and take you directly to the main simulation screen. This saves you having to click `start`! default: `False`.
 
