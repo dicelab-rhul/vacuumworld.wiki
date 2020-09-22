@@ -1,27 +1,26 @@
 # Interface
 
-After running *VacuumWorld* you will be presented the
+After running Vacuum World you will be presented the
 following:
 
 
 <div align="center">
-[[images/main_menu.png]]
+[[images/main_menu.png]] 
 </div>
 
-Press `Start` to continue to the simulation interface, see
-figure [4](#fig:ui){reference-type="ref" reference="fig:ui"} below. The
-simulation interface is described in detail in the subsequent sections.
+Press `Start` to continue to the simulation interface, see figure below. The simulation interface is described in detail in the subsequent sections.
 
-![*VacuumWorld* Simulation
-Interface[]{label="fig:ui"}](figs/ui.png){#fig:ui width=".5\\textwidth"}
+<div align="center">
+[[images/ui.png]] 
+</div>
 
 ## Agents, Dirts and Locations
 
--   `Agents` and `dirts` can be dragged with
+-   `agents` and `dirts` can be dragged with
     the mouse onto a `location`.
 
     -   A `location` can contain both an
-        `agent` an a `dirt`,
+        `agent` and a `dirt`,
         `dirt` will be placed behind the
         `agent`.
 
@@ -35,8 +34,8 @@ Interface[]{label="fig:ui"}](figs/ui.png){#fig:ui width=".5\\textwidth"}
 -   Clicking on a `location` will select it.
 
 -   An `agent` can be move rotated by selecting its
-    `location` and pressing `->` or
-    `D` to rotate clockwise and `<-` or
+    `location` and pressing `Left` or
+    `D` to rotate clockwise and `Right` or
     `A` to rotate anti-clockwise.
 
 ## Buttons
@@ -44,23 +43,71 @@ Interface[]{label="fig:ui"}](figs/ui.png){#fig:ui width=".5\\textwidth"}
 ### Save, Load
 
 To save a specific configuration, write the file name in the text box
-above the save and load buttons and press save. To load a previously
+above the save and load buttons and press save . To load a previously
 saved configuration, write the file name in the text box and and press
-load. See appendix [9](#sec:tips){reference-type="ref"
-reference="sec:tips"} to see how to perform a quick load.
+load. See appendix <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/A)-Tips">A</a> to see how to perform a quick load.
 
-[\[fig:my\_label\]]{#fig:my_label label="fig:my_label"}
+
+ <table style="width:100%">
+  <tr>
+    <th> Save </th>
+    <th>[[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/save.png]]</th>
+    <td> Save the current configuration (requires a file name to be specified). </td>
+  </tr>
+  <tr>
+    <th> Load </th>
+    <th>[[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/load.png]]</th>
+    <td> Load a previously saved configuration. </td>
+  </tr>
+</table> 
+
 
 ### Simulation Control
 
 Details of each button in the interface is given in figure
-[\[fig:buttons1\]](#fig:buttons1){reference-type="ref"
-reference="fig:buttons1"}.
+
+
+<table style="width:100%">
+  <tr>
+    <th> Play </th>
+    <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/play.png]] </th>
+    <td> Start the simulation. </td>
+  </tr>
+   <tr>
+    <th> Pause </th>
+    <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/pause.png]] </th>
+    <td> Pause the simulation. </td>
+  </tr>
+  <tr>
+    <th> Stop </th>
+    <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/stop.png]] </th>
+    <td> Stop the simulation. Stopping the simulation will reset all of the agents. </td>
+  </tr>
+  <tr>
+    <th> Speed </th>
+    <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/fast.png]] </th>
+    <td> Increase the simulation speed (will be reset when the simulation stops). </td>
+  </tr>
+  <tr>
+    <th> Reset </th>
+    <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/reset.png]] </th>
+    <td> Reset the configuration (remove any agents and dirts from the grid). </td>
+  </tr>
+  <tr>
+    <th> Difficulty </th>
+    <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/difficulty.png]] </th>
+    <td> Increases the cognitive capacity of the user agent. </td>
+  </tr>
+</table> 
 
 ## Additional Options and Information
 
 -   The `size` slider can be used to change the size of the
     grid, `3 <= n <= 13`.
 
--   Hovering over a location will display its coordinate. **Remember**:
+<div align="center">
+[[images/slider.png]]
+</div>
+
+-   Hovering over a location will display its coordinate in the bottom right. **Remember**:
     The origin `(0,0)` is at the top left most location.
