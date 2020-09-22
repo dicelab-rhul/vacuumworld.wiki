@@ -1,6 +1,6 @@
 # Actions
 
-Actions are events that cause the environment to evolve. Agents can attempt actions via their actuators. There a number of `actions` available to a cleaning agent, each is described below:
+Actions are events that cause the environment to evolve. Agents can attempt actions via their actuators. There are a number of `actions` available to a cleaning agent, each is described below:
 
 -   `move()`: The `move` `action` moves an agent from one adjacent location to another in the direction of the agents current orientation.
 -   `turn(direction)`: The `turn` `action` turns an agent as specified by the parameter `direction`. The direction may be one of `direction.right` and `direction.left`.
