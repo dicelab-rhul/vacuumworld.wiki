@@ -93,6 +93,11 @@ Details of each button in the interface is given in figure
     <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/reset.png]] </th>
     <td> Reset the configuration (remove any agents and dirts from the grid). </td>
   </tr>
+  <tr>
+    <th> Difficulty </th>
+    <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/difficulty.png]] </th>
+    <td> Increases the cognitive capacity of the user agent. </td>
+  </tr>
 </table> 
 
 ## Additional Options and Information
