@@ -3,10 +3,10 @@
 After running *VacuumWorld* you will be presented the
 following:
 
-![*VacuumWorld* Main
-Menu](figs/main_menu.png){width=".5\\textwidth"}
 
-[\[fig:main\_menu\]]{#fig:main_menu label="fig:main_menu"}
+<div align="center">
+[[images/main_menu.png]]
+</div>
 
 Press `Start` to continue to the simulation interface, see
 figure [4](#fig:ui){reference-type="ref" reference="fig:ui"} below. The
