@@ -8,7 +8,7 @@ Actions are events that cause the environment to evolve. Agents can attempt acti
 -   `idle()`: The `idle` `action` makes no changes to the environment state - it is the do nothing `action`. 
 -   `speak(content, *recipients)`: The `speak` `action` sends a `message` to another agent or group of agents. It requires a set of recipient names and some content. If the set is empty the message will be "broadcasted" to all agents.
 
-An agent is able to send a single `message` (with 1 or more recipient) per cycle, and perform single physical `action` per cycle. An example of the `decide` method is given below.
+An agent is able to send a single `message` (with 1 or more recipient) per cycle, and perform a single physical `action` per cycle. An example of the `decide` method is given below.
 
 ```python
 from vacuumworld.vwc import action, direction
