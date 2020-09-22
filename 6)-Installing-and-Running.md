@@ -82,4 +82,4 @@ vacuumworld.run(MyMind())
 Run this file in your chosen IDE or from the command line with `python mymind.py`. You will be presented with an interface
 which is described in detail in the next section. 
 
-**Note:** minds forthe different coloured agents can be given as: `vacuumworld.run(white_mind, green_mind, orange_mind)`, there are also some useful additional arguments which are discussed in further in later sections.
+**Note:** minds for the different coloured agents can be given as: `vacuumworld.run(white_mind, green_mind, orange_mind)`, there are also some useful additional arguments which are discussed in further in later sections.
