@@ -1,27 +1,20 @@
 # Tips, Tricks and Additional Options
 
-## `vacuumworld.run`
-
 There are a number of additional arguments that can be passed when
 running vacuumworld to make your life easier.
 
--   `skip`: `True` will skip the initial
-    screen and take you directly to the main simulation screen. This
-    saves you having to click `start`! **default:**
-    `False`.
+-   `skip`: `True` will skip the initial screen and take you directly to the main simulation screen. This saves you having to click `start`! default: `False`.
 
--   `play`: `True` will automatically start
-    the simulation on run. Must be used in conjunction with
-    `load`. **default:** `False`.
+-   `play`: `True` will automatically start the simulation on run. Must be used in conjunction with `load`. default: `False`.
 
--   `load`: The name of file you wish to load. **default**:
-    `None`.
+-   `load`: The name of file you wish to load. default: `None`.
 
--   `speed`: `[0-1]` sets the simulation speed, 0 = slow, 1
-    = fast. **default:** 0.
+-   `speed`: `[0-1]` sets the simulation speed, `0` = slow, `1` = fast. **default:** 0.
+
+-   `scale` : Scales the graphics window by a factor, this is useful if you have a 4k screen (currently a work around).
 
 **Example:** `vacuumworld.run(MyMind(), skip=True, load='mygrid.vw',
 play=True)` will automatically start a saved configuration
 with the specified mind.
 
-**IMPORTANT:** additional parameters will be ignored during marking.
+**IMPORTANT:** all additional parameters will be ignored during marking.
