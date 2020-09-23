@@ -41,17 +41,17 @@ def decide(self):
 ```
 This message will be sent to two agents `"A-2"` and `"A-3"`. You are left with the task of creating a suitable protocol for inter-agent communication.
 
-Messages that are over the bandwidth 100 characters will be <b>trimmed to fit</b>. `list` and `tuple` occupy _sum(w<sub>i</sub>) + n + 1_ characters in a message, where _n_ is the number of elements and _w<sub>i</sub>_ is the size of each word in the list. This is to account for the commas and brackets used, for example a list `[a,b,c]` is of size 7. Messages will be trimmed to fit greedily, whole elements will be removed from the end of a `list` or `tuple`, characters or digits will be removed from the end of `str`, `int`, `float`. 
+Messages that are over the bandwidth 100 characters will be <b>trimmed to fit</b>. `list` and `tuple` occupy _sum(w<sub>i</sub>) + n + 1_ characters in a message, where _n_ is the number of elements and _w<sub>i</sub>_ is the size of each word in the list. This is to account for the commas and brackets used, for example a list `[a,b,c]` is of size 7. Messages will be trimmed to fit greedily, whole elements will be removed from the end of a `list` or `tuple`, characters or digits will be removed from the end of `str`, `int`, `float`. Note that string quotes do not count towards the limit.
 
 Some examples are given in the table below. For simplicity the bandwidth used in the examples below is 10 characters and show how different Python data types are being treated when put in the content of a message:
 
-|  Original Message |   Trimmed Message   |
-|-----------------------|-------------------------|
-| `[abcdefg, abcde]`       |  `[abcdefg]` |
-| `1.2345678910`           | `1.23456789` |
-| `(123456789012345, abc)` | `1234567890` |
-| `(abc, 123456789012345)` | `abc`        | 
-
+|  Original Message |  Size | Trimmed Message   | Trimmed Size |
+|-------------------|-------|-------------------|---|
+| `[abcdefg, abcde]`       | 15 | `[abcdefg]`   | 9  |
+| `1.2345678910`           | 11 | `1.23456789`  | 10 | 
+| `(123456789012345, abc)` | 21 | `1234567890`  | 10 |
+| `(abc, 123456789012345)` | 21 | `(abc,)`      | 6  |
+  
 Although it is unlikely, that in Vacuum World you will need to send more than 100 characters in the content of messages, in general you should always check that your messages fit properly before it is sent. `vwc.size(message)` may be used to check the size of your messages before sending them. In any case, a warning will be printed in the console when trimming is triggered so that you are aware if your agent communication misbehaves.
 
 
