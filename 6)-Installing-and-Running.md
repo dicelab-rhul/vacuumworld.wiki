@@ -32,7 +32,7 @@ python3 -m venv vw
 Open a terminal.
 ```
 mkvirtualenv vw
-workon wv
+workon vw
 ```
 The virtual environment will be created in the default location (you probably know where, if you have `virtualenvwrapper` installed.
 The virtual environment can be deactivated with `deactivate`.
