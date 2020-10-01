@@ -33,6 +33,7 @@ python3 -m pip install virtualenv
 python3 -m venv vw
 source vw/bin/activate
 ```
+NOTE: if you get permission issues try: `python -m pip install virtualenv --user`.
 
 The virtual environment can be deactivated with `deactivate`.
 
