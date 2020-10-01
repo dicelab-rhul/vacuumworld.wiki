@@ -97,42 +97,20 @@ which is described in detail in the next section.
 
 **Note:** minds for the different coloured agents can be given as: `vacuumworld.run(white_mind, green_mind, orange_mind)`, there are also some useful additional arguments which are discussed in further in later sections.
 
-The following is an example of a program where every agent (irrespective of their colour) always performs a random action after storing the received observation and messages (overwriting the previous ones each cycle).
+The following is an example of a program where every agent (irrespective of their colour) always performs a random action after storing their most recent perceptions.
 ```python
-#!/usr/bin/env python3
-
+import random
 import vacuumworld
-
 from vacuumworld.vwc import action, direction
-from typing import Iterable, Callable
-from random import choice
 
-class MyMind():
-    def __init__(self) -> None:
-        super().__init__()
-        self.__choices: list = [ action.clean, action.move, action.turn ]
-        self.__latest_perception: dict = {"observation": None, "messages": None}
+class MyMind:
 
-    def __act(self) -> tuple:
-        next_action: Callable = choice(self.__choices)
+    def decide(self):
+        return [action.move(), action.turn(direction.left), action.turn(direction.right)][random.randint(0,2)]
+        
+    def revise(self, observation, messages):
+        self.observation = observation
+        self.messages = messages
 
-        if next_action == action.turn:
-            return next_action(choice([direction.left, direction.right]))
-        else:
-            return next_action()
-    
-    def decide(self) -> tuple:
-        # Just a random action.
-        return self.__act()
-    
-    def revise(self, observation: object, messages: Iterable) -> None:
-        # Belief revision here.
-        self.__latest_perception["observation"] = observation
-        self.__latest_perception["messages"] = messages
-
-        print(observation)
-        print(messages)
-    
-
-vacuumworld.run(white_mind=MyMind(), orange_mind=MyMind(), green_mind=MyMind())
+vacuumworld.run(MyMind())
 ```
