@@ -1,6 +1,6 @@
 # Python
 
-If you are a Python guru skip this section, otherwise we have provided some useful tips based on previous questions from students.
+If you are a Python 3 guru skip this section, otherwise we have provided some useful tips based on previous questions from students.
 
 The `*` operator
 ---------------
@@ -14,4 +14,4 @@ Looking at the signature of the speak action: `action.speak(message, *recipients
 
 **Remember:** passing no recipients will broadcast the message to all agents! e.g. `action.speak('hello')`
 
-**IMPORTANT:** If you are unfamiliar with Python - learn it! It is important for this course and you wont be able to complete the coursework without at least a basic understanding!
+**IMPORTANT:** If you are unfamiliar with Python 3 - learn it! It is important for this course and you wont be able to complete the coursework without at least a basic understanding!
