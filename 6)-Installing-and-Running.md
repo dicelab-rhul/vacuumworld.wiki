@@ -34,8 +34,8 @@ Open a terminal.
 mkvirtualenv vw
 workon vw
 ```
-The virtual environment will be created in the default location (you probably know where, if you have `virtualenvwrapper` installed.
-The virtual environment can be deactivated with `deactivate`.
+The virtual environment `vw` will be created in the default location (you probably know where, if you have `virtualenvwrapper` installed.
+Any active virtual environment can be deactivated with `deactivate`.
 
 ###### If you do not have `virtualenvwrapper` installed:
 
@@ -47,7 +47,7 @@ source vw/bin/activate
 ```
 NOTE: if you get permission issues try: `python -m pip install virtualenv --user`.
 
-The virtual environment can be deactivated with `deactivate`.
+Any active virtual environment can be deactivated with `deactivate`.
 
 #### Option 2: Anaconda
 
@@ -57,7 +57,7 @@ conda create -n vw python=3.7
 conda activate vw
 ```
 
-The virtual environment can be deactivated with `deactivate`.
+Any active virtual environment can be deactivated with `deactivate`.
 
 ---
 
