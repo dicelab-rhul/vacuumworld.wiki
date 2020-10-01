@@ -2,7 +2,7 @@
 
 ## Install
 
-Vacuum World requires Python 3.7+ and two dependencies, `pillow` and `pystarworlds`. `pystarworlds` is
+Vacuum World requires Python 3.7+ (3.8.x works as well) and two dependencies, `pillow` and `pystarworlds`. `pystarworlds` is
 a python based MAS develop platform developed here at RHUL by members of
 DiceLab, for details you can look at the [github
 repository](https://github.com/dicelab-rhul/pystarworlds/), its
@@ -14,12 +14,11 @@ development is on going.
 
 #### Option 1: virtualenv 
 
-Requires Python 3.7+ to be installed.
-
-First navigate to a directory where you want the virtual environment to be located.
+Requires Python 3.7+ to be installed, and some (very basic) familiarity with the command line interface.
 
 ##### Windows
 
+Open a terminal (either Powershell, or cmd.exe), and navigate to the directory where you want the virtual environment to be located.
 ```
 python3 -m pip install virtualenv
 python3 -m venv vw
@@ -28,6 +27,19 @@ python3 -m venv vw
 
 ##### Linux / MacOS
 
+###### If you already have `virtualenvwrapper` installed:
+
+Open a terminal.
+```
+mkvirtualenv vw
+workon wv
+```
+The virtual environment will be created in the default location (you probably know where, if you have `virtualenvwrapper` installed.
+The virtual environment can be deactivated with `deactivate`.
+
+###### If you do not have `virtualenvwrapper` installed:
+
+Open a terminal, and navigate to the directory where you want the virtual environment to be located.
 ```
 python3 -m pip install virtualenv
 python3 -m venv vw
