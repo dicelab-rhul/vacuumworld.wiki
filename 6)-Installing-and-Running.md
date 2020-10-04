@@ -19,6 +19,7 @@ Requires Python 3.7+ to be installed, and some (very basic) familiarity with the
 ##### Windows
 
 Open a terminal (either Powershell, or cmd.exe), and navigate to the directory where you want the virtual environment to be located.
+
 ```
 python3 -m pip install virtualenv
 python3 -m venv vw
@@ -27,19 +28,8 @@ python3 -m venv vw
 
 ##### Linux / MacOS
 
-###### If you already have `virtualenvwrapper` installed:
-
-Open a terminal.
-```
-mkvirtualenv vw
-workon vw
-```
-The virtual environment `vw` will be created in the default location (you probably know where, if you have `virtualenvwrapper` installed.
-Any active virtual environment can be deactivated with `deactivate`.
-
-###### If you do not have `virtualenvwrapper` installed:
-
 Open a terminal, and navigate to the directory where you want the virtual environment to be located.
+
 ```
 python3 -m pip install virtualenv
 python3 -m venv vw
