@@ -71,30 +71,29 @@ file is outlined below:
 import vacuumworld
 from vacuumworld.vwc import action, direction
 
-class MyMind:
-
+class MyMind():
     def decide(self):
         pass #return actions
         
     def revise(self, observation, messages):
         pass #belief revision
 
-vacuumworld.run(MyMind())
+vacuumworld.run(default_mind=MyMind())
 ```
 
 Run this file in your chosen IDE or from the command line with `python mymind.py`. You will be presented with an interface
-which is described in detail in the next section. 
+which is described in detail in [[the next section|7)-Interface]]. 
 
-**Note:** minds for the different coloured agents can be given as: `vacuumworld.run(white_mind, green_mind, orange_mind)`, there are also some useful additional arguments which are discussed in further in later sections.
+**Important note:** many arguments can be passed to `vacuumworld.run()`. The less important ones will be discussed in [[a later section|A)-Tips]] . On the other hand, four arguments are crucial: `default_mind`, `white_mind`, `green_mind`, and `orange_mind`. The first one (`default_mind`) has not a default value, and must always be passed, except for a specific condition highlighted below. The value assigned to `default_mind` represents the default mind that every agent will receive, unless a more specific mind overrides it for certain types of agents. Speaking of which, passing a non-NoneType value to `white_mind`, will override the default mind for white agents. A similar consideration can be made for the `green_mind` and `orange_mind` arguments. The only case when `default_mind` can be left unassigned is when `white_mind`, `green_mind`, and `orange_mind` are all assigned. In any other case, not assigning `default_mind` will trigger an error.
 
-The following is an example of a program where every agent (irrespective of their colour) always performs a random action after storing their most recent perceptions.
+The following is an example of a program where white agents always perform a random action, green agents always broadcast the same message, and orange agents always turn left. Also, each agent stores the latest observation and received messages, overwriting any previously stored values. Note that `default_mind` can be left unassigned only because all the coloured minds are assigned.
+
 ```python
 import random
 import vacuumworld
 from vacuumworld.vwc import action, direction
 
-class MyMind:
-
+class WhiteMind():
     def decide(self):
         return [action.move(), action.turn(direction.left), action.turn(direction.right)][random.randint(0,2)]
         
@@ -102,5 +101,49 @@ class MyMind:
         self.observation = observation
         self.messages = messages
 
-vacuumworld.run(MyMind())
+class GreenMind():
+    def decide(self):
+        return action.speak("I am a green agent.")
+
+    def revise(self, observation, messages):
+        self.observation = observation
+        self.messages = messages
+
+class OrangeMind():
+    def decide(self):
+        return action.turn(direction.left)
+
+    def revise(self, observation, messages):
+        self.observation = observation
+        self.messages = messages
+
+# default_mind can be left unassigned only because all the coloured minds are assigned.
+vacuumworld.run(white_mind=WhiteMind(), green_mind=GreenMind(), orange_mind=OrangeMind())
+```
+
+The following is an example of a program where white and green agents always turn right, and orange agents always turn left. Also, each agent stores the latest observation and received messages, overwriting any previously stored values. Note that the behaviour of white and green agents descends from `default_mind`, while the behaviour of orange agents derives from the fact that a different mind is assigned to `orange_mind`. Also, note that `default_mind` cannot be left unassigned, because not all the coloured minds are assigned.
+
+```python
+import random
+import vacuumworld
+from vacuumworld.vwc import action, direction
+
+class DefaultMind():
+    def decide(self):
+        return action.turn(direction.right)
+
+    def revise(self, observation, messages):
+        self.observation = observation
+        self.messages = messages
+
+class OrangeMind():
+    def decide(self):
+        return action.turn(direction.left)
+
+    def revise(self, observation, messages):
+        self.observation = observation
+        self.messages = messages
+
+# default_mind cannot be left unassigned, because not all the coloured minds are assigned.
+vacuumworld.run(default_mind=DefaultMind(), orange_mind=OrangeMind())
 ```
