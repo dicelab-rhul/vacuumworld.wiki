@@ -75,10 +75,15 @@ perception. An example `revise` method is given below:
 ```python
 from vacuumworld.vwc import colour, orientation
 
+# ...
+    # You need to discover your own ID via observation.center.agent.name
+    self.body_id = "Foobar"
+# ...
+
 def revise(self, observation, messages):
     for location in observation: #iterate over an observation
         if location.agent: #if there is an agent at a given location
-            print('Agent', self.ID, 'has met:', location.agent.ID) 
+            print("Agent {} has met: agent {}".format(self.body_id, location.agent.name)) 
             if location.agent.colour == colour.white:
                 pass # belief revision
     for message in messages: #iterate over 0 or more messages
