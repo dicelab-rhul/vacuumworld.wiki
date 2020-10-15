@@ -78,7 +78,7 @@ from vacuumworld.vwc import colour, orientation
 def revise(self, observation, messages):
     for location in observation: #iterate over an observation
         if location.agent: #if there is an agent at a given location
-            print('Agent', self.name, 'has met:', location.agent.name) 
+            print('Agent', self.ID, 'has met:', location.agent.ID) 
             if location.agent.colour == colour.white:
                 pass # belief revision
     for message in messages: #iterate over 0 or more messages
