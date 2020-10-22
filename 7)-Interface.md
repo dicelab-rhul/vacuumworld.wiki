@@ -8,7 +8,9 @@ following:
 [[images/main_menu.png]] 
 </div>
 
-Press `Start` to continue to the simulation interface, see figure below. The simulation interface is described in detail in the subsequent sections.
+* Press `Start` to continue to the simulation interface, see figure below. The simulation interface is described in detail in the subsequent sections.
+* Press `Guide` to open a link to the project's GitHub page in a new browser window.
+* Press `Exit` to close VacuumWorld.
 
 <div align="center">
 [[images/ui.png]] 
@@ -97,6 +99,11 @@ Details of each button in the interface is given in figure
     <th> Difficulty </th>
     <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/difficulty.png]] </th>
     <td> Increases the cognitive capacity of the user agent. </td>
+  </tr>
+  <tr>
+    <th> Guide </th>
+    <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/guide.png]] </th>
+    <td> Opens a link to the project's GitHub page in a new browser window. </td>
   </tr>
 </table> 
 
