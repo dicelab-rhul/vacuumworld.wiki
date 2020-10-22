@@ -5,7 +5,7 @@ following:
 
 
 <div align="center">
-[[images/main_menu.png]] 
+[[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/meta-imgs/main_menu.png]] 
 </div>
 
 * Press `Start` to continue to the simulation interface, see figure below. The simulation interface is described in detail in the subsequent sections.
@@ -13,7 +13,7 @@ following:
 * Press `Exit` to close VacuumWorld.
 
 <div align="center">
-[[images/ui.png]] 
+[[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/meta-imgs/ui.png]] 
 </div>
 
 ## Agents, Dirts and Locations
