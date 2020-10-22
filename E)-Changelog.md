@@ -11,7 +11,7 @@
 1. Fixed random crashes.
 2. Fixed the size slider.
 3. Fixed a bug with `time.sleep()` on macOS.
-4. Fixed a bug with __setattr__ on observers.
+4. Fixed a bug with `__setattr__` on observers.
 * Added tooltips to every button to explain what each of them is for.
 * Added a guide button (on the main window) and a [?] button (on the simuation window) that will open the project's GitHub page in a new browser tab.
 * Introduced a default_mind concept, as opposed to the white mind being the default one.
