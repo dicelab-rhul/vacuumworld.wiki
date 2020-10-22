@@ -5,7 +5,7 @@
 * Extended the slider size to match the collective width of the buttons (+ spaces) below it.
 
 
-# Version 4.1.8 (stable)
+# Version 4.1.8 (stable - now on PyPI)
 
 * Various bugfixes:
 1. Fixed random crashes.
