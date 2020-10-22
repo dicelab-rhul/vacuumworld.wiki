@@ -1,4 +1,11 @@
-# Version 4.1.8
+# Version 4.1.9 (work in progress)
+
+* Fixed a random crash with TK's `tag_lower`.
+* Added the `tooltips` boolean parameter to `vacuumworld.run()` to toggle ON or OFF the button tooltips (ON by default).
+* Extended the slider size to match the collective width of the buttons (+ spaces) below it.
+
+
+# Version 4.1.8 (stable)
 
 * Various bugfixes:
 1. Fixed random crashes.
@@ -16,10 +23,3 @@
 * Added explicit management of SIGINT and SIGTSTP (when available).
 * Improved the colour contrast on dark themes.
 * Centered the main menu and simulation windows.
-
-
-# Version 4.1.9 (work in progress)
-
-* Fixed a random crash with TK's `tag_lower`.
-* Added the `tooltips` boolean parameter to `vacuumworld.run()` to toggle ON or OFF the button tooltips (ON by default).
-* Extended the slider size to match the collective width of the buttons (+ spaces) below it.
