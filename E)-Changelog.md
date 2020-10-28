@@ -4,6 +4,7 @@ Work in progress: being developed on the [dev](https://github.com/dicelab-rhul/v
 
 ## Changes
 * Refactored and reorganised the code.
+* Removed obsoleted content.
 * Made the GUI run in a (pseudo)-different thread.
 * Implemented a cleaner exit. 
 * Fixed a random crash with TK's `tag_lower`.
