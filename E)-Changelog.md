@@ -1,12 +1,21 @@
-# Version 4.1.9 (work in progress)
+# Version 4.1.9
+## Status
+Work in progress: being developed on the [dev](https://github.com/dicelab-rhul/vacuumworld/tree/dev) branch, and incrementally merged into [master](https://github.com/dicelab-rhul/vacuumworld/tree/master) through [pull requests](https://github.com/dicelab-rhul/vacuumworld/pulls).
 
+## Changes
+* Refactored and reorganised the code.
+* Made the GUI run in a (pseudo)-different thread.
+* Implemented a cleaner exit. 
 * Fixed a random crash with TK's `tag_lower`.
 * Added the `tooltips` boolean parameter to `vacuumworld.run()` to toggle ON or OFF the button tooltips (ON by default).
 * Extended the slider size to match the collective width of the buttons (+ spaces) below it.
 
 
-# Version 4.1.8 (stable - now on PyPI)
+# Version 4.1.8 
+## Status
+Stable, available on [PyPI](https://pypi.org/project/vacuumworld/), and receiving hotfixes on the [coursework](https://github.com/dicelab-rhul/vacuumworld/tree/coursework) branch.
 
+## Changes
 * Various bugfixes:
 1. Fixed random crashes.
 2. Fixed the size slider.
