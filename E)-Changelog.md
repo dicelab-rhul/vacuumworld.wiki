@@ -10,6 +10,7 @@ Work in progress: being developed on the [dev](https://github.com/dicelab-rhul/v
 * Fixed a random crash with TK's `tag_lower`.
 * Added the `tooltips` boolean parameter to `vacuumworld.run()` to toggle ON or OFF the button tooltips (ON by default).
 * Extended the slider size to match the collective width of the buttons (+ spaces) below it.
+* Replaced pystarworlds with pystarworldsturbo.
 
 
 # Version 4.1.8 
