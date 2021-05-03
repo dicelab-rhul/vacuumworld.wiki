@@ -1,6 +1,11 @@
-# Version 4.1.9
+# Version 4.2.0
 ## Status
 Work in progress: being developed on the [dev](https://github.com/dicelab-rhul/vacuumworld/tree/dev) branch, and incrementally merged into [master](https://github.com/dicelab-rhul/vacuumworld/tree/master) through [pull requests](https://github.com/dicelab-rhul/vacuumworld/pulls).
+
+
+# Version 4.1.9
+## Status
+Available at https://github.com/dicelab-rhul/vacuumworld/tree/master.
 
 ## Changes
 * Complete overhaul of the project design, structure, and code.
