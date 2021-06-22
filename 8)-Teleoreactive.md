@@ -1,6 +1,6 @@
 # Teleoreactive Agents
 
-This sections briefly discusses the teleoreactivity [Nilsson1994](https://arxiv.org/pdf/cs/9401101.pdf) as a paradigm for developing decision making procedures. We encourage you to follow this paradigm when developing your own agents as it is quite straight forward to implement and can lead to very complex and adaptive behaviours. A teleoreactive agent is a purely reactive agent, it uses a set of condition-action rules to make decisions.
+This sections briefly discusses the teleoreactivity (see the [original paper](https://arxiv.org/pdf/cs/9401101.pdf)) as a paradigm for developing decision making procedures. We encourage you to follow this paradigm when developing your own agents as it is quite straight forward to implement and can lead to very complex and adaptive behaviours. A teleoreactive agent is a purely reactive agent, it uses a set of condition-action rules to make decisions.
 
 
 -   A TR program is a set of condition-action rules of the following form
