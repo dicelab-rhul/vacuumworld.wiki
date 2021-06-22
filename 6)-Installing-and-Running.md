@@ -60,13 +60,15 @@ Any active virtual environment can be deactivated with `deactivate`.
 
 ### Step 2: Install
 
-From a terminal, make sure that your virtualenv is active (if you created one).
+From a terminal, make sure that your virtualenv is active (if you created one), and navigate to the directory where you want VacuumWorld to be installed.
 
 ```
-pip install vacuumworld 
+git clone https://github.com/dicelab-rhul/vacuumworld.git
+cd vacuumworld
+pip install .
 ```
 
-This command will also install the required dependencies.
+The last command will also install the required dependencies.
 
 ---
 
