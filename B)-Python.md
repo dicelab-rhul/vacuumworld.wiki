@@ -2,22 +2,12 @@
 
 If you are a Python 3 guru skip this section, otherwise we have provided some useful tips based on previous questions from students.
 
-The `*` operator
----------------
+## Type hints
 
-Looking at the signature of the speak action: `action.speak(message, *recipients)` we spot the `*` operator.
-`*` means we can supply 0 or more arguments to our function. This can be done in one of two ways:
+Python is not a strictly typed language. While that allows for some flexibility, it can make difficult to track the type of a certain variable without running the program. Type hints are a system to keep track of the type of variables, class attributes, method parameters and return types, etc. Together with a good IDE and a static code analyser, type hints can be used to discover bugs before the program is run at all. For an introduction on type hints, read [the official doc](https://docs.python.org/3/library/typing.html). We strongly recommend to use type hints whenever possible in your code.
 
--   `action.speak('hello', name_1, name_2)`
+## Live debugging with IPython
 
--   `action.speak('hello', *[name_1, name_2])`
-
-**Remember:** passing no recipients will broadcast the message to all agents! e.g. `action.speak('hello')`
-
-**IMPORTANT:** If you are unfamiliar with Python 3 - learn it! It is important for this course and you wont be able to complete the coursework without at least a basic understanding!
-
-Live debugging with IPython
----------------
 For debugging purposes, it is sometimes convenient to be able to access the entire state of the program (e.g., to check the value of the local variables) at specific points of the code. It is possible to do so thanks to `IPython`.
 
 ```python
