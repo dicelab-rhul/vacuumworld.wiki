@@ -28,6 +28,17 @@ python3 -m venv vw
 
 ##### Linux / MacOS
 
+###### If you have `virtualenvwrapper` installed:
+
+Open a terminal.
+
+```
+mkvirtualenv vw
+workon vw
+```
+
+###### If you do not have `virtualenvwrapper` installed:
+
 Open a terminal, and navigate to the directory where you want the virtual environment to be located.
 
 ```
@@ -35,7 +46,7 @@ python3 -m pip install virtualenv
 python3 -m venv vw
 source vw/bin/activate
 ```
-NOTE: if you get permission issues try: `python -m pip install virtualenv --user`.
+NOTE: if you get permission issues try: `python3 -m pip install virtualenv --user`.
 
 Any active virtual environment can be deactivated with `deactivate`.
 
