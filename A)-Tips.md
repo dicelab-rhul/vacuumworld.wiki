@@ -30,21 +30,15 @@ Section [[6|6)-Installing-and-Running]] illustrates the relationship between `de
 The following is an example of smart subclassing. Note that, for convenience, the default mind has been used as a super class. The `DefaultMind`'s `revise()` method is inherited by `OrangeMind`.
 
 ```python
-import random
-import vacuumworld
-from vacuumworld.vwc import action, direction
+# ...
 
 class DefaultMind():
     def decide(self):
-        return action.turn(direction.right)
-
-    def revise(self, observation, messages):
-        self.observation = observation
-        self.messages = messages
+        return VWTurnAction(direction=Direction.right)
 
 class OrangeMind(DefaultMind):
     def decide(self):
-        return action.turn(direction.left)
+        return VWTurnAction(direction=Direction.left)
 
 # default_mind cannot be left unassigned, because not all the coloured minds are assigned.
 vacuumworld.run(default_mind=DefaultMind(), orange_mind=OrangeMind())
