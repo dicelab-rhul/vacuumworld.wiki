@@ -17,6 +17,8 @@ running Vacuum World to make your life easier.
 
 -   `tooltips` : `[True|False]` explicitly enables or disables the button tooltips (**enabled by default**).
 
+-   `gui` : `[True|False]` if `False`, runs VacuumWorld without the GUI. If `True`, or omitted, the regular GUI is used.
+
 **Example:** `vacuumworld.run(MyMind(), skip=True, load='mygrid.vw',
 play=True)` will automatically start a saved configuration
 with the specified mind.
