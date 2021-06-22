@@ -5,11 +5,12 @@ Work in progress: being developed on the [dev](https://github.com/dicelab-rhul/v
 ## Changes
 * Complete overhaul of the project design, structure, and code.
 * Removed obsoleted content.
-* Now the GUI runs in a (pseudo)-different thread (pseudo because ... Python).
-* Implemented a cleaner exit. 
+* Now the GUI runs in a separate Process.
+* Implemented a cleaner exit, and management of SIGINT (CTRL+C) and SIGTSTP (CTRL+Z). 
 * Fixed various crashes (e.g., a random crash with TK's `tag_lower`).
 * Added the `tooltips` boolean parameter to `vacuumworld.run()` to toggle ON or OFF the button tooltips (ON by default).
 * Extended the slider size to match the collective width of the buttons (+ spaces) below it.
+* Implemented a GUI-less mode of operation, and the related `gui` boolean parameter for `vacuumworld.run()`.
 * Replaced [pystarworlds](https://github.com/dicelab-rhul/pystarworlds) with [pystarworldsturbo](https://github.com/dicelab-rhul/pystarworldsturbo).
 * Replaced the old and obsoleted tests with new ones (W.I.P.) and moved the `tests` directory outside `vacuumworld`.
 
