@@ -33,27 +33,17 @@ programming languages. In our case, Python:
 
 -   The default rule is represented by the `else` branch of an `if` statement, or by the `default` branch of a `switch` statement.
 
-For Vacuum World we update our beliefs via the review method. An example of a simple TR agent is given below:
+For VacuumWorld we update our beliefs via the `revise` method. An example of a simple TR implementation of a `decide` method is given below:
 
 ```python
-    import vacuumworld
-    from vacuumworld.vwc import action, direction
-
-    class MyMind:
-
-        def decide(self):
-            if self.observation.forward and self.observation.forward.agent: # most specific
-                return action.turn(direction.left) #action a_1
-            elif self.observation.forward: # less specific 
-                return action.move() # action a_2
-            else: # default rule
-                return action.idle() # action a_3
-            
-        def revise(self, observation, messages):
-            self.observation = observation
-            # more belief revision
-
-    vacuumworld.run(MyMind())
+def decide(self):
+    # Most specific case.
+    if self.observation.forward and self.observation.forward.agent:
+        return VWTurnAction(direction=Direction.left) #action a_1
+    elif self.observation.forward: # less specific 
+        return VWMoveAction() # action a_2
+    else: # Default case.
+        return VWIdleAction() # action a_3
 ```
 
 **TASK:** Can you work out how this agent will behave? why not try
