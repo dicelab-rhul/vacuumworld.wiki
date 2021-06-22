@@ -16,26 +16,26 @@ following:
 [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/meta-imgs/ui.png]] 
 </div>
 
-## Agents, Dirts and Locations
+## Actors, Dirts, and Locations
 
--   `agents` and `dirts` can be dragged with
+-   `actor` and `dirts` can be dragged with
     the mouse onto a `location`.
 
     -   A `location` can contain both an
-        `agent` and a `dirt`,
+        `actor` (`agent` or `user`) and a `dirt`,
         `dirt` will be placed behind the
-        `agent`.
+        `actor`.
 
     -   Dragging onto an already filled `location` (e.g. an
-        `agent` onto another `agent`) will
-        replace the old `agent` (or `dirt`).
+        `actor` onto another `actor`) will
+        replace the old `actor`. Same for `dirts`.
 
--   `Agents` and `dirts` can be removed by
+-   `Actors` and `dirts` can be removed by
     double clicking on their `location`.
 
 -   Clicking on a `location` will select it.
 
--   An `agent` can be move rotated by selecting its
+-   An `actor` can be move rotated by selecting its
     `location` and pressing `Left` or
     `D` to rotate clockwise and `Right` or
     `A` to rotate anti-clockwise.
