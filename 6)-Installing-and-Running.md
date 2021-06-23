@@ -10,17 +10,7 @@ VacuumWorld requires `Python 3.8+` (`3.9.x` works as well).
 
 #### Option 1: `pip` and `virtualenv` 
 
-##### Windows
-
-Open a terminal (either Powershell, or cmd.exe), and navigate to the directory where you want the virtual environment to be located.
-
-```
-python3 -m pip install virtualenv
-python3 -m venv vw
-./vw/Scripts/activate
-```
-
-##### Linux / MacOS
+##### Linux / MacOS / *nix
 
 ###### If you have `virtualenvwrapper` installed:
 
@@ -55,6 +45,16 @@ conda activate vw
 Any active virtual environment can be deactivated with `deactivate`.
 
 ---
+
+##### Windows
+
+Open a terminal (either Powershell, or cmd.exe), and navigate to the directory where you want the virtual environment to be located.
+
+```
+python3 -m pip install virtualenv
+python3 -m venv vw
+./vw/Scripts/activate
+```
 
 ### Step 2: Install
 
