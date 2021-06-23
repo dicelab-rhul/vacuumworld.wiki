@@ -75,8 +75,7 @@ The last command will also install the required dependencies.
 ## Run
 
 
-To run Vacuum World we must first create a Python file that contains the agent mind we want to use. The general structure of the
-file is outlined below:
+To run Vacuum World we must first create a Python file that contains the agent mind we want to use. The general structure of the file is outlined below:
 
 ```python
 from vacuumworld import run
@@ -102,10 +101,10 @@ if __name__ == "__main__":
 ```
 
 <p align="justify">
-Run this file in your chosen IDE or from the command line with `python mymind.py` (assuming the file name is `mymind.py`). You will be presented with an interface which is described in detail in [[the next section|7)-Interface]].</p>
+Run this file in your chosen IDE or from the command line with <code>python mymind.py</code> (assuming the file name is <code>mymind.py</code>). You will be presented with an interface which is described in detail in [[the next section|7)-Interface]].</p>
 
 <p align="justify">
-**Important note:** many arguments can be passed to `run()`. The less important ones will be discussed in [[a later section|A)-Tips]] . On the other hand, four arguments are crucial: `default_mind`, `white_mind`, `green_mind`, and `orange_mind`. The first one (`default_mind`) has not a default value, and must always be passed, except for a specific scenario highlighted below. The value assigned to `default_mind` represents the default mind that every agent will receive, unless a more specific mind overrides it for certain types of agents. Speaking of which, passing a non-NoneType value to `white_mind`, will override the default mind for white agents. A similar consideration can be made for the `green_mind` and `orange_mind` arguments. The only case when `default_mind` can be left unassigned is when `white_mind`, `green_mind`, and `orange_mind` are all assigned. In any other case, not assigning `default_mind` will trigger an error.</p>
+**Important note:** many arguments can be passed to <code>run()</code>. The less important ones will be discussed in [[a later section|A)-Tips]] . On the other hand, four arguments are crucial: <code>default_mind</code>, <code>white_mind</code>, <code>green_mind</code>, and <code>orange_mind</code>. The first one (<code>default_mind</code>) has not a default value, and must always be passed, except for a specific scenario highlighted below. The value assigned to <code>default_mind</code> represents the default mind that every agent will receive, unless a more specific mind overrides it for certain types of agents. Speaking of which, passing a non-<code>NoneType</code> value to <code>white_mind</code>, will override the default mind for white agents. A similar consideration can be made for the <code>green_mind</code> and <code>orange_mind</code> arguments. The only case when `default_mind` can be left unassigned is when <code>white_mind</code>, <code>green_mind</code>, and <code>orange_mind</code> are all assigned. In any other case, not assigning <code>default_mind</code> will trigger an error.</p>
 
 <p align="justify">
 The following is an example of a program where white agents always perform a random action, green agents always broadcast the same message, and orange agents always turn left. Also, each agent stores the latest observation and received messages, overwriting any previously stored values. Note that `default_mind` can be left unassigned only because all the coloured minds are assigned.</p>
@@ -149,7 +148,7 @@ if __name__ == "__main__":
 ```
 
 <p align="justify">
-The following is an example of a program where white and green agents always turn right, and orange agents always turn left. Also, each agent stores the latest observation and received messages, overwriting any previously stored values. Note that the behaviour of white and green agents descends from `default_mind`, while the behaviour of orange agents derives from the fact that a different mind is assigned to `orange_mind`. Also, note that `default_mind` cannot be left unassigned, because not all the coloured minds are assigned.</p>
+The following is an example of a program where white and green agents always turn right, and orange agents always turn left. Also, each agent stores the latest observation and received messages, overwriting any previously stored values. Note that the behaviour of white and green agents descends from <code>default_mind</code>, while the behaviour of orange agents derives from the fact that a different mind is assigned to <code>orange_mind</code>. Also, note that <code>default_mind</code> cannot be left unassigned, because not all the coloured minds are assigned.</p>
 
 ```python
 from vacuumworld import run
