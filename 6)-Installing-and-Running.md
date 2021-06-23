@@ -2,15 +2,13 @@
 
 ## Install
 
-VacuumWorld requires Python 3.8+ (3.9.x works as well).
+VacuumWorld requires `Python 3.8+` (`3.9.x` works as well).
  
 -------------------------
 
-### Step 1 (Recommended): Create a Python virtual environment
+### Step 1: create a Python virtual environment
 
-#### Option 1: virtualenv 
-
-Requires Python 3.8+ to be installed, and some (very basic) familiarity with the command line interface.
+#### Option 1: `pip` and `virtualenv` 
 
 ##### Windows
 
@@ -60,7 +58,7 @@ Any active virtual environment can be deactivated with `deactivate`.
 
 ### Step 2: Install
 
-From a terminal, make sure that your virtualenv is active (if you created one), and navigate to the directory where you want VacuumWorld to be installed.
+From a terminal, make sure that your `virtualenv` is active, and navigate to the directory where you want VacuumWorld to be installed.
 
 ```
 git clone https://github.com/dicelab-rhul/vacuumworld.git
@@ -75,7 +73,7 @@ The last command will also install the required dependencies.
 ## Run
 
 
-To run Vacuum World we must first create a Python file that contains the agent mind we want to use. The general structure of the file is outlined below:
+To run VacuumWorld we must first create a Python file that contains the agent mind we want to use. The general structure of the file is outlined below:
 
 ```python
 from vacuumworld import run
