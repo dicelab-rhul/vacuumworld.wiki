@@ -4,7 +4,10 @@ If you are a Python 3 guru skip this section, otherwise we have provided some us
 
 ## Type hints
 
-Python is not a strictly typed language. While that allows for some flexibility, it can make difficult to track the type of a certain variable without running the program. Type hints are a system to keep track of the type of variables, class attributes, method parameters and return types, etc. Together with a good IDE and a static code analyser, type hints can be used to discover bugs before the program is run at all. For an introduction on type hints, read [the official doc](https://docs.python.org/3/library/typing.html). We strongly recommend to use type hints whenever possible in your code.
+<p align="justify">
+Python is not a strictly typed language. While that allows for some flexibility, it can make difficult to track the type of a certain variable without running the program. Type hints are a system to keep track of the type of variables, class attributes, method parameters and return types, etc. Together with a good IDE and a static code analyser, type hints can be used to discover bugs before the program is run at all.</p>
+
+For an introduction on type hints, read [the official doc](https://docs.python.org/3/library/typing.html). We strongly recommend to use type hints whenever possible in your code.
 
 ## Live debugging with IPython
 
@@ -30,7 +33,8 @@ def some_function():
     return s
 ```
 
-In the example above, `embed()` causes the execution to pause, and an interactive python shell to appear. From that shell, it is possible to enter python commands in the context of the current execution. One can read the value of certain variables, or even set new or existing variables for debugging purposes.
+<p align="justify">
+In the example above, <code>embed()</code> causes the execution to pause, and an interactive python shell to appear. From that shell, it is possible to enter python commands in the context of the current execution. One can read the value of certain variables, or even set new or existing variables for debugging purposes.</p>
 
 ```console
 test@test~$ python3 test.py
@@ -50,4 +54,5 @@ In [3]:
 
 ```
 
-To resume the execution, one just needs to input the `exit` command in the IPython shell. Another possible use case is to place `embed()` in a specific branch of an `if` statement, to check whether the correspondent code is reached. It is possible to place `embed()` in multiple places of the code for more debugging.
+<p align="justify">
+To resume the execution, one just needs to input the <code>exit</code> command in the IPython shell. Another possible use case is to place <code>embed()</code> in a specific branch of an <code>if</code> statement, to check whether the correspondent code is reached. It is possible to place <code>embed()</code> in multiple places of the code for more debugging.</p>
