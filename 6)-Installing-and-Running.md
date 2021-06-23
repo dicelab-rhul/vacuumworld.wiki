@@ -48,7 +48,7 @@ python3 -m venv vw
 
 Install [Anaconda](https://docs.anaconda.com/anaconda/install/).
 ```
-conda create -n vw python=3.7
+conda create -n vw python=3.9
 conda activate vw
 ```
 
