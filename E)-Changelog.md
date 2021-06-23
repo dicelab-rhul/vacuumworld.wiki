@@ -17,7 +17,7 @@ Work in progress: being developed on the [dev](https://github.com/dicelab-rhul/v
 
 # Version 4.1.8 
 ## Status
-Stable, available on [PyPI](https://pypi.org/project/vacuumworld/), and receiving hotfixes on the [coursework](https://github.com/dicelab-rhul/vacuumworld/tree/coursework) branch.
+Obsolete, available on [PyPI](https://pypi.org/project/vacuumworld/).
 
 ## Changes
 * Various bugfixes:
