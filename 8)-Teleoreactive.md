@@ -1,6 +1,8 @@
 # Teleoreactive Agents
 
-This sections briefly discusses the teleoreactivity (see the [original paper](https://arxiv.org/pdf/cs/9401101.pdf)) as a paradigm for developing decision making procedures. We encourage you to follow this paradigm when developing your own agents as it is quite straight forward to implement and can lead to very complex and adaptive behaviours. A teleoreactive agent is a purely reactive agent, it uses a set of condition-action rules to make decisions.
+
+<p align="justify">
+This sections briefly discusses the teleoreactivity (see the [original paper](https://arxiv.org/pdf/cs/9401101.pdf)) as a paradigm for developing decision making procedures. We encourage you to follow this paradigm when developing your own agents as it is quite straight forward to implement and can lead to very complex and adaptive behaviours. A teleoreactive agent is a purely reactive agent, it uses a set of condition-action rules to make decisions.</p>
 
 
 -   A TR program is a set of condition-action rules of the following form
@@ -24,8 +26,7 @@ This sections briefly discusses the teleoreactivity (see the [original paper](ht
 -   Goals/Rules may be evaluated asynchronously, allowing different
     actuators to attempt actions simultaneously (useful for robotics!).
 
-There is a straightforward interpretation of TR programs for most
-programming languages. In our case, Python:
+There is a straightforward interpretation of TR programs for most programming languages. In our case, Python:
 
 -   Goals are represented by methods. In our case the top level goal (TR program) is specified by `decide`,
 
