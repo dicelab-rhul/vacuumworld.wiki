@@ -34,6 +34,16 @@ NOTE: if you get permission issues try: `python3 -m pip install virtualenv --use
 
 Any active virtual environment can be deactivated with `deactivate`.
 
+##### Windows
+
+Open a terminal (either Powershell, or cmd.exe), and navigate to the directory where you want the virtual environment to be located.
+
+```
+python3 -m pip install virtualenv
+python3 -m venv vw
+./vw/Scripts/activate
+```
+
 #### Option 2: Anaconda
 
 Install [Anaconda](https://docs.anaconda.com/anaconda/install/).
@@ -45,16 +55,6 @@ conda activate vw
 Any active virtual environment can be deactivated with `deactivate`.
 
 ---
-
-##### Windows
-
-Open a terminal (either Powershell, or cmd.exe), and navigate to the directory where you want the virtual environment to be located.
-
-```
-python3 -m pip install virtualenv
-python3 -m venv vw
-./vw/Scripts/activate
-```
 
 ### Step 2: Install
 
