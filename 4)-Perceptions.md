@@ -1,19 +1,13 @@
 # Perceptions
 
 <p align="justify">
-At each environment cycle an agent agent will receive a set of
-perceptions. Each perception is received through one of the agents
-sensors. Perceptions are given to the <code>revise</code> method as an
-argument for processing in the agents mind. An agent can only see in a
-<i> 2 x 3 </i> or <i> 3 x 2 </i> area as indicated in the figure below:
-</p>
+At each environment cycle an agent agent will receive a set of perceptions. Each perception is received through one of the agents sensors. Perceptions are given to the <code>revise</code> method as an argument for processing in the agents mind. An agent can only see in a <i> 2 x 3 </i> or <i> 3 x 2 </i> area as indicated in the figure below:</p>
 
 <div align="center">
 [[images/perception.png]]  
-<p>
-The area in which agents are able to perceive is indicated by the grey locations.
-</p>
+<p>The area in which agents are able to perceive is indicated by the grey locations.</p>
 </div>
+
 <p align="justify">
 An agents perceptions for the current cycle are provided as arguments to the <code>revise</code> method. Recall the method signature <code>revise(observation: Observation, messages: List[BccMessage])</code>. Attributes of each object will be useful to the agent for future decision making, the agent should create/update its beliefs by making use of information provided by its perceptions. The attributes of each perception can be accessed using <i>dot</i> notation, the perception API is outlined below (suppose an <code>Observation</code> named <code>observation</code>):
 </p>
@@ -25,7 +19,10 @@ An agents perceptions for the current cycle are provided as arguments to the <co
 -   `observation.forwardleft` the forward left `VWLocation`.
 -   `observation.forwardright` the forward right `VWLocation`.
 
-A `Direction` (`left`, `right`, `forward`, etc.) is always relative to the agents current `Orientation`. As an alternative to dot notation, the `Observation` object is iterable, i.e., iterating over it will yield each valid `VWLocation` (locations that are out of bounds will not appear). A simple example of iterating through an observation in Python:
+
+<p align="justify">
+A `Direction` (`left`, `right`, `forward`, etc.) is always relative to the agents current `Orientation`. As an alternative to dot notation, the `Observation` object is iterable, i.e., iterating over it will yield each valid `VWLocation` (locations that are out of bounds will not appear). A simple example of iterating through an observation in Python:</p>
+
 ```python
 def revise(self, observation, messages):
    for location in observation:
@@ -33,24 +30,33 @@ def revise(self, observation, messages):
    # or using dot notation
    observation.forward # update agents beliefs
 ```
+
 Each attribute of an `Observation` is a `VWLocation`. Suppose a `VWLocation` named `location`:
+
 -   `location.coordinate` the `Coord` (essentially a wrapper for a pair of (x,y) coordinates) of the `VWLocation`.
 -   `location.agent` the `VWActorAppearance` in the `VWLocation` (i.e., the appearance of the `VWActor` or `None` if no `VWActor` is present)
 -   `location.dirt` the `VWDirtAppearance` in the `VWLocation` (i.e., the appearance of the `Dirt` or `None` if no `Dirt` is present)
 
-In the context of VacuumWorld a `VWActor` is either a `VWCleaningAgent`, or a `VWUser`. A `VWLocation` will be `None` if it is out of bounds (i.e. off the grid, according to its `Coord`). You should check this (e.g. `if location.forward:`) before accessing any fields to avoid exceptions. 
+
+<p align="justify">
+In the context of VacuumWorld a `VWActor` is either a `VWCleaningAgent`, or a `VWUser`. A `VWLocation` will be `None` if it is out of bounds (i.e. off the grid, according to its `Coord`). You should check this (e.g. `if location.forward:`) before accessing any fields to avoid exceptions.</p>
 
 It is possible to access the `x` and `y` values from a `Coord` object using the dot notation. Suppose a `Coord` named `coordinate`:
+
 -   `coordinate.x`
 -   `coordinate.y`
 
-An agent can perceive other actors (agents or users) in the grid if they are within range (i.e., within the `Observation`). In the same way that you cannot read the thoughts of another person but can see what they are wearing, agents can only see the appearance of other actors. The `VWActorAppearance` has the following attributes which can be accessed with dot notation. Suppose a `VWActor` named `actor`:
+
+<p align="justify">
+An agent can perceive other actors (agents or users) in the grid if they are within range (i.e., within the `Observation`). In the same way that you cannot read the thoughts of another person but can see what they are wearing, agents can only see the appearance of other actors. The `VWActorAppearance` has the following attributes which can be accessed with dot notation. Suppose a `VWActor` named `actor`:</p>
+
 -   `actor.id` the unique identifier of an actor. Agents require the ID of other actors if they wish to send messages to them directly.
 -   `actor.name` the name of an actor.
 -   `actor.colour` the `Colour` of an actor. For a cleaning agent (i.e., `Colour.green`, `Colour.orange`, `Colour.white`), this determines what kind of dirt the agent can clean. A white agent can clean any dirt. Users, on the other hand, exhibit `Colour.user`.
 -   `actor.orientation` the `Orientation` of an actor as a cardinal direction (`north`, `east`, `south`, `west`).
 
 Similarly, agents can see the `VWDirtAppearance` of `Dirt`. Suppose a `Dirt` named `dirt`:
+
 -   `dirt.colour` the `Colour` of a `Dirt`. VacuumWorld only features dirts exhibiting `Colour.green` and `Colour.orange`.
 
 The fields in `Orientation` can also be accessed using dot notation. Suppose an `Orientation` named `orientation`:
@@ -59,13 +65,18 @@ The fields in `Orientation` can also be accessed using dot notation. Suppose an 
 -   `orientation.south`
 -   `orientation.west`
 
-Their meaning is self-explanatory. Just note that, while the `Direction` an actor is facing is relative to its `Orientation`, its `Orientation` is absolute.
 
-That is it for `Observation`. The next type of perception to discuss are messages (i.e., `BccMessage` objects). Messages can be sent by agents to one-another via `VWSpeakAction` and `VWBroadcastAction`. A list of the most recent messages received by the agent is provided to `revise`  as the `messages` argument. Messages have two attributes which can be accessed with dot notation. Suppose a `BccMessage` named `message`:
+<p align="justify">
+Their meaning is self-explanatory. Just note that, while the `Direction` an actor is facing is relative to its `Orientation`, its `Orientation` is absolute.</p>
+
+<p align="justify">
+That is it for `Observation`. The next type of perception to discuss are messages (i.e., `BccMessage` objects). Messages can be sent by agents to one-another via `VWSpeakAction` and `VWBroadcastAction`. A list of the most recent messages received by the agent is provided to `revise`  as the `messages` argument. Messages have two attributes which can be accessed with dot notation. Suppose a `BccMessage` named `message`:</p>
+
 -   `message.sender` the ID of the agent who sent the message.
 -   `message.content` the message content, which can be any of the following: `Union[int, float, str, list, tuple, dict]`.
 
-an agent may receive many messages in a single cycle but will only ever receive a single `Observation`. An example `revise` method is given below:
+<p align="justify">
+an agent may receive many messages in a single cycle but will only ever receive a single `Observation`. An example `revise` method is given below:</p>
 
 ```python
 # ...
