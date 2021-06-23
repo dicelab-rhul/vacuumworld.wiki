@@ -1,7 +1,7 @@
 # Actions
 
 <p align="justify">
-Actions are events that cause the environment to evolve. Agents can attempt actions via their actuators. There are a number of <code>actions</code> available to a cleaning agent, each is described below:
+Actions are events that cause the environment to evolve. Agents can attempt actions via their actuators. There are a number of <code>actions</code> available to a cleaning agent, each is described below:</p>
 
 -   `VWMoveAction`: it moves an agent from one adjacent location to another in the forward direction of the agent's current orientation. The action is impossible (and therefore will not be executed) if the `VWLocation` ahead is already occupied by another `VWActor` or does not exist (i.e., it is out-of-bounds).
 -   `VWTurnAction(direction: Direction)`: it turns an agent as specified by the parameter `direction`. Such `Direction` may be one of `Direction.right` and `Direction.left`.
@@ -10,7 +10,7 @@ Actions are events that cause the environment to evolve. Agents can attempt acti
 -   `VWSpeakAction(message: Union[int, float, str, list, tuple, dict], recipients: Iterable, sender_id: str)`: it sends a message to another agent or group of agents. It requires a set of recipient IDs and some content. If `recipients` contains no value, the message will be "broadcasted" to all agents.
 -   `VWBroadcastAction(message: Union[int, float, str, list, tuple, dict], sender_id: str)`: equivalent to a `VWSpeakAction` with an empty set of recipients.
 
-An agent is able to send a single `message` (with 1 or more recipient) per cycle (via `VWSpeakAction` or `VWBroadcastAction`), and perform a single physical `VWAction` (any other action) per cycle. An example of the `decide` method is given below.</p>
+An agent is able to send a single `message` (with 1 or more recipient) per cycle (via `VWSpeakAction` or `VWBroadcastAction`), and perform a single physical `VWAction` (any other action) per cycle. An example of the `decide` method is given below.
 
 ```python
 def decide(self) -> Union[VWAction, Tuple[VWAction]]:
