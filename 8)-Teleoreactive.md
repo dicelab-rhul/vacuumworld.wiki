@@ -32,7 +32,7 @@ There is a straightforward interpretation of TR programs for most programming la
 
 -   Condition-action rules are represented by conditional and return statements.
 
--   The default rule is represented by the `else` branch of an `if` statement, or by the `default` branch of a `switch` statement.
+-   The default rule is represented by the `else` branch of an `if` statement.
 
 For VacuumWorld we update our beliefs via the `revise` method. An example of a simple TR implementation of a `decide` method is given below:
 
