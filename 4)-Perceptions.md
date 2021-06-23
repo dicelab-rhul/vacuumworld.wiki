@@ -1,12 +1,14 @@
 # Perceptions
 
 <p align="justify">
-At each environment cycle an agent agent will receive a set of perceptions. Each perception is received through one of the agents sensors. Perceptions are given to the <code>revise</code> method as an argument for processing in the agents mind. An agent can only see in a <i> 2 x 3 </i> or <i> 3 x 2 </i> area as indicated in the figure below:</p>
+At each environment cycle an agent agent will receive a set of perceptions. Each perception is received through one of the agents sensors. Perceptions are given to the <code>revise</code> method as an argument for processing in the agents mind. An agent can only see at most in a <i> 2 x 3 </i> or <i> 3 x 2 </i> area as indicated in the figure below:</p>
 
 <div align="center">
 [[images/perception.png]]  
 <p>The area in which agents are able to perceive is indicated by the grey locations.</p>
 </div>
+
+**IMPORTANT**: do not assume the agent is always able to see in a 3x2 or 2x3 area! Think what happens when an agent is close to an edge or a corner of the environment.
 
 <p align="justify">
 An agents perceptions for the current cycle are provided as arguments to the <code>revise</code> method. Recall the method signature <code>revise(observation: Observation, messages: List[BccMessage])</code>. Attributes of each object will be useful to the agent for future decision making, the agent should create/update its beliefs by making use of information provided by its perceptions. The attributes of each perception can be accessed using <i>dot</i> notation, the perception API is outlined below (suppose an <code>Observation</code> named <code>observation</code>):
