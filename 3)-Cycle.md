@@ -13,7 +13,7 @@ The revise method changes the internal state of the mind, if applicable, given w
 
 
 ## Decide
-**Signature:** `decide(self) -> Union[VWAction, Tuple[VWAction]]:`
+**Signature:** `decide(self) -> Union[VWAction, Tuple[VWAction]]`
 <p align="justify">
 The decide method implements an agent's decision making ability. An agent may attempt one physical action and one communicative action per environment cycle. Section <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/8)-Teleoreactive"> 8 Teleoreactivity </a> provides details of a paradigm that you may choose to follow when writing the decide method. Section <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/5)-Actions"> 5 Actions </a> provides details on the actions that may be attempted by an agent.</p>
 
