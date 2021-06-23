@@ -18,7 +18,7 @@ A dirt is a passive object that is characterised by its colour - green or orange
 <img src=https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/locations/dirt/orange_dirt.png>
 </div>
 
-## Agents
+## Actors
 
 ### Cleaning Agents
 <p align="justify">
@@ -30,7 +30,7 @@ Autonomous actors that are capable of performing <a href="https://github.com/dic
 <img src=https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/locations/agent/white.png>
 </div>
 
-### User Agents
+### Users
 <p align="justify">
 Autonomous actors that move around the grid and instead of cleaning, make the grid dirty. A user may drop orange or green dirt on its current location.
 </p>
