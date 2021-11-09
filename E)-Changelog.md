@@ -1,6 +1,14 @@
-# Version 4.2.0
+# Version 4.2.1
 ## Status
 Work in progress: being developed on the [dev](https://github.com/dicelab-rhul/vacuumworld/tree/dev) branch, and incrementally merged into [master](https://github.com/dicelab-rhul/vacuumworld/tree/master) through [pull requests](https://github.com/dicelab-rhul/vacuumworld/pulls).
+
+## Changes
+* New version number.
+
+
+# Version 4.2.0
+## Status
+Available on the [stable](https://github.com/dicelab-rhul/vacuumworld/tree/stable) branch.
 
 ## Changes
 * Complete overhaul of the project design, structure, and code.
@@ -17,7 +25,7 @@ Work in progress: being developed on the [dev](https://github.com/dicelab-rhul/v
 
 # Version 4.1.8 
 ## Status
-Obsolete, available on [PyPI](https://pypi.org/project/vacuumworld/).
+**OBSOLETE**, available on [PyPI](https://pypi.org/project/vacuumworld/).
 
 ## Changes
 * Various bugfixes:
