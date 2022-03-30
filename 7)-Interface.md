@@ -115,4 +115,4 @@ Details of each button in the interface is given in figure
 </div>
 
 -   Hovering over a location will display its coordinate in the bottom right. **Remember**:
-    The origin `(0,0)` is at the top-left location.
+    The origin `(0,0)` is at the top-left location. The coordinate `x` increases eastwards, while the coordinate `y` increases southwards.
