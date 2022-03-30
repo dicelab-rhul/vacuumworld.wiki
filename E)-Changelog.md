@@ -3,12 +3,14 @@
 Work in progress: being developed on the [dev](https://github.com/dicelab-rhul/vacuumworld/tree/dev) branch, and incrementally merged into [master](https://github.com/dicelab-rhul/vacuumworld/tree/master) through [pull requests](https://github.com/dicelab-rhul/vacuumworld/pulls).
 
 ## Changes
-* New version number.
+* Explicit representation of the wall within a VWLocation.
+* New wall API.
+* Minor changes for better compatibility with Python3.10.
 
 
 # Version 4.2.1
 ## Status
-Available on the [stable](https://github.com/dicelab-rhul/vacuumworld/tree/stable) branch.
+**OBSOLETE**.
 
 ## Changes
 * Complete overhaul of the project design, structure, and code.
@@ -25,7 +27,7 @@ Available on the [stable](https://github.com/dicelab-rhul/vacuumworld/tree/stabl
 
 # Version 4.1.8 
 ## Status
-**OBSOLETE**, available on [PyPI](https://pypi.org/project/vacuumworld/).
+**OBSOLETE**.
 
 ## Changes
 * Various bugfixes:
