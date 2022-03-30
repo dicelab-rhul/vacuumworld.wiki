@@ -11,23 +11,23 @@ At each environment cycle an agent agent will receive a set of perceptions. Each
 **IMPORTANT**: do not assume the agent is always able to see in a 3x2 or 2x3 area! Think what happens when an agent is close to an edge or a corner of the environment.
 
 <p align="justify">
-An agents perceptions for the current cycle are provided as arguments to the <code>revise</code> method. Recall the method signature <code>revise(observation: Observation, messages: List[BccMessage])</code>. Attributes of each object will be useful to the agent for future decision making, the agent should create/update its beliefs by making use of information provided by its perceptions. The attributes of each perception can be accessed using <i>dot</i> notation, the perception API is outlined below (suppose an <code>Observation</code> named <code>observation</code>):
+An agents perceptions for the current cycle are provided as arguments to the <code>revise</code> method. Recall the method signature <code>revise(observation: Observation, messages: List[BccMessage])</code>. Attributes of each object will be useful to the agent for future decision making, the agent should create/update its beliefs by making use of information provided by its perceptions. The attributes of each perception can be accessed via getters using <i>dot</i> notation, the perception API is outlined below (suppose an <code>Observation</code> named <code>observation</code>):
 </p>
 
--   `observation.center` the center `VWLocation` (this location always contains the observing agent).
--   `observation.left` the left `VWLocation`.
--   `observation.right` the right `VWLocation`.
--   `observation.forward` the forward `VWLocation`.
--   `observation.forwardleft` the forward left `VWLocation`.
--   `observation.forwardright` the forward right `VWLocation`.
+-   `observation.get_center()` the center `VWLocation` (this location always contains the observing agent).
+-   `observation.get_left()` the left `VWLocation`.
+-   `observation.get_right()` the right `VWLocation`.
+-   `observation.get_forward()` the forward `VWLocation`.
+-   `observation.get_forwardleft()` the forward left `VWLocation`.
+-   `observation.get_forwardright()` the forward right `VWLocation`.
 
 
 <p align="justify">
 A <code>Direction</code> (<code>left</code>, <code>right</code>, <code>forward</code>, etc.) is always relative to the agents current <code>Orientation</code>. Each attribute of an <code>Observation</code> is a <code>VWLocation</code>. Suppose a <code>VWLocation</code> named <code>location</code>:</p>
 
--   `location.coordinate` the `Coord` (essentially a wrapper for a pair of (x,y) coordinates) of the `VWLocation`.
--   `location.agent` the `VWActorAppearance` in the `VWLocation` (i.e., the appearance of the `VWActor` or `None` if no `VWActor` is present)
--   `location.dirt` the `VWDirtAppearance` in the `VWLocation` (i.e., the appearance of the `Dirt` or `None` if no `Dirt` is present)
+-   `location.get_coord()` the `Coord` (essentially a wrapper for a pair of (x,y) coordinates) of the `VWLocation`.
+-   `location.get_actor_appearance()` the `VWActorAppearance` in the `VWLocation` (i.e., the appearance of the `VWActor` or `None` if no `VWActor` is present)
+-   `location.get_dirt_appearance()` the `VWDirtAppearance` in the `VWLocation` (i.e., the appearance of the `Dirt` or `None` if no `Dirt` is present)
 
 
 <p align="justify">
@@ -40,22 +40,21 @@ It is possible to access the `x` and `y` values from a `Coord` object using the 
 
 
 <p align="justify">
-An agent can perceive other actors (agents or users) in the grid if they are within range (i.e., within the <code>Observation</code>). In the same way that you cannot read the thoughts of another person but can see what they are wearing, agents can only see the appearance of other actors. The <code>VWActorAppearance</code> has the following attributes which can be accessed with dot notation. Suppose a <code>VWActor</code> named <code>actor</code>:</p>
+An agent can perceive other actors (agents or users) in the grid if they are within range (i.e., within the <code>Observation</code>). In the same way that you cannot read the thoughts of another person but can see what they are wearing, agents can only see the appearance of other actors. The <code>VWActorAppearance</code> has the certain important attributes that are accessible via getters. Suppose a <code>VWActor</code> named <code>actor</code>:</p>
 
--   `actor.id` the unique identifier of an actor. Agents require the ID of other actors if they wish to send messages to them directly.
--   `actor.name` the name of an actor.
--   `actor.colour` the `Colour` of an actor. For a cleaning agent (i.e., `Colour.green`, `Colour.orange`, `Colour.white`), this determines what kind of dirt the agent can clean. A white agent can clean any dirt. Users, on the other hand, exhibit `Colour.user`.
--   `actor.orientation` the `Orientation` of an actor as a cardinal direction (`north`, `east`, `south`, `west`).
+-   `actor.get_id()` the unique identifier of an actor. Agents require the ID of other actors if they wish to send messages to them directly.
+-   `actor.get_colour()` the `Colour` of an actor. For a cleaning agent (i.e., `Colour.green`, `Colour.orange`, `Colour.white`), this determines what kind of dirt the agent can clean. A white agent can clean any dirt. Users, on the other hand, exhibit `Colour.user`.
+-   `actor.get_orientation()` the `Orientation` of an actor as a cardinal direction (`north`, `east`, `south`, `west`).
 
 Similarly, agents can see the `VWDirtAppearance` of `Dirt`. Suppose a `Dirt` named `dirt`:
 
--   `dirt.colour` the `Colour` of a `Dirt`. VacuumWorld only features dirts exhibiting `Colour.green` and `Colour.orange`.
+-   `dirt.get_colour()` the `Colour` of a `Dirt`. VacuumWorld only features dirts exhibiting `Colour.green` and `Colour.orange`.
 
-The fields in `Orientation` can also be accessed using dot notation. Suppose an `Orientation` named `orientation`:
--   `orientation.north`
--   `orientation.east`
--   `orientation.south`
--   `orientation.west`
+The values in the `Orientation` enum can also be accessed (in orther to compare them with an Orientation object) using dot notation:
+-   `Orientation.north`
+-   `Orientation.east`
+-   `Orientation.south`
+-   `Orientation.west`
 
 
 <p align="justify">
@@ -64,8 +63,8 @@ Their meaning is self-explanatory. Just note that, while the <code>Direction</co
 <p align="justify">
 That is it for <code>Observation</code>. The next type of perception to discuss are messages (i.e., <code>BccMessage</code> objects). Messages can be sent by agents to one-another via <code>VWSpeakAction</code> and <code>VWBroadcastAction</code>. A list of the most recent messages received by the agent is provided to <code>revise</code>  as the <code>messages</code> parameter. Messages have two attributes which can be accessed with dot notation. Suppose a <code>BccMessage</code> named <code>message</code>:</p>
 
--   `message.sender` the ID of the agent who sent the message.
--   `message.content` the message content, which can be any of the following: `Union[int, float, str, list, tuple, dict]`.
+-   `message.get_sender_id()` the ID of the agent who sent the message.
+-   `message.get_content()` the message content, which can be any of the following: `Union[int, float, str, list, tuple, dict]`.
 
 <p align="justify">
 an agent may receive many messages in a single cycle but will only ever receive a single <code>Observation</code>. An example <code>revise</code> method is given below:</p>
@@ -75,17 +74,17 @@ an agent may receive many messages in a single cycle but will only ever receive 
 
 def revise(observation, messages):
     # You should probably do something with the observation.
-    print(observation.center)
-    print(observation.forward)
-    print(observation.left)
-    print(observation.right)
-    print(observation.forwardleft)
-    print(observation.forwardright)
+    print(observation.get_center())
+    print(observation.get_forward())
+    print(observation.get_left())
+    print(observation.get_right())
+    print(observation.get_forwardleft())
+    print(observation.get_forwardright())
 
     # You should probably do something with the messages.
     for message in messages:
-        print(message.sender)
-        print(message.content)
+        print(message.get_sender_id())
+        print(message.get_content())
 # ...
 ```
 
