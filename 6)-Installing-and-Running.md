@@ -2,32 +2,30 @@
 
 ## Install
 
-VacuumWorld requires `Python 3.8+` (`3.9.x` works as well).
+VacuumWorld requires `Python 3.9+` (`3.10.x` works as well) on a compatible GNU/Linux or Windows OS. Unfortunately, MacOS is not supported at the moment. The main reason is that `tkinter`, the python graphical library VacuumWorld is built on the top of, is known to be unstable on every modern version of MacOS.
  
 -------------------------
 
 ### Step 1: create a Python virtual environment
 
-#### Option 1: `pip` and `virtualenv` 
-
-##### Linux / MacOS / *nix
+##### GNU/Linux
 
 ###### If you have `virtualenvwrapper` installed:
 
 Open a terminal.
 
 ```
-mkvirtualenv vw
-workon vw
+mkvirtualenv vw4
+workon vw4
 ```
 
-###### If you do not have `virtualenvwrapper` installed:
+###### If you do not have `virtualenvwrapper` installed, and you do not wish to (or cannot) install it:
 
 Open a terminal, and navigate to the directory where you want the virtual environment to be located.
 
 ```
 python3 -m pip install virtualenv
-python3 -m venv vw
+python3 -m venv vw4
 source vw/bin/activate
 ```
 NOTE: if you get permission issues try: `python3 -m pip install virtualenv --user`.
@@ -43,17 +41,6 @@ python3 -m pip install virtualenv
 python3 -m venv vw
 ./vw/Scripts/activate
 ```
-
-#### Option 2: Anaconda
-
-Install [Anaconda](https://docs.anaconda.com/anaconda/install/).
-```
-conda create -n vw python=3.9
-conda activate vw
-```
-
-Any active virtual environment can be deactivated with `deactivate`.
-
 ---
 
 ### Step 2: Install
@@ -76,22 +63,27 @@ The last command will also install the required dependencies.
 To run VacuumWorld we must first create a Python file that contains the agent mind we want to use. The general structure of the file is outlined below:
 
 ```python
+from typing import Iterable, Tuple, Union
+
 from vacuumworld import run
 from vacuumworld.model.actor.actor_mind_surrogate import ActorMindSurrogate
 from vacuumworld.model.actions.idle_action import VWIdleAction
+from vacuumworld.model.actions.vwactions import VWAction
+from vacuumworld.common.observation import Observation
 
 class MyMind(ActorMindSurrogate):
     def __init__(self) -> None:
         super(MyMind, self).__init__()
-        # Add here all the class attributes you may need.
 
-    def revise(self, observation, messages) -> None:
-        # Do something with the observation and the messages.
-        print("Observation:", observation)
+        # Add here all the attributes you need/want.
+
+    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
+        # Do something with the observation and the messages. For instance:
+        print("Observation: {}".format(observation))
         print("Messages: {}".format([str(m) for m in messages]))
 
-    def decide(self):
-        # Return an action.
+    def decide(self) -> Union[VWAction, Tuple[VWAction]]:
+        # Return an action. For instance:
         return VWIdleAction()
 
 if __name__ == "__main__":
@@ -113,31 +105,33 @@ from vacuumworld.model.actor.actor_mind_surrogate import ActorMindSurrogate
 from vacuumworld.model.actions.move_action import VWMoveAction
 from vacuumworld.model.actions.turn_action import VWTurnAction
 from vacuumworld.model.actions.broadcast_action import VWBroadcastAction
+from vacuumworld.model.actions.vwactions import VWAction
 from vacuumworld.common.direction import Direction
+from vacuumworld.common.observation import Observation
 
 from random import randint
 
 class WhiteMind(ActorMindSurrogate):    
-    def decide(self):
+    def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         return [VWMoveAction(), VWTurnAction(direction=Direction.left), VWTurnAction(direction=Direction.right)][randint(0, 2)]
         
-    def revise(self, observation, messages):
-        self.observation = observation
-        self.messages = messages
+    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
+        self.__observation = observation
+        self.__messages = messages
 
 class GreenMind(ActorMindSurrogate):
-    def decide(self):
+    def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         return VWBroadcastAction(message="I am a green agent.")
         
-    def revise(self, observation, messages):
-        self.observation = observation
-        self.messages = messages
+    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
+        self.__observation = observation
+        self.__messages = messages
 
 class OrangeMind(ActorMindSurrogate):
-    def decide(self):
+    def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         return VWTurnAction(direction=Direction.left)
 
-    def revise(self, observation, messages):
+    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
         self.observation = observation
         self.messages = messages
 
@@ -149,26 +143,30 @@ if __name__ == "__main__":
 The following is an example of a program where white and green agents always turn right, and orange agents always turn left. Also, each agent stores the latest observation and received messages, overwriting any previously stored values. Note that the behaviour of white and green agents descends from <code>default_mind</code>, while the behaviour of orange agents derives from the fact that a different mind is assigned to <code>orange_mind</code>. Also, note that <code>default_mind</code> cannot be left unassigned, because not all the coloured minds are assigned.</p>
 
 ```python
+from typing import Iterable, Tuple, Union
+
 from vacuumworld import run
 from vacuumworld.model.actor.actor_mind_surrogate import ActorMindSurrogate
 from vacuumworld.model.actions.turn_action import VWTurnAction
+from vacuumworld.model.actions.vwactions import VWAction
 from vacuumworld.common.direction import Direction
+from vacuumworld.common.observation import Observation
 
 class DefaultMind(ActorMindSurrogate):
-    def decide(self):
+    def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         return VWTurnAction(direction=Direction.right)
 
-    def revise(self, observation, messages):
-        self.observation = observation
-        self.messages = messages
+    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
+        self.__observation = observation
+        self.__messages = messages
 
 class OrangeMind(ActorMindSurrogate):
-    def decide(self):
+    def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         return VWTurnAction(direction=Direction.left)
 
-    def revise(self, observation, messages):
-        self.observation = observation
-        self.messages = messages
+    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
+        self.__observation = observation
+        self.__messages = messages
 
 if __name__ == "__main__":
     # default_mind cannot be left unassigned, because not all the coloured minds are assigned.
