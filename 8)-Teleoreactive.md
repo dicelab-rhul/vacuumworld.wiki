@@ -37,11 +37,11 @@ There is a straightforward interpretation of TR programs for most programming la
 For VacuumWorld we update our beliefs via the `revise` method. An example of a simple TR implementation of a `decide` method is given below:
 
 ```python
-def decide(self):
+def decide(self) -> Union[VWAction, Tuple[VWAction]]:
     # Most specific case.
-    if self.observation.forward and self.observation.forward.agent:
+    if self.observation.get_forward() and self.observation.get_forward().get_actor_appearance():
         return VWTurnAction(direction=Direction.left) #action a_1
-    elif self.observation.forward: # less specific 
+    elif self.observation.get_forward(): # less specific 
         return VWMoveAction() # action a_2
     else: # Default case.
         return VWIdleAction() # action a_3
