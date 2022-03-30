@@ -19,7 +19,7 @@ An agents perceptions for the current cycle are provided as arguments to the <co
 -   `observation.get_forward()` an `Optional[VWLocation]` which is the forward `VWLocation`, if it exists, `None` otherwise.
 -   `observation.get_forwardleft()` an `Optional[VWLocation]` which is the forward-left `VWLocation`, if it exists, `None` otherwise.
 -   `observation.get_forwardright()` an `Optional[VWLocation]` which is the forward-right `VWLocation`, if it exists, `None` otherwise.
--   `observation.get_center()` the `Optional[VWLocation]` which is the `VWLocation` at the center of the observation, if it exists, `None` otherwise. In particular, this location always exists, and contains the appearance of the observing agent.
+-   `observation.get_center()` the `Optional[VWLocation]` which is the `VWLocation` at the center of the observation. Note that, despite the `Optional`, this location always exists (i.e., it is never `None`), and contains the appearance of the observing agent.
 
 
 <p align="justify">
