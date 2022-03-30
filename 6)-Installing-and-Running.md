@@ -71,6 +71,8 @@ from vacuumworld.model.actions.idle_action import VWIdleAction
 from vacuumworld.model.actions.vwactions import VWAction
 from vacuumworld.common.observation import Observation
 
+
+
 class MyMind(ActorMindSurrogate):
     def __init__(self) -> None:
         super(MyMind, self).__init__()
@@ -86,6 +88,7 @@ class MyMind(ActorMindSurrogate):
         # Return an action. For instance:
         return VWIdleAction()
 
+
 if __name__ == "__main__":
     run(default_mind=MyMind())
 ```
@@ -100,6 +103,9 @@ Run this file in your chosen IDE or from the command line with <code>python mymi
 The following is an example of a program where white agents always perform a random action, green agents always broadcast the same message, and orange agents always turn left. Also, each agent stores the latest observation and received messages, overwriting any previously stored values. Note that `default_mind` can be left unassigned only because all the coloured minds are assigned.</p>
 
 ```python
+from typing import Iterable, Tuple, Union
+from random import randint
+
 from vacuumworld import run
 from vacuumworld.model.actor.actor_mind_surrogate import ActorMindSurrogate
 from vacuumworld.model.actions.move_action import VWMoveAction
@@ -109,7 +115,7 @@ from vacuumworld.model.actions.vwactions import VWAction
 from vacuumworld.common.direction import Direction
 from vacuumworld.common.observation import Observation
 
-from random import randint
+
 
 class WhiteMind(ActorMindSurrogate):    
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
@@ -119,6 +125,7 @@ class WhiteMind(ActorMindSurrogate):
         self.__observation = observation
         self.__messages = messages
 
+
 class GreenMind(ActorMindSurrogate):
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         return VWBroadcastAction(message="I am a green agent.")
@@ -127,6 +134,7 @@ class GreenMind(ActorMindSurrogate):
         self.__observation = observation
         self.__messages = messages
 
+
 class OrangeMind(ActorMindSurrogate):
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         return VWTurnAction(direction=Direction.left)
@@ -134,6 +142,7 @@ class OrangeMind(ActorMindSurrogate):
     def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
         self.observation = observation
         self.messages = messages
+
 
 if __name__ == "__main__":
     run(green_mind=GreenMind(), orange_mind=OrangeMind(), white_mind=WhiteMind())
@@ -152,6 +161,8 @@ from vacuumworld.model.actions.vwactions import VWAction
 from vacuumworld.common.direction import Direction
 from vacuumworld.common.observation import Observation
 
+
+
 class DefaultMind(ActorMindSurrogate):
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         return VWTurnAction(direction=Direction.right)
@@ -160,6 +171,7 @@ class DefaultMind(ActorMindSurrogate):
         self.__observation = observation
         self.__messages = messages
 
+
 class OrangeMind(ActorMindSurrogate):
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         return VWTurnAction(direction=Direction.left)
@@ -167,6 +179,7 @@ class OrangeMind(ActorMindSurrogate):
     def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
         self.__observation = observation
         self.__messages = messages
+
 
 if __name__ == "__main__":
     # default_mind cannot be left unassigned, because not all the coloured minds are assigned.
