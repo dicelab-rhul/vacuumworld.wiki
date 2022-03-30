@@ -10,13 +10,15 @@ There are a number of additional arguments that can be passed when running Vacuu
 
 -   `load`: the name of file you wish to load. **default**: `None`.
 
--   `speed`: `[0-1]` sets the simulation speed, `0` = slow, `1` = fast. **default**: 0.
+-   `speed`: `0~1` sets the simulation speed, `0` = slow, `1` = fast. **default**: 0.
 
 -   `scale` : scales the graphics window by a factor (it should not be needed).
 
--   `tooltips` : `[True|False]` explicitly enables or disables the button tooltips (**enabled by default**).
+-   `tooltips` : `True|False` explicitly enables or disables the button tooltips (**enabled by default**).
 
--   `gui` : `[True|False]` if `False`, runs VacuumWorld without the GUI. If `True`, or omitted, the regular GUI is used.
+-   `gui` : `True|False` if `False`, runs VacuumWorld without the GUI. If `True`, or omitted, the regular GUI is used.
+
+-   `efforts`: Dict[str, int] overrides the default effort value(s) for one or more of the actions.
 
 **Example:** `vacuumworld.run(MyMind(), skip=True, load='mygrid.json', play=True)` will automatically start a saved configuration with the specified mind.
 
@@ -31,14 +33,17 @@ The following is an example of smart subclassing. Note that, for convenience, th
 ```python
 # ...
 
-class DefaultMind():
-    def decide(self):
+class DefaultMind(ActorMindSurrogate):
+    def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         return VWTurnAction(direction=Direction.right)
 
+    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
+        pass
+
 class OrangeMind(DefaultMind):
-    def decide(self):
+    def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         return VWTurnAction(direction=Direction.left)
 
 # default_mind cannot be left unassigned, because not all the coloured minds are assigned.
-vacuumworld.run(default_mind=DefaultMind(), orange_mind=OrangeMind())
+run(default_mind=DefaultMind(), orange_mind=OrangeMind())
 ```
