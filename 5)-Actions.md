@@ -16,8 +16,8 @@ An agent is able to send a single `message` (with 1 or more recipient) per cycle
 def decide(self) -> Union[VWAction, Tuple[VWAction]]:
     if self.should_clean: # A belief that the agent has.
         # One physical and one communicative action.
-        # One's ID needs to be discovered via perception.
-        return VWCleanAction(), VWBroadcastAction(message="Cleaning dirt!", sender=self.my_id)
+        # One's ID needs to be discovered via perception, and saved to an attribute such as `__my_id`.
+        return VWCleanAction(), VWBroadcastAction(message="Cleaning dirt!", sender=self.__my_id)
     elif self.should_move: # A belief that the agent has.
         return VWMoveAction()
     elif self.should_turn_left:
