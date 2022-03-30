@@ -18,7 +18,7 @@ There are a number of additional arguments that can be passed when running Vacuu
 
 -   `gui` : `True|False` if `False`, runs VacuumWorld without the GUI. If `True`, or omitted, the regular GUI is used.
 
--   `efforts`: Dict[str, int] overrides the default effort value(s) for one or more of the actions.
+-   `efforts`: `Dict[str, int]` overrides the default effort value(s) for one or more of the actions.
 
 **Example:** `vacuumworld.run(MyMind(), skip=True, load='mygrid.json', play=True)` will automatically start a saved configuration with the specified mind.
 
