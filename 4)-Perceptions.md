@@ -52,7 +52,7 @@ Similarly, agents can see the `VWDirtAppearance` of `Dirt`. Suppose a `Dirt` nam
 
 -   `dirt.get_colour()` the `Colour` of a `Dirt`. VacuumWorld only features dirts exhibiting `Colour.green` and `Colour.orange`.
 
-The values in the `Orientation` enum can also be accessed (in orther to compare them with an Orientation object) using dot notation:
+The values in the `Orientation` enum can also be accessed (in orther to compare them with an Orientation object) using the dot notation:
 -   `Orientation.north`
 -   `Orientation.east`
 -   `Orientation.south`
