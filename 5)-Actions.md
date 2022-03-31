@@ -38,7 +38,11 @@ An agent is able to send a single `BccMessage` (with 1 or more recipient) per cy
 
 ```python
 def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-    return VWSpeakAction(message="Location {} has been cleaned.".format(Coord(1,3)), recipients=["Agent1", "Agent2"])
+    # Assuming `self.__is_dirty()` is defined somewhere.
+    if self.__is_dirty(coord=Coord(1,3))
+        return VWSpeakAction(message="Location {} has {} dirt on it.".format(Coord(1,3), Colour.Orange), recipients=["Agent1", "Agent2"])
+    else:
+        return VWBroadcastAction(message="Hello World!")
 ```
 
 ## Code example combining physical and communicative actions
