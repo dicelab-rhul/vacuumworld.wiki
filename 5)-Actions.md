@@ -49,7 +49,7 @@ def decide(self) -> Union[VWAction, Tuple[VWAction]]:
     if self.__should_clean():
         # One physical and one communicative action at most.
         # One's ID needs to be discovered via perception, and saved to an attribute such as `__my_id`.
-        return VWCleanAction(), VWBroadcastAction(message="Cleaning dirt!", sender=self.__my_id)
+        return VWCleanAction(), VWBroadcastAction(message="Cleaning dirt!", sender_id=self.__my_id)
     # Assuming the method `__should_move()` is defined somewhere.
     elif self.__should_move():
         return VWMoveAction()
