@@ -33,7 +33,7 @@ A <code>Direction</code> (<code>left</code>, <code>right</code>, <code>forward</
 
 
 <p align="justify">
-In the context of VacuumWorld a <code>VWActorAppearance</code> is the appearance of either a <code>VWCleaningAgent</code>, or a <code>VWUser</code>. An <code>Optional[VWLocation]</code> return value means that it will be either a <code>VWLocation</code>, or <code>None</code>. In the context of an <code>Optional[VWLocation]</code> return value from the <code>Observation</code> API (e.g., <code>get_forward()</code>), such value is `None` in the case of a non-existent location that is out of bounds (i.e. off the grid, according to its <code>Coord</code>). You should always check that any <code>Optional[VWLocation]</code> is not `None` before accessing any fields, in order to avoid exceptions.</p>
+In the context of VacuumWorld a <code>VWActorAppearance</code> is the appearance of either a <code>VWCleaningAgent</code>, or a <code>VWUser</code>. An <code>Optional[VWLocation]</code> return value means that it will be either a <code>VWLocation</code>, or <code>None</code>. In the context of an <code>Optional[VWLocation]</code> return value from the <code>Observation</code> API (e.g., <code>get_forward()</code>), such value is <code>None</code> in the case of a non-existent location that is out of bounds (i.e. off the grid, according to its <code>Coord</code>). You should always check that any <code>Optional[VWLocation]</code> is not <code>None</code> before accessing any fields, in order to avoid exceptions.</p>
 
 It is possible to access the `x` and `y` values from a `Coord` object using the dot notation. Suppose a `Coord` named `coordinate`:
 
