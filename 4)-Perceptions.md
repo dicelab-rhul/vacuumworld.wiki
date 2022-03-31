@@ -4,7 +4,7 @@
 At each environment cycle an agent agent will receive a set of perceptions. Each perception is received through one of the agents sensors. Perceptions are given to the <code>revise</code> method as an argument for processing in the agents mind. An agent can only see at most in a <i> 2 x 3 </i> or <i> 3 x 2 </i> area as indicated in the figure below:</p>
 
 <div align="center">
-<img src="https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/meta-imgs/wiki.png"></img>
+<img src="https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/meta-imgs/grid_with_perception_range.png"></img>
 <p>The area in which agents are able to perceive is indicated by the grey locations.</p>
 </div>
 
