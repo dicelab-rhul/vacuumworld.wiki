@@ -1,6 +1,6 @@
 # Tips, Tricks and Additional Options
 
-## Running with `vacuumworld.run`
+## Additional arguments of `run()`
 
 There are a number of additional arguments that can be passed when running VacuumWorld to make your life easier.
 
@@ -20,13 +20,13 @@ There are a number of additional arguments that can be passed when running Vacuu
 
 -   `efforts`: `Dict[str, int]` overrides the default effort value(s) for one or more of the actions.
 
-**Example:** `vacuumworld.run(MyMind(), skip=True, load='mygrid.json', play=True)` will automatically start a saved configuration with the specified mind.
+**Example:** `run(default_mind=MyMind(), skip=True, load='mygrid.json', play=True)` will automatically start a saved configuration with the specified mind.
 
 **IMPORTANT:** all additional parameters will be ignored during marking.
 
 ## Using subclasses to better organise the agent minds
 
-Section [[6|6)-Installing-and-Running]] illustrates the relationship between `default_mind`, and the coloured minds in `vacuumworld.run()`. From a conceptual point of view, it is possible that the coloured minds share some common behaviours, while differing on more specific ones. It is possible to capture such idea with a configuration consisting of a super class containing the common behaviours, and subclasses specyfing the peculiar ones.
+Section [[6|6)-Installing-and-Running]] illustrates the relationship between `default_mind`, and the coloured minds in `run()`. From a conceptual point of view, it is possible that the coloured minds share some common behaviours, while differing on more specific ones. It is possible to capture such idea with a configuration consisting of a super class containing the common behaviours, and subclasses specyfing the peculiar ones.
 
 The following is an example of smart subclassing. Note that, for convenience, the default mind has been used as a super class. The `DefaultMind`'s `revise()` method is inherited by `OrangeMind`.
 
