@@ -1,4 +1,4 @@
-# The **VacuumWorld** Environment
+# The **VacuumWorld** Abstraction
 
 <p align="justify">
 <b> VacuumWorld </b> is a simulator for a specific grid environment. In this environment cleaning agents move around, clean up dirt and communicate with each other. The environment is a grid of <i> n x m </i> discrete locations, where <i> n, m >= 1 </i>. For simplicity, in this course we will be looking at worlds where <i> n = m </i>, and <i> 3 <= n <= 13 </i>. The parameter  <i>n</i> is referred to as the grid size. Each location is characterised by its coordinates, which consist of a pair of integers <i>(x,y) </i> with the origin <i>(0,0)</i> at the top-left corner. Think of the  <i>x</i> coordinate as an identifier for columns and the <i>y</i> coordinate as an identifier for rows. Each grid location may contain an agent, a dirt or both. An example grid is given below:
