@@ -12,6 +12,8 @@ Actions are events that cause the environment to evolve. Agents can attempt acti
 
 An agent is able to send a single `BccMessage` (with 1 or more recipient) per cycle (via `VWSpeakAction` or `VWBroadcastAction`), and perform a single physical `VWAction` (any other action) per cycle. An example of the `decide` method is given below.
 
+## Code example combining physical and communicative actions
+
 ```python
 def decide(self) -> Union[VWAction, Tuple[VWAction]]:
     # Assuming there is a `self.__should_clean` boolean attribute. Note that it is not there by default.
