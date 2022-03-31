@@ -38,7 +38,7 @@ An agent is able to send a single `BccMessage` (with 1 or more recipient) per cy
 
 ```python
 def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-    return VWSpeakAction(message="Hello World!", recipients=["Agent1", "Agent2"])
+    return VWSpeakAction(message="Location {} has been cleaned.".format(Coord(1,3)), recipients=["Agent1", "Agent2"])
 ```
 
 ## Code example combining physical and communicative actions
