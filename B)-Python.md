@@ -1,7 +1,4 @@
 # Python
-
-If you are a Python 3 guru skip this section, otherwise we have provided some useful tips based on previous questions from students.
-
 ## Type hints
 
 <p align="justify">
