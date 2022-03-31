@@ -40,13 +40,16 @@ For VacuumWorld we update our beliefs via the `revise` method. An example of a s
 
 ```python
 def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-    # Most specific case.
-    if self.observation.get_forward() and self.observation.get_forward().get_actor_appearance():
-        return VWTurnAction(direction=Direction.left) #action a_1
-    elif self.observation.get_forward(): # less specific 
-        return VWMoveAction() # action a_2
-    else: # Default case.
-        return VWIdleAction() # action a_3
+    # Assuming the observation is stored in `self.__observation`.
+    # Condition C_1.
+    if self.__observation.get_forward() and self.__observation.get_forward().get_actor_appearance():
+        return VWTurnAction(direction=Direction.left) # Action a_1.
+    # Condition C_2.
+    elif self.__observation.get_forward():
+        return VWMoveAction() # Action a_2.
+    # Default Condition T.
+    else:
+        return VWIdleAction() # Action a_3
 ```
 
 **TASK:** Can you work out how this agent will behave? Why not try it out and see if you are correct. Can you add sub-goals to the mix?
