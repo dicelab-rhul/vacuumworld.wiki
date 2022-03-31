@@ -9,8 +9,6 @@ Actions are events that cause the environment to evolve. Agents can attempt acti
 -   `VWTurnAction(direction: Direction)`: it turns an agent as specified by the parameter `direction`. Such `Direction` may be one of `Direction.right` and `Direction.left`.
 -   `VWCleanAction()`: it cleans a compatible dirt that currently resides at the agents location. A compatible dirt is one of correct `Colour` (orange for orange agents, green for green agents and both orange and green for white agents). The action is impossible (and, therefore, will ot be executed) if there is no dirt on the agent's `VWLocation` or if the dirt is not compatible.
 -   `VWIdleAction()`: it makes no changes to the environment state - it is the do-nothing action. 
--   `VWSpeakAction(message: Union[int, float, str, list, tuple, dict], recipients: Iterable, sender_id: str)`: it sends a `BccMessage` wrapping the content of `message` to another agent or group of agents. It requires a set of recipient IDs and some content. If `recipients` contains no value, the message will be "broadcasted" to all agents.
--   `VWBroadcastAction(message: Union[int, float, str, list, tuple, dict], sender_id: str)`: equivalent to a `VWSpeakAction` with an empty set of recipients.
 
 ## Code example with physical actions only
 
@@ -31,13 +29,16 @@ def decide(self) -> Union[VWAction, Tuple[VWAction]]:
 
 ## Communicative Actions
 
+-   `VWSpeakAction(message: Union[int, float, str, list, tuple, dict], recipients: Iterable, sender_id: str)`: it sends a `BccMessage` wrapping the content of `message` to another agent or group of agents. It requires a set of recipient IDs and some content. If `recipients` contains no value, the message will be "broadcasted" to all agents.
+-   `VWBroadcastAction(message: Union[int, float, str, list, tuple, dict], sender_id: str)`: equivalent to a `VWSpeakAction` with an empty set of recipients.
+
 An agent is able to send a single `BccMessage` (with 1 or more recipient) per cycle (via `VWSpeakAction` or `VWBroadcastAction`), and perform a single physical `VWAction` (any other action) per cycle. An example of the `decide` method is given below.
 
 ## Code example with communicative actions only
 
 ```python
 def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-    return VWSpeakAction(message="Hello World!")
+    return VWSpeakAction(message="Hello World!", recipients=["Agent1", "Agent2"])
 ```
 
 ## Code example combining physical and communicative actions
