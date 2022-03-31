@@ -33,6 +33,13 @@ def decide(self) -> Union[VWAction, Tuple[VWAction]]:
 
 An agent is able to send a single `BccMessage` (with 1 or more recipient) per cycle (via `VWSpeakAction` or `VWBroadcastAction`), and perform a single physical `VWAction` (any other action) per cycle. An example of the `decide` method is given below.
 
+## Code example with communicative actions only
+
+```python
+def decide(self) -> Union[VWAction, Tuple[VWAction]]:
+    return VWSpeakAction(message="Hellow World!")
+```
+
 ## Code example combining physical and communicative actions
 
 ```python
