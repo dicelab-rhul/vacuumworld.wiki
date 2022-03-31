@@ -12,6 +12,23 @@ Actions are events that cause the environment to evolve. Agents can attempt acti
 -   `VWSpeakAction(message: Union[int, float, str, list, tuple, dict], recipients: Iterable, sender_id: str)`: it sends a `BccMessage` wrapping the content of `message` to another agent or group of agents. It requires a set of recipient IDs and some content. If `recipients` contains no value, the message will be "broadcasted" to all agents.
 -   `VWBroadcastAction(message: Union[int, float, str, list, tuple, dict], sender_id: str)`: equivalent to a `VWSpeakAction` with an empty set of recipients.
 
+## Code example with physical actions only
+
+```python
+def decide(self) -> Union[VWAction, Tuple[VWAction]]:
+    # Assuming the method `__can_move_ahead()` is defined somewhere.
+    if self.__can_move_ahead():
+        return VWMoveAction()
+    # Assuming the method `__left_free()` is defined somewhere.
+    elif self.__left_free():
+        return VWTurnAction(direction=Direction.left)
+    # Assuming the method `__right_free()` is defined somewhere.
+    elif self.__right_free():
+        return VWTurnAction(direction=Direction.right)
+    else:
+        return VWIdleAction()
+```
+
 ## Communicative Actions
 
 An agent is able to send a single `BccMessage` (with 1 or more recipient) per cycle (via `VWSpeakAction` or `VWBroadcastAction`), and perform a single physical `VWAction` (any other action) per cycle. An example of the `decide` method is given below.
