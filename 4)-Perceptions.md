@@ -25,7 +25,7 @@ An agent's perceptions for the current cycle are provided as arguments to the <c
 
 
 <p align="justify">
-A <code>Direction</code> (<code>left</code>, <code>right</code>, <code>forward</code>, etc.) is always relative to the agents current <code>Orientation</code>. Each attribute of an <code>Observation</code> is a <code>VWLocation</code>. Suppose a <code>VWLocation</code> named <code>location</code>:</p>
+A <code>Direction</code> (<code>left</code>, <code>right</code>, <code>forward</code>, etc.) is always relative to the agent's current <code>Orientation</code>. Each attribute of an <code>Observation</code> is a <code>VWLocation</code>. Suppose a <code>VWLocation</code> named <code>location</code>:</p>
 
 -   `location.get_coord()` the `Coord` (essentially a wrapper for a pair of (x,y) coordinates) of the `VWLocation`.
 -   `location.get_actor_appearance()` the `VWActorAppearance` in the `VWLocation` (i.e., the appearance of the `VWActor` or `None` if no `VWActor` is present)
