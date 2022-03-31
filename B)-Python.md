@@ -7,7 +7,7 @@ If you are a Python 3 guru skip this section, otherwise we have provided some us
 <p align="justify">
 Python is not a strictly typed language. While that allows for some flexibility, it can make difficult to track the type of a certain variable without running the program. Type hints are a system to keep track of the type of variables, class attributes, method parameters and return types, etc. Together with a good IDE and a static code analyser, type hints can be used to discover bugs before the program is run at all.</p>
 
-For an introduction on type hints, read [the official doc](https://docs.python.org/3/library/typing.html). We strongly recommend to use type hints whenever possible in your code.
+For an introduction on type hints, read [the official doc](https://docs.python.org/3/library/typing.html). We strongly recommend you **always** use type hints whenever possible in your code.
 
 ## Live debugging with IPython
 
