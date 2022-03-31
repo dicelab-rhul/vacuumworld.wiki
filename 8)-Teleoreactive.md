@@ -2,37 +2,39 @@
 
 
 <p align="justify">
-This sections briefly discusses the teleoreactivity (see the [original paper](https://arxiv.org/pdf/cs/9401101.pdf)) as a paradigm for developing decision making procedures. We encourage you to follow this paradigm when developing your own agents as it is quite straight forward to implement and can lead to very complex and adaptive behaviours. A teleoreactive agent is a purely reactive agent, it uses a set of condition-action rules to make decisions.</p>
+This sections briefly discusses the teleoreactivity (see the <a href="https://arxiv.org/pdf/cs/9401101.pdf">original paper</a>) as a paradigm for developing decision making procedures. We encourage you to follow this paradigm when developing your own agents as it is quite straight forward to implement and can lead to very complex and adaptive behaviours. A teleoreactive agent is a purely reactive agent, it uses a set of condition-action rules to make decisions.</p>
 
 
--   A TR program is a set of condition-action rules of the following form
+-   A TR program is a set of condition-action rules of the following form:<br/>
+<p align="center">
+<b>C<sub>1</sub> &#8594; a<sub>1</sub></b><br/>
+<b>C<sub>2</sub> &#8594; a<sub>2</sub></b><br/>
+<b>.</b><br/>
+<b>.</b><br/>
+<b>.</b><br/>
+<b>C<sub>k</sub> &#8594; a<sub>k</sub></b><br/>
+<b>T &#8594; a<sub>n</sub></b>
+</p>
 
-<div align="center">
-<img src="https://render.githubusercontent.com/render/math?math=%5Cbegin%7Baligned%7D%0A%20%20%20%20%26amp%3B%20C_1%20%20%20%5Crightarrow%20a_1%20%5C%5C%0A%20%20%20%20%26amp%3B%20C_2%20%5Crightarrow%20a_2%20%5C%5C%20%0A%20%20%20%20%26amp%3B%20%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%20%5Cvdots%20%5C%5C%0A%20%20%20%20%26amp%3B%20C_k%20%5Crightarrow%20a_k%20%5C%5C%0A%20%20%20%20%26amp%3B%20%5Ctop%20%5Crightarrow%20a_n%0A%5Cend%7Baligned%7D&mode=display" width=100> </img>
-</div>
+- <b>C<sub>i</sub></b> is a set of conditions that if satisfied trigger action execution.
 
--  <img src="https://render.githubusercontent.com/render/math?math=C_i&mode=inline" height=18> </img> is a set of conditions that if satisfied trigger action execution.
+- <b>a<sub>i</sub></b> is an atomic action selected for execution or a sub-goal.
 
--  <img src="https://render.githubusercontent.com/render/math?math=a_i&mode=inline" height=16> </img> is an atomic action selected for execution or a sub-goal.
+- Rules are partially ordered according to specificity; the most specific rule that succeeds selects the action to perform next.
 
--   Rules are partially ordered according to specificity; the most
-    specific rule that succeeds selects the action to perform next.
+- The default rule <b>T &#8594; a<sub>n</sub></b> will always succeed, if none of the previous ones did.
 
--   The default rule <img src="https://render.githubusercontent.com/render/math?math=%5Ctop%20%5Crightarrow%20a_n&mode=inline" height=16> will always succeed.
+- Goals and sub-goals correspond to evaluating sets of condition-action rules, i.e., they are themselves a TR program.
 
--   Goals and sub-goals correspond to evaluating sets of
-    condition-action rules i.e. they are themselves a TR program.
-
--   Goals/Rules may be evaluated asynchronously, allowing different
-    actuators to attempt actions simultaneously (useful for robotics!).
+- Goals/Rules may be evaluated asynchronously, allowing different actuators to attempt actions simultaneously (useful for robotics!).
 
 There is a straightforward interpretation of TR programs for most programming languages. In our case, Python:
 
--   Goals are represented by methods. In our case the top level goal (TR program) is specified by `decide`,
+- Goals are represented by methods. In our case the top level goal (TR program) is specified by `decide`,
 
--   Condition-action rules are represented by conditional and return statements.
+- Condition-action rules are represented by conditional and return statements.
 
--   The default rule is represented by the `else` branch of an `if` statement.
+- The default rule is represented by the `else` branch of an `if` statement.
 
 For VacuumWorld we update our beliefs via the `revise` method. An example of a simple TR implementation of a `decide` method is given below:
 
@@ -47,5 +49,4 @@ def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         return VWIdleAction() # action a_3
 ```
 
-**TASK:** Can you work out how this agent will behave? why not try
-it out and see if you are correct. Can you add sub-goals to the mix?
+**TASK:** Can you work out how this agent will behave? Why not try it out and see if you are correct. Can you add sub-goals to the mix?
