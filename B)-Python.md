@@ -4,7 +4,7 @@
 <p align="justify">
 Python is not a strictly typed language. While that allows for some flexibility, it can make difficult to track the type of a certain variable without running the program. Type hints are a system to keep track of the type of variables, class attributes, method parameters and return types, etc. Together with a good IDE and a static code analyser, type hints can be used to discover bugs before the program is run at all.</p>
 
-For an introduction on type hints, read [the official doc](https://docs.python.org/3/library/typing.html). We strongly recommend you **always** use type hints whenever possible in your code.
+For an introduction on type hints, read [the official doc](https://docs.python.org/3/library/typing.html). We strongly recommend you **always** use type hints whenever possible in your code. You may have notice that this Wiki always uses type hints in every code example.
 
 ## Live debugging with IPython
 
@@ -13,12 +13,12 @@ For debugging purposes, it is sometimes convenient to be able to access the enti
 ```python
 from IPython import embed
 
-def some_function():
-    s = "bar"
+def some_function() -> str:
+    s: str = "bar"
 
     print("Give me the magic word")
     
-    i = input() # Input from command line
+    i: str = input() # Input from command line
 
     embed()
 
@@ -37,9 +37,9 @@ In the example above, <code>embed()</code> causes the execution to pause, and an
 test@test~$ python3 test.py
 Give me the magic word
 whatever
-Python 3.8.6 (default, Sep 25 2020, 09:36:53) 
+Python 3.10.4 (main, Mar 24 2022, 13:07:27) [GCC 11.2.0]
 Type 'copyright', 'credits' or 'license' for more information
-IPython 7.18.1 -- An enhanced Interactive Python. Type '?' for help.
+IPython 7.31.1 -- An enhanced Interactive Python. Type '?' for help.
 
 In [1]: s
 Out[1]: 'bar'
