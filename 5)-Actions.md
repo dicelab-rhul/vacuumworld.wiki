@@ -40,9 +40,11 @@ An agent is able to send a single `BccMessage` (with 1 or more recipient) per cy
 def decide(self) -> Union[VWAction, Tuple[VWAction]]:
     # Assuming `self.__is_dirty()` is defined somewhere.
     if self.__is_dirty(coord=Coord(1,3)):
-        return VWSpeakAction(message="Location {} has {} dirt on it.".format(Coord(1,3), Colour.Orange), recipients=["Agent1", "Agent2"])
+        # One's ID needs to be discovered via perception, and saved to an attribute such as `__my_id`.
+        return VWSpeakAction(message="Location {} has {} dirt on it.".format(Coord(1,3), Colour.Orange), recipients=["Agent1", "Agent2"], sender_id=self.__my_id)
     else:
-        return VWBroadcastAction(message="Hello World!")
+        # One's ID needs to be discovered via perception, and saved to an attribute such as `__my_id`.
+        return VWBroadcastAction(message="Hello World!", sender_id=self.__my_id)
 ```
 
 ## Code example combining physical and communicative actions
@@ -53,7 +55,7 @@ def decide(self) -> Union[VWAction, Tuple[VWAction]]:
     if self.__should_clean():
         # One physical and one communicative action at most.
         # One's ID needs to be discovered via perception, and saved to an attribute such as `__my_id`.
-        return VWCleanAction(), VWBroadcastAction(message="Cleaning dirt!", sender_id=self.__my_id)
+        return VWCleanAction(), VWBroadcastAction(message="I am going to clean some dirt at {}.".format(Coord(2,4)), sender_id=self.__my_id)
     # Assuming the method `__should_move()` is defined somewhere.
     elif self.__should_move():
         return VWMoveAction()
