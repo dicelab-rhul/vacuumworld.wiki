@@ -37,16 +37,16 @@ An agent is able to send a single `BccMessage` (with 1 or more recipient) per cy
 
 ```python
 def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-    # Assuming there is a `self.__should_clean` boolean attribute. Note that it is not there by default.
-    if self.__should_clean:
+    # Assuming the method `__should_clean()` is defined somewhere.
+    if self.__should_clean():
         # One physical and one communicative action at most.
         # One's ID needs to be discovered via perception, and saved to an attribute such as `__my_id`.
         return VWCleanAction(), VWBroadcastAction(message="Cleaning dirt!", sender=self.__my_id)
-    # Assuming there is a `self.__should_move` boolean attribute. Note that it is not there by default.
-    elif self.__should_move:
+    # Assuming the method `__should_move()` is defined somewhere.
+    elif self.__should_move():
         return VWMoveAction()
-    # Assuming there is a `self.__should_turn_left` boolean attribute. Note that it is not there by default.
-    elif self.__should_turn_left:
+    # Assuming the method `__should_turn_left()` is defined somewhere.
+    elif self.__should_turn_left():
         return VWTurnAction(direction=Direction.left)
     else:
         return VWIdleAction()
