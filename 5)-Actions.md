@@ -14,13 +14,16 @@ An agent is able to send a single `message` (with 1 or more recipient) per cycle
 
 ```python
 def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-    if self.should_clean: # A belief that the agent has.
-        # One physical and one communicative action.
+    # Assuming there is a self.__should_clean boolean attribute. Note that it is not there by default.
+    if self.__should_clean:
+        # One physical and one communicative action at most.
         # One's ID needs to be discovered via perception, and saved to an attribute such as `__my_id`.
         return VWCleanAction(), VWBroadcastAction(message="Cleaning dirt!", sender=self.__my_id)
-    elif self.should_move: # A belief that the agent has.
+    # Assuming there is a self.__should_move boolean attribute. Note that it is not there by default.
+    elif self.__should_move:
         return VWMoveAction()
-    elif self.should_turn_left:
+    # Assuming there is a self.__should_turn_left boolean attribute. Note that it is not there by default.
+    elif self.__should_turn_left:
         return VWTurnAction(direction=Direction.left)
     else:
         return VWIdleAction()
