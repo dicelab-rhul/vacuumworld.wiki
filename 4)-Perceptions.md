@@ -10,8 +10,10 @@ At each environment cycle an agent agent will receive a set of perceptions. Each
 
 **IMPORTANT**: do not assume the agent is always able to see in a 3x2 or 2x3 area! Think what happens when an agent is close to an edge or a corner of the environment.
 
+## Observation API
+
 <p align="justify">
-An agents perceptions for the current cycle are provided as arguments to the <code>revise</code> method. Recall the method signature <code>revise(observation: Observation, messages: List[BccMessage])</code>. Attributes of each object will be useful to the agent for future decision making, the agent should create/update its beliefs by making use of information provided by its perceptions. The attributes of each perception can be accessed via getters using <i>dot</i> notation, the perception API is outlined below (suppose an <code>Observation</code> named <code>observation</code>):
+An agent's perceptions for the current cycle are provided as arguments to the <code>revise</code> method. Recall the method signature <code>revise(observation: Observation, messages: List[BccMessage])</code>. Attributes of each object will be useful to the agent for future decision making, the agent should create/update its beliefs by making use of information provided by its perceptions. The attributes of each perception can be accessed via getters using <i>dot</i> notation, the perception API is outlined below (suppose an <code>Observation</code> named <code>observation</code>):
 </p>
 
 -   `observation.get_left()` an `Optional[VWLocation]` which is the left `VWLocation`, if it exists, `None` otherwise.
@@ -60,14 +62,18 @@ The values in the `Orientation` enum can also be accessed (in orther to compare 
 <p align="justify">
 Their meaning is self-explanatory. Just note that, while the <code>Direction</code> an actor is facing is relative to its <code>Orientation</code>, its <code>Orientation</code> is absolute.</p>
 
+## Message API
+
 <p align="justify">
-That is it for <code>Observation</code>. The next type of perception to discuss are messages (i.e., <code>BccMessage</code> objects). Messages can be sent by agents to one-another via <code>VWSpeakAction</code> and <code>VWBroadcastAction</code>. A list of the most recent messages received by the agent is provided to <code>revise</code>  as the <code>messages</code> parameter. Messages have two attributes which can be accessed with dot notation. Suppose a <code>BccMessage</code> named <code>message</code>:</p>
+The next type of perception to discuss are messages (i.e., <code>BccMessage</code> objects). Messages can be sent by agents to one-another via <code>VWSpeakAction</code> and <code>VWBroadcastAction</code>. A list of the most recent messages received by the agent is provided to <code>revise</code>  as the <code>messages</code> parameter. Messages have two attributes which can be accessed with dot notation. Suppose a <code>BccMessage</code> named <code>message</code>:</p>
 
 -   `message.get_sender_id()` the ID of the agent who sent the message.
 -   `message.get_content()` the message content, which can be any of the following: `Union[int, float, str, list, tuple, dict]`.
 
 <p align="justify">
-an agent may receive many messages in a single cycle but will only ever receive a single <code>Observation</code>. An example <code>revise</code> method is given below:</p>
+an agent may receive many messages in a single cycle but will only ever receive a single <code>Observation</code>. An example <code>revise</code> method is given below.</p>
+
+## Code Example
 
 ```python
 # ...
