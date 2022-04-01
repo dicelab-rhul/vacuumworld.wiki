@@ -2,7 +2,7 @@
 
 ## Additional arguments of `run()`
 
-There are a number of additional arguments that can be passed when running VacuumWorld to make your life easier.
+In addition to the mind parameters described [[here|6) Installing and Running#Run]], the `run()` functions accepts the following optional parameters:
 
 -   `gui` : `True|False` if `False`, runs VacuumWorld without the GUI. If `True`, or omitted, the regular GUI is used.
 
@@ -20,9 +20,30 @@ There are a number of additional arguments that can be passed when running Vacuu
 
 -   `efforts`: `Dict[str, int]` overrides the default effort value(s) for one or more of the actions.
 
-**Example:** `run(default_mind=MyMind(), skip=True, load='mygrid.json', play=True)` will automatically start a saved configuration with the specified mind.
+### Example 1
 
-**IMPORTANT:** all additional parameters will be ignored during marking.
+The following code will automatically start the simulation from a saved configuration with the specified mind.
+
+`run(default_mind=MyMind(), skip=True, load='mygrid.json', play=True)`
+
+### Example 2
+
+The following code will scale (magnify) the graphics by a factor of 2, and disable the tooltips.
+
+`run(default_mind=MyMind(), scale=2, tooltips=False)`
+
+### Example 3
+
+The following code will set the simulation pace to 2 (i.e., 1/speed), where 1 represents the default pace.
+
+`run(default_mind=MyMind(), speed=0.5)`
+
+### Example 4
+
+The following code will override the default effort value from `VWMoveAction` and `VWTurnAction`. Please note that the action names are specified as strings, and the effort values must be integers.
+
+`run(default_mind=MyMind(), efforts={"VWMoveAction": 10, "VWTurnAction": 5})`
+
 
 ## Using subclasses to better organise the agent minds
 
