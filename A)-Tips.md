@@ -4,21 +4,21 @@
 
 In addition to the mind parameters described [[here|6) Installing and Running#Run]], the `run()` functions accepts the following optional parameters:
 
--   `gui` : `True|False` if `False`, runs VacuumWorld without the GUI. If `True`, or omitted, the regular GUI is used.
+- `gui: bool` If `False`, runs VacuumWorld without the GUI, and starts the simulation automatically from a saved environment whose path must be provided via the `load` parameter. If `True`, or omitted, the regular GUI is used.
 
--   `skip`: `True` will skip the initial screen and take you directly to the main simulation screen. This saves you having to click `start`! **default**: `False`.
+- `skip: bool` If `True` it will skip the initial screen and take you directly to the main simulation screen. This saves you having to click the Start button. If `False`, or omitted, the initial screen is visualised upon running VacuumWorld. It is ignored if `gui == False`.
 
--   `play`: `True` will automatically start the simulation on run. Must be used in conjunction with `load`. **default**: `False`.
+- `play: bool` If `True`, it will automatically start the simulation upon pressing Start in the initial screen (i.e., it saves you having to press the Play button). It must be used in conjunction with `load`. If `False`, or omitted, the simulation will never start automatically. The simulation never starts automatically if a valid environment cannot be loaded from a file. It is ignored if `gui == False`.
 
--   `load`: the name of file you wish to load. **default**: `None`.
+- `load: str` The relative path of file (containing the saved environment) you wish to load. If omitted, or the file does not exist, or the file is invalid, nothing is loaded.
 
--   `speed`: `[0~1)` sets the simulation speed, `0` = slow, `0.999` = fast. **default**: 0. **WARNING**: Python will approximate a value with too many `9`s to `1` (e.g., `0.999999999999999999999999999999999`). 
+- `speed: int` Sets the simulation speed, `0` = slow, `0.999` = fast. If omitted, `0` is assumed (i.e., consecutive cycles will have a latency of 1 second between them). Any value < 0 or >=1 will return an error, and make VacuumWorld abruptly stop. **WARNING**: Python will approximate a value with too many `9`s to `1` (e.g., `0.999999999999999999999999999999999`). 
 
--   `scale` : scales the graphics window by a factor (it should not be needed).
+- `scale: int` Scales the graphics window by a factor (it should not be needed). If omitted, no scaling happens. It is ignored if `gui == False`.
 
--   `tooltips` : `True|False` explicitly enables or disables the button tooltips (**enabled by default**).
+- `tooltips: bool` Explicitly enables (`True`) or disables (`False`) the button tooltips. If omitted, the tooltips are enabled by default. It is ignored if `gui == False`.
 
--   `efforts`: `Dict[str, int]` overrides the default effort value(s) for one or more of the actions.
+- `efforts: Dict[str, int]` overrides the default effort value(s) for one or more of the actions.
 
 ### Example 1
 
