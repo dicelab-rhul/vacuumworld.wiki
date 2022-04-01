@@ -12,7 +12,7 @@ In addition to the mind parameters described [[here|6) Installing and Running#Ru
 
 -   `load`: the name of file you wish to load. **default**: `None`.
 
--   `speed`: `[0~1)` sets the simulation speed, `0` = slow, `0.999` = fast. **default**: 0. WARNING: Python will approximate a value with too many 9s to 1 (e.g., 0.999999999999999999999999999999999). 
+-   `speed`: `[0~1)` sets the simulation speed, `0` = slow, `0.999` = fast. **default**: 0. **WARNING**: Python will approximate a value with too many `9`s to `1` (e.g., `0.999999999999999999999999999999999`). 
 
 -   `scale` : scales the graphics window by a factor (it should not be needed).
 
