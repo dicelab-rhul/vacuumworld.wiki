@@ -49,7 +49,7 @@ The following code will override the default effort value (`1`) for `VWMoveActio
 
 Section [[6|6)-Installing-and-Running]] illustrates the relationship between `default_mind`, and the coloured minds in `run()`. From a conceptual point of view, it is possible that the coloured minds share some common behaviours, while differing on more specific ones. It is possible to capture such idea with a configuration consisting of a super class containing the common behaviours, and subclasses specyfing the peculiar ones.
 
-The following is an example of smart subclassing. Note that, for convenience, the default mind has been used as a super class. The `DefaultMind`'s `revise()` method is inherited by `OrangeMind`.
+The following is a simple example of smart subclassing. Note that, for convenience, the default mind has been used as a super class. The `DefaultMind`'s `revise()` method is inherited by `OrangeMind`.
 
 ```python
 # ...
