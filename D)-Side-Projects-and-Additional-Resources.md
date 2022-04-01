@@ -6,7 +6,6 @@ Some interesting projects have emerged from the VacuumWorld platform, they are l
 ## VacuumWorld-Gym
 
 [OpenAI Gym](https://gym.openai.com/) is a single agent simulation API that has become popular in the Reinforcement Learning research community. Following this API we have developed a (headless) single agent version of VacuumWorld that may be used for reinforcement learning. Code can be found [here](https://github.com/BenedictWilkinsAI/vacuumworld-gym).
--->
 
 ## Learning goals using Hierarchical Reinforcement Learning
 
@@ -19,6 +18,7 @@ Some interesting projects have emerged from the VacuumWorld platform, they are l
 <i>We accomplish this by performing an extensive review of the various state of the art  Hierarchical Reinforcement Learning (HRL) frameworks and their corresponding algorithms, as HRL allows us to break down a task into sub-tasks and learn to achieve those sub-tasks, consequently fulfilling the initial allotted task. After looking at the advantages of different frameworks, we determine to use Feudal Networks, which is inspired by the Feudal Reinforcement Learning concept. We train the learning agent on a fully observable episodic environment, followed by several experiments with different initial state configurations to observe the consistency in the learning process. Finally, we compare the  performance of the learning agent with a goal-oriented teleo-reactive agent under similar conditions and map the goals considered by it during the episode with that of the learning agent using visualisation and similarity measurement techniques.</i>
 
 The repository is can be found [here](https://github.com/sekhar989/vacuumworld-gym). It includes implementations of traditional RL algorithms including Q-Learning, advanced (Deep) RL algorithms including [DQN](https://arxiv.org/abs/1312.5602) and [Actor-Critic](https://arxiv.org/abs/1602.01783), and an implementation of a deep hierarchical RL algorithm called [Feudal Networks (FuN)](https://arxiv.org/abs/1703.01161). 
+-->
 
 # Projects for MSc Students
 
