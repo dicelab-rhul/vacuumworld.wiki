@@ -39,6 +39,5 @@ Autonomous actors that move around the grid and instead of cleaning, make the gr
 </div>
 
 <p align="justify">
-Both cleaning and user agents autonomy arises from a decision making procedure that will be discussed in
-more detail later in <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/3)-Cycle">section 3</a>.
+Both cleaning and user agents autonomy arises from a decision making procedure that will be discussed in more detail <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/3)-Cycle">here</a>.
 </p>
