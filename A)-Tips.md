@@ -12,7 +12,7 @@ In addition to the mind parameters described [[here|6) Installing and Running#Ru
 
 - `load: str` The relative path of file (containing the saved environment) you wish to load. If omitted, or the file does not exist, or the file is invalid, nothing is loaded.
 
-- `speed: int` Sets the simulation speed, `0` = slow, `0.999` = fast. If omitted, `0` is assumed (i.e., consecutive cycles will have a latency of 1 second between them). Any value < 0 or >=1 will return an error, and make VacuumWorld abruptly stop. **WARNING**: Python will approximate a value with too many `9`s to `1` (e.g., `0.999999999999999999999999999999999`). 
+- `speed: int` Sets the simulation speed, `0` = slow, `0.999` = fast. If omitted, `0` is assumed (i.e., consecutive cycles will have a latency of 1 second between them). Any value `< 0` or `>= 1` will return an error, and make VacuumWorld abruptly stop. **WARNING**: Python will approximate a value with too many `9`s to `1` (e.g., `0.99999999999999999999`). 
 
 - `scale: int` Scales the graphics window by a factor (it should not be needed). If omitted, no scaling happens. It is ignored if `gui == False`.
 
