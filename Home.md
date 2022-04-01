@@ -5,7 +5,7 @@
 ***
 
 <p align="justify">
-This Wiki is intended to help you familiarise with VacuumWorld, the agent test-bed that we will use to study software agents. After reading this Wiki you should have an understanding of the VacuumWorld environment and be comfortable beginning development of simple agent behaviours in <code>Python 3</code>.</p>
+This Wiki is intended to help you familiarise with VacuumWorld, the agent test-bed used in the CS3940-CS5940 coursework at Royal Holloway University of London. After reading this Wiki you should have an understanding of the VacuumWorld environment and be able to develop simple and complex agent behaviours in <code>Python 3</code>.</p>
 
 
 <p align="justify">
