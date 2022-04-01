@@ -3,9 +3,10 @@
 Work in progress: being developed on the [dev](https://github.com/dicelab-rhul/vacuumworld/tree/dev) branch, and incrementally merged into [master](https://github.com/dicelab-rhul/vacuumworld/tree/master) through [pull requests](https://github.com/dicelab-rhul/vacuumworld/pulls).
 
 ## Changes
-* Explicit representation of the wall within a VWLocation.
+* Explicit representation of the wall within a `VWLocation`.
 * New wall API.
-* Minor changes for better compatibility with Python3.10.
+* New `effort` system that allows actors to keep track of their effort towards a goal. Every `VWAction` has a default effort value (overridable via the `efforts` parameter of `run()`). 
+* Minor changes for better compatibility with `Python3.10`.
 
 
 # Version 4.2.1
