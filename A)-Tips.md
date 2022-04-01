@@ -12,7 +12,7 @@ In addition to the mind parameters described [[here|6) Installing and Running#Ru
 
 -   `load`: the name of file you wish to load. **default**: `None`.
 
--   `speed`: `0~1` sets the simulation speed, `0` = slow, `1` = fast. **default**: 0.
+-   `speed`: `[0~1)` sets the simulation speed, `0` = slow, `0.9` = fast. **default**: 0.
 
 -   `scale` : scales the graphics window by a factor (it should not be needed).
 
@@ -34,9 +34,9 @@ The following code will scale (magnify) the graphics by a factor of 2, and disab
 
 ### Example 3
 
-The following code will set the simulation pace to 2 (i.e., 1/speed), where 1 represents the default pace.
+The following code will decrease the latency between cycles from 1 second to 0.1 seconds.
 
-`run(default_mind=MyMind(), speed=0.5)`
+`run(default_mind=MyMind(), speed=0.9)`
 
 ### Example 4
 
