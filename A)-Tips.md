@@ -4,6 +4,8 @@
 
 There are a number of additional arguments that can be passed when running VacuumWorld to make your life easier.
 
+-   `gui` : `True|False` if `False`, runs VacuumWorld without the GUI. If `True`, or omitted, the regular GUI is used.
+
 -   `skip`: `True` will skip the initial screen and take you directly to the main simulation screen. This saves you having to click `start`! **default**: `False`.
 
 -   `play`: `True` will automatically start the simulation on run. Must be used in conjunction with `load`. **default**: `False`.
@@ -15,8 +17,6 @@ There are a number of additional arguments that can be passed when running Vacuu
 -   `scale` : scales the graphics window by a factor (it should not be needed).
 
 -   `tooltips` : `True|False` explicitly enables or disables the button tooltips (**enabled by default**).
-
--   `gui` : `True|False` if `False`, runs VacuumWorld without the GUI. If `True`, or omitted, the regular GUI is used.
 
 -   `efforts`: `Dict[str, int]` overrides the default effort value(s) for one or more of the actions.
 
