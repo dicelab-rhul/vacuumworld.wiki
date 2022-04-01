@@ -1,4 +1,4 @@
-# Teleoreactive Agents
+# Teleoreactive Programming
 
 
 <p align="justify">
