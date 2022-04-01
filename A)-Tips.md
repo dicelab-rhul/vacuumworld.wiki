@@ -40,9 +40,9 @@ The following code will decrease the latency between cycles from 1 second to 0.1
 
 ### Example 4
 
-The following code will override the default effort value (`1`) for `VWMoveAction` and `VWTurnAction`. Please note that the action names are specified as strings, and the effort values must be integers.
+The following code will override the default effort value (`1`) for `VWMoveAction` and `VWTurnAction`. Please note that the action names are specified as class names (not strings), and the effort values must be integers.
 
-`run(default_mind=MyMind(), efforts={"VWMoveAction": 10, "VWTurnAction": 5})`
+`run(default_mind=MyMind(), efforts={VWMoveAction: 10, VWTurnAction: 5})`
 
 
 ## Using subclasses to better organise the agent minds
