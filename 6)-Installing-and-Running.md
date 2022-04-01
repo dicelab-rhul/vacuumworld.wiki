@@ -1,51 +1,39 @@
-# Install and Run VacuumWorld
+# Installing and Running VacuumWorld
 
-## Install
+## How to install VacuumWorld
 
-VacuumWorld requires `Python 3.9+` (`3.10.x` works as well) on a compatible GNU/Linux or Windows OS. Unfortunately, MacOS is not supported at the moment. The main reason is that `tkinter`, the python graphical library VacuumWorld is built on the top of, is known to be unstable on every modern version of MacOS.
- 
--------------------------
+**WARNING**: do **NOT** run `pip install vacuumworld`, as that command will install an obsolete and unstable version.
 
-### Step 1: create a Python virtual environment
+VacuumWorld requires `Python 3.9+` (`3.10.x` works as well) on a compatible GNU/Linux. Unfortunately, Windows and MacOS are not supported at the moment. The main reason is that `tkinter`, the python graphical library VacuumWorld is built on the top of, is known to be unstable on both.
 
-##### GNU/Linux
 
-###### If you have `virtualenvwrapper` installed:
+### Step 1: create a Python Virtual Environment
 
-Open a terminal.
+#### If you have `virtualenvwrapper` installed:
+
+Open a terminal, and input the following commands:
 
 ```
 mkvirtualenv vw4
 workon vw4
 ```
 
-###### If you do not have `virtualenvwrapper` installed, and you do not wish to (or cannot) install it:
+#### If you do not have `virtualenvwrapper` installed, and you do not wish to (or cannot) install it:
 
-Open a terminal, and navigate to the directory where you want the virtual environment to be located.
+Open a terminal, and navigate to the directory where you want the virtual environment to be located. Then, input the following commands:
 
 ```
 python3 -m pip install virtualenv
 python3 -m venv vw4
 source vw/bin/activate
 ```
-NOTE: if you get permission issues try: `python3 -m pip install virtualenv --user`.
 
-Any active virtual environment can be deactivated with `deactivate`.
+Whether you used `virtualenvwrapper` or not, any active virtual environment can be deactivated with `deactivate`.
 
-##### Windows
 
-Open a terminal (either Powershell, or cmd.exe), and navigate to the directory where you want the virtual environment to be located.
+### Step 2: Install VacuumWorld
 
-```
-python3 -m pip install virtualenv
-python3 -m venv vw
-./vw/Scripts/activate
-```
----
-
-### Step 2: Install
-
-From a terminal, make sure that your `virtualenv` is active, and navigate to the directory where you want VacuumWorld to be installed.
+From a terminal, make sure that your `virtualenv` is active, i.e., you must see `(vw4)` - or whatever you called your virtualenv - before the shell name. Then, navigate to the directory where you want the VacuumWorld directory to be downloaded. From there, input the following commands:
 
 ```
 git clone https://github.com/dicelab-rhul/vacuumworld.git
