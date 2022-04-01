@@ -8,7 +8,7 @@
 * [[Cycle|3) Cycle]]
 * [[Perception API|4) Perceptions]]
 * [[Actions|5) Actions]]
-* [[Teleoreactive Programming|8) Teleoreactive]]
+* [[Teleoreactive Programming|8) Teleoreactive Programming]]
 * [[General Tips|A) Tips]]
 * [[Python Tips|B) Python]]
 * [[Reporting Issues|C) Reporting Issues]]
