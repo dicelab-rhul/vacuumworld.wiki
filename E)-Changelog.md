@@ -4,7 +4,7 @@ Work in progress: being developed on the [dev](https://github.com/dicelab-rhul/v
 
 ## Changes
 * Explicit representation of the wall within a `VWLocation`.
-* New wall API.
+* New `wall` API.
 * New `effort` system that allows actors to keep track of their effort towards a goal. Every `VWAction` has a default effort value (overridable via the `efforts` parameter of `run()`). 
 * Minor changes for better compatibility with `Python3.10`.
 
