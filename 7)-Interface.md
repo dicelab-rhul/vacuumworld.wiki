@@ -52,7 +52,7 @@ To save a specific configuration, write the file name in the text box above the 
   <tr>
     <th> Save </th>
     <th>[[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/save.png]]</th>
-    <td> Save the current configuration (requires a file name to be specified). </td>
+    <td> Save the current configuration. If no filename is specified, a random one will be chosen.</td>
   </tr>
   <tr>
     <th> Load </th>
@@ -96,7 +96,7 @@ Details of each button in the interface is given in figure
   <tr>
     <th> Difficulty </th>
     <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/difficulty.png]] </th>
-    <td> Increases the cognitive capacity of the user agent. </td>
+    <td> Increases the cognitive capacity of the user actor. </td>
   </tr>
   <tr>
     <th> Guide </th>
