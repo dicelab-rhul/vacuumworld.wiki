@@ -45,7 +45,7 @@ following:
 ### Save, Load
 
 <p align="justify">
-To save a specific configuration, write the file name in the text box above the save and load buttons and press save . To load a previously saved configuration, write the file name in the text box and and press load. See appendix <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/A)-Tips">A</a> to see how to perform a quick load.
+To save a specific configuration, write the file name in the text box above the save and load buttons and press save . To load a previously saved configuration, write the file name in the text box and and press load. It is possible to perform a quick load on boot. Click <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/A)-Tips">here</a> to learn more about that.
 
 
  <table style="width:100%">
