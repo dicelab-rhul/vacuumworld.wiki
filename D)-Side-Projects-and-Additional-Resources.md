@@ -2,9 +2,11 @@
 
 Some interesting projects have emerged from the VacuumWorld platform, they are listed below.
 
+<!--
 ## VacuumWorld-Gym
 
 [OpenAI Gym](https://gym.openai.com/) is a single agent simulation API that has become popular in the Reinforcement Learning research community. Following this API we have developed a (headless) single agent version of VacuumWorld that may be used for reinforcement learning. Code can be found [here](https://github.com/BenedictWilkinsAI/vacuumworld-gym).
+-->
 
 ## Learning goals using Hierarchical Reinforcement Learning
 
