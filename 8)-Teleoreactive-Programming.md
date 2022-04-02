@@ -60,4 +60,4 @@ def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         return VWIdleAction() # Action a_3
 ```
 
-<p align="justify"><b>TASK:</b> Can you work out how this agent will behave? Why not try it out and see if you are correct. Can you add sub-goals to the mix?</p>
+<p align="justify"><b>TASK:</b> Can you work out how this agent will behave? Can you add sub-goals to the mix?</p>
