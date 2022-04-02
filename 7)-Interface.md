@@ -81,7 +81,7 @@ The details of each in-simulation control button can be found below.</p>
   <tr>
     <th> Reset </th>
     <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/reset.png]] </th>
-    <td> Clears the grid (and the corresponding VWEnvironment) by removing everything. </td>
+    <td> Clears the grid (and the corresponding <code>VWEnvironment</code>) by removing everything. </td>
   </tr>
   <tr>
     <th> Difficulty </th>
