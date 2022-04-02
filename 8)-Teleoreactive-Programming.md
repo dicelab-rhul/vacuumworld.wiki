@@ -28,7 +28,11 @@ This sections briefly discusses the teleoreactivity (see the <a href="https://ar
 
 - Goals/Rules may be evaluated asynchronously, allowing different actuators to attempt actions simultaneously (useful for robotics!).
 
-There is a straightforward interpretation of TR programs for most programming languages. In our case, Python:
+
+## Teleoreactive Programming in Python
+
+<p align="justify">
+There is a straightforward interpretation of TR programs for most programming languages. In our case, Python:</p>
 
 - Goals are represented by methods. In our case the top level goal (TR program) is specified by `decide`,
 
@@ -36,7 +40,11 @@ There is a straightforward interpretation of TR programs for most programming la
 
 - The default rule is represented by the `else` branch of an `if` statement.
 
-For VacuumWorld we update our beliefs via the `revise` method. An example of a simple TR implementation of a `decide` method is given below:
+
+## Example
+
+<p align="justify">
+For VacuumWorld we update our beliefs via the <code>revise</code> method. An example of a simple TR implementation of a <code>decide</code> method is given below:</p>
 
 ```python
 def decide(self) -> Union[VWAction, Tuple[VWAction]]:
@@ -52,4 +60,4 @@ def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         return VWIdleAction() # Action a_3
 ```
 
-**TASK:** Can you work out how this agent will behave? Why not try it out and see if you are correct. Can you add sub-goals to the mix?
+<p align="justify"><b>TASK:</b> Can you work out how this agent will behave? Why not try it out and see if you are correct. Can you add sub-goals to the mix?</p>
