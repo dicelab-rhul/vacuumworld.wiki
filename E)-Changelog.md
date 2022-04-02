@@ -1,6 +1,8 @@
 # Version 4.2.2
 ## Status
-Work in progress: being developed on the [dev](https://github.com/dicelab-rhul/vacuumworld/tree/dev) branch, and incrementally merged into [master](https://github.com/dicelab-rhul/vacuumworld/tree/master) through [pull requests](https://github.com/dicelab-rhul/vacuumworld/pulls).
+
+<p align="justify">
+Work in progress: being developed on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/dev">dev</a> branch, and incrementally merged into <a href="https://github.com/dicelab-rhul/vacuumworld/tree/master">master</a> through <a href="https://github.com/dicelab-rhul/vacuumworld/pulls">pull requests</a>.</p>
 
 ## Changes
 * Explicit representation of the wall within a `VWLocation`.
