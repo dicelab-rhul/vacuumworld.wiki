@@ -5,7 +5,7 @@
 This sections briefly discusses the teleoreactivity (see the <a href="https://arxiv.org/pdf/cs/9401101.pdf">original paper</a>) as a paradigm for developing decision making procedures. We encourage you to follow this paradigm when developing your own agents as it is quite straight forward to implement and can lead to very complex and adaptive behaviours. A teleoreactive agent is a purely reactive agent, it uses a set of condition-action rules to make decisions.</p>
 
 
--   A TR program is a set of condition-action rules of the following form:<br/>
+- <p align="justify">A TR program is a set of condition-action rules of the following form:</p>
 <p align="center">
 <b>C<sub>1</sub> &#8594; a<sub>1</sub></b><br/>
 <b>C<sub>2</sub> &#8594; a<sub>2</sub></b><br/>
@@ -16,17 +16,17 @@ This sections briefly discusses the teleoreactivity (see the <a href="https://ar
 <b>T &#8594; a<sub>n</sub></b>
 </p>
 
-- <b>C<sub>i</sub></b> is a set of conditions that if satisfied trigger action execution.
+- <p align="justify"><b>C<sub>i</sub></b> is a set of conditions that if satisfied trigger action execution.</p>
 
-- <b>a<sub>i</sub></b> is an atomic action selected for execution or a sub-goal.
+- <p align="justify"><b>a<sub>i</sub></b> is an atomic action selected for execution or a sub-goal.</p>
 
-- Rules are partially ordered according to specificity; the most specific rule that succeeds selects the action to perform next.
+- <p align="justify">Rules are partially ordered according to specificity; the most specific rule that succeeds selects the action to perform next.</p>
 
-- The default rule <b>T &#8594; a<sub>n</sub></b> will always succeed, if none of the previous ones did.
+- <p align="justify">The default rule <b>T &#8594; a<sub>n</sub></b> will always succeed, if none of the previous ones did.</p>
 
-- Goals and sub-goals correspond to evaluating sets of condition-action rules, i.e., they are themselves a TR program.
+- <p align="justify">Goals and sub-goals correspond to evaluating sets of condition-action rules, i.e., they are themselves a TR program.</p>
 
-- Goals/Rules may be evaluated asynchronously, allowing different actuators to attempt actions simultaneously (useful for robotics!).
+- <p align="justify">Goals/Rules may be evaluated asynchronously, allowing different actuators to attempt actions simultaneously (useful for robotics!).</p>
 
 
 ## Teleoreactive Programming in Python
@@ -34,17 +34,17 @@ This sections briefly discusses the teleoreactivity (see the <a href="https://ar
 <p align="justify">
 There is a straightforward interpretation of TR programs for most programming languages. In our case, Python:</p>
 
-- Goals are represented by methods. In our case the top level goal (TR program) is specified by `decide`,
+- <p align="justify">Goals are represented by methods. In our case the top level goal (TR program) is specified by <code>decide()</code>.</p>
 
-- Condition-action rules are represented by conditional and return statements.
+- <p align="justify">Condition-action rules are represented by conditional and return statements.</p>
 
-- The default rule is represented by the `else` branch of an `if` statement.
+- <p align="justify">The default rule is represented by the <code>else</code> branch of an <code>if</code> statement.</p>
 
 
 ## Example
 
 <p align="justify">
-For VacuumWorld we update our beliefs via the <code>revise</code> method. An example of a simple TR implementation of a <code>decide</code> method is given below:</p>
+For VacuumWorld we update our beliefs via the <code>revise()</code> method. An example of a simple TR implementation of a <code>decide()</code> method is given below:</p>
 
 ```python
 def decide(self) -> Union[VWAction, Tuple[VWAction]]:
