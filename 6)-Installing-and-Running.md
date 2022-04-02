@@ -2,16 +2,19 @@
 
 ## How to install VacuumWorld
 
-**WARNING**: do **NOT** run `pip install vacuumworld`, as that command will install an obsolete and unstable version.
+<p align="justify">
+<b>WARNING</b>: do <b>NOT</b> run <code>pip install vacuumworld</code>, as that command will install an obsolete and unstable version.</p>
 
-VacuumWorld requires `Python 3.9+` (`3.10.x` works as well) on a compatible GNU/Linux. Unfortunately, Windows and MacOS are not supported at the moment. The main reason is that `tkinter`, the python graphical library VacuumWorld is built on the top of, is known to be unstable on both.
+<p align="justify">
+VacuumWorld requires <code>Python 3.9+</code> (<code>3.10.x</code> works as well) on a compatible GNU/Linux. Unfortunately, Windows and MacOS are not supported at the moment. The main reason is that <code>tkinter</code>, the python graphical library VacuumWorld is built on the top of, is known to be unstable on both.</p>
 
 
 ### Step 1: create a Python Virtual Environment
 
 #### If you have `virtualenvwrapper` installed:
 
-Open a terminal, and input the following commands:
+<p align="justify">
+Open a terminal, and input the following commands:</p>
 
 ```
 mkvirtualenv vw4
@@ -20,7 +23,8 @@ workon vw4
 
 #### If you do not have `virtualenvwrapper` installed, and you do not wish to (or cannot) install it:
 
-Open a terminal, and navigate to the directory where you want the virtual environment to be located. Then, input the following commands:
+<p align="justify">
+Open a terminal, and navigate to the directory where you want the virtual environment to be located. Then, input the following commands:</p>
 
 ```
 python3 -m pip install virtualenv
@@ -28,12 +32,14 @@ python3 -m venv vw4
 source vw/bin/activate
 ```
 
-Whether you used `virtualenvwrapper` or not, any active virtual environment can be deactivated with `deactivate`.
+<p align="justify">
+Whether you used <code>virtualenvwrapper</code> or not, any active virtual environment can be deactivated with <code>deactivate</code>.</p>
 
 
 ### Step 2: Install VacuumWorld
 
-From a terminal, make sure that your `virtualenv` is active, i.e., you must see `(vw4)` - or whatever you called your virtualenv - before the shell name. Then, navigate to the directory where you want the VacuumWorld directory to be downloaded. From there, input the following commands:
+<p align="justify">
+From a terminal, make sure that your <code>virtualenv</code> is active, i.e., you must see <code>(vw4)</code> - or whatever you called your virtualenv - before the shell name. Then, navigate to the directory where you want the VacuumWorld directory to be downloaded. From there, input the following commands:</p>
 
 ```
 git clone https://github.com/dicelab-rhul/vacuumworld.git
@@ -41,14 +47,15 @@ cd vacuumworld
 pip install .
 ```
 
-The last command will also install the required dependencies.
+<p align="justify">
+The last command will also install the required dependencies.</p>
 
 ---
 
 ## Run
 
-
-To run VacuumWorld we must first create a Python file that contains the agent mind we want to use. The general structure of the file is outlined below:
+<p align="justify">
+In order to run VacuumWorld we must first create a Python file that contains the <code>AgentMindSurrogate</code> we want to use. The general structure of the file is outlined below:</p>
 
 ```python
 from typing import Iterable, Tuple, Union
