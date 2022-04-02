@@ -2,54 +2,61 @@
 
 ## Additional arguments of `run()`
 
-In addition to the mind parameters described [[here|6) Installing and Running#Run]], the `run()` functions accepts the following optional parameters:
+<p align="justify">
+In addition to the mind parameters described [[here|6) Installing and Running#Run]], the <code>run()</code> functions accepts the following optional parameters:<p>
 
-- `gui: bool` If `False`, runs VacuumWorld without the GUI, and starts the simulation automatically from a saved environment whose path must be provided via the `load` parameter. If `True`, or omitted, the regular GUI is used.
+- <p align="justify"><code>gui: bool</code> If <code>False</code>, runs VacuumWorld without the GUI, and starts the simulation automatically from a saved environment whose path must be provided via the <code>load</code> parameter. If <code>True</code>, or omitted, the regular GUI is used.</p>
 
-- `skip: bool` If `True` it will skip the initial screen and take you directly to the main simulation screen. This saves you having to click the Start button. If `False`, or omitted, the initial screen is visualised upon running VacuumWorld. It is ignored if `gui == False`.
+- <p align="justify"><code>skip: bool</code> If <code>True</code> it will skip the initial screen and take you directly to the main simulation screen. This saves you having to click the Start button. If <code>False</code>, or omitted, the initial screen is visualised upon running VacuumWorld. It is ignored if <code>gui == False</code>.</p>
 
-- `play: bool` If `True`, it will automatically start the simulation upon pressing Start in the initial screen (i.e., it saves you having to press the Play button). It must be used in conjunction with `load`. If `False`, or omitted, the simulation will never start automatically. The simulation never starts automatically if a valid environment cannot be loaded from a file. It is ignored if `gui == False`.
+- <p align="justify"><code>play: bool</code> If <code>True</code>, it will automatically start the simulation upon pressing Start in the initial screen (i.e., it saves you having to press the Play button). It must be used in conjunction with <code>load</code>. If <code>False</code>, or omitted, the simulation will never start automatically. The simulation never starts automatically if a valid environment cannot be loaded from a file. It is ignored if <code>gui == False</code>.</p>
 
-- `load: str` The relative path of file (containing the saved environment) you wish to load. If omitted, or the file does not exist, or the file is invalid, nothing is loaded.
+- <p align="justify"><code>load: str</code> The relative path of file (containing the saved environment) you wish to load. If omitted, or the file does not exist, or the file is invalid, nothing is loaded.</p>
 
-- `speed: int` Sets the simulation speed, `0` = slow, `0.999` = fast. If omitted, `0` is assumed (i.e., consecutive cycles will have a latency of 1 second between them). Any value `< 0` or `>= 1` will return an error, and make VacuumWorld abruptly stop. **WARNING**: Python will approximate a value with too many `9`s to `1` (e.g., `0.99999999999999999999`). 
+- <p align="justify"><code>speed: int</code> Sets the simulation speed, <code>0</code> = slow, <code>0.999</code> = fast. If omitted, <code>0</code> is assumed (i.e., consecutive cycles will have a latency of 1 second between them). Any value <code>&lt; 0</code> or <code>&ge; 1</code> will return an error, and make VacuumWorld abruptly stop. <b>WARNING</b>: Python will approximate a value with too many <code>9</code>s to <code>1</code> (e.g., <code>0.99999999999999999999</code>).</p>
 
-- `scale: int` Scales the graphics window by a factor (it should not be needed). If omitted, no scaling happens. It is ignored if `gui == False`.
+- <p align="justify"><code>scale: int</code> Scales the graphics window by a factor (it should not be needed). If omitted, no scaling happens. It is ignored if <code>gui == False</code>.</p>
 
-- `tooltips: bool` Explicitly enables (`True`) or disables (`False`) the button tooltips. If omitted, the tooltips are enabled by default. It is ignored if `gui == False`.
+- <p align="justify"><code>tooltips: bool</code> Explicitly enables (<code>True</code>) or disables (<code>False</code>) the button tooltips. If omitted, the tooltips are enabled by default. It is ignored if <code>gui == False</code>.</p>
 
-- `efforts: Dict[str, int]` overrides the default effort value(s) for one or more of the actions.
+- <p align="justify"><code>efforts: Dict[str, int]</code> overrides the default effort value(s) for one or more of the actions.</p>
 
 ### Example 1
 
-The following code will automatically start the simulation from a saved configuration with the specified mind.
+<p align="justify">
+The following code will automatically start the simulation from a saved configuration with the specified mind.</p>
 
 `run(default_mind=MyMind(), skip=True, load='mygrid.json', play=True)`
 
 ### Example 2
 
-The following code will scale (magnify) the graphics by a factor of 2, and disable the tooltips.
+<p align="justify">
+The following code will scale (magnify) the graphics by a factor of 2, and disable the tooltips.</p>
 
 `run(default_mind=MyMind(), scale=2, tooltips=False)`
 
 ### Example 3
 
-The following code will decrease the latency between cycles from 1 second to 0.1 seconds.
+<p align="justify">
+The following code will decrease the latency between cycles from 1 second to 0.1 seconds.</p>
 
 `run(default_mind=MyMind(), speed=0.9)`
 
 ### Example 4
 
-The following code will override the default effort value (`1`) for `VWMoveAction` and `VWTurnAction`. Please note that the action names are specified as class names (not strings), and the effort values must be integers.
+<p align="justify">
+The following code will override the default effort value (<code>1</code>) for <code>VWMoveAction</code> and <code>VWTurnAction</code>. Please note that the action names are specified as class names (not strings), and the effort values must be integers.</p>
 
 `run(default_mind=MyMind(), efforts={VWMoveAction: 10, VWTurnAction: 5})`
 
 
 ## Using subclasses to better organise the agent minds
 
-Section [[6|6)-Installing-and-Running]] illustrates the relationship between `default_mind`, and the coloured minds in `run()`. From a conceptual point of view, it is possible that the coloured minds share some common behaviours, while differing on more specific ones. It is possible to capture such idea with a configuration consisting of a super class containing the common behaviours, and subclasses specyfing the peculiar ones.
+<p align="justify">
+The relationship between <code>default_mind</code>, and the coloured minds in <code>run()</code> is explained in detail [[here|6)-Installing-and-Running#Run]]. From a conceptual point of view, it is possible that the coloured minds share some common behaviours, while differing on more specific ones. It is possible to capture such idea with a configuration consisting of a super class containing the common behaviours, and subclasses specyfing the peculiar ones.</p>
 
-The following is a simple example of smart subclassing which shows two mind surrogates, one of which is a subclass of the other. The subclass (`OrangeMind`) inherits the `DefaultMind`'s  methods (including `revise()`). It also overrides the `decide()` method by turning left rather than right.
+<p align="justify">
+The following is a simple example of smart subclassing which shows two mind surrogates, one of which is a subclass of the other. The subclass (<code>OrangeMind</code>) inherits the <code>DefaultMind</code>'s  methods (including <code>revise()</code>). It also overrides the <code>decide()</code> method by turning left rather than right.</p>
 
 ```python
 # ...
