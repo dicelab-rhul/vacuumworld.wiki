@@ -55,14 +55,14 @@ Suppose a <code>VWActor</code> named <code>actor</code>:</p>
 
 - <p align="justify"><code>actor.get_id()</code> the unique identifier of a <code>VWActor</code>. A <code>VWActor</code> can send messages to another <code>VWActor</code> only if it knows its ID.</p>
 - <p align="justify"><code>actor.get_colour()</code> the <code>Colour<code> of a <code>VWActor</code>. For a <code>VWCleaningAgent</code> (i.e., <code>Colour.green</code>, <code>Colour.orange</code>, <code>Colour.white</code>), this determines what kind of <code>VWDirt</code> it can clean. A <code>Colour.white<code> <code>VWCleaningAgent<code> can clean any <code>VWDirt</code>. <code>VWUser</code>s, on the other hand, exhibit <code>Colour.user</code>.</p>
-- <p align="justify"><code>actor.get_orientation()</code> the <code>Orientation</code> of a <code>VWActor<code> as a cardinal direction (<code>Orientation.north</code>, <code>Orientation.east</code>, <code>Orientation.south</code>, <code>Orientation.west</code>).</p>
+- <p align="justify"><code>actor.get_orientation()</code> the <code>Orientation</code> of a <code>VWActor</code> as a cardinal direction (<code>Orientation.north</code>, <code>Orientation.east</code>, <code>Orientation.south</code>, <code>Orientation.west</code>).</p>
 
 ### `VWDirtAppearance` API
 
 <p align="justify">
 Suppose a <code>VWDirtAppearance</code> named <code>dirt</code>:</p>
 
-- <p align="justify"><code>dirt.get_colour()</code> the <code>Colour</code> of a <code>VWDirt</code>. VacuumWorld only features pieces of <code>VWDirt<code> exhibiting <code>Colour.green</code> and <code>Colour.orange</code>.</p>
+- <p align="justify"><code>dirt.get_colour()</code> the <code>Colour</code> of a <code>VWDirt</code>. VacuumWorld only features pieces of <code>VWDirt</code> exhibiting <code>Colour.green</code> and <code>Colour.orange</code>.</p>
 
 ### `Orientation` API
 
