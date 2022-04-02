@@ -5,7 +5,7 @@
 Python is not a strictly typed language. While that allows for some flexibility, it can make difficult to track the type of a certain variable without running the program. Type hints allow to keep track of the type of variables, attributes, method parameters, return types, etc. Together with a good IDE (e.g., <a href="https://code.visualstudio.com/">Visual Studio Code</a>) and a static code analyser (e.g., the one included in the Python extension for Visual Studio Code), type hints can be used to discover bugs before the program is run at all.</p>
 
 <p align="justify">
-For an introduction on type hints, read [the official documentation](https://docs.python.org/3/library/typing.html). We strongly recommend you **always** use type hints whenever possible in your code. You may have notice that this Wiki always uses type hints in every code example.</p>
+For an introduction on type hints, read <a href="https://docs.python.org/3/library/typing.html">the official documentation</a>. We strongly recommend you <b>always</b> use type hints whenever possible in your code. You may have notice that this Wiki always uses type hints in every code example.</p>
 
 ## Live debugging with IPython
 
