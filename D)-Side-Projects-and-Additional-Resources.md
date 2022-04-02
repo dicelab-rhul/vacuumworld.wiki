@@ -22,5 +22,6 @@ The repository is can be found [here](https://github.com/sekhar989/vacuumworld-g
 
 # Projects for MSc Students
 
-If you are interested in a project that involves intelligent agents, multi-agent systems, reinforcement learning or related, make contact with the lab tutors or course leader - we always have projects for students but we are also interested to hear your ideas.
+<p align="justify">
+If you are interested in a project that involves intelligent agents, multi-agent systems, reinforcement learning or related, make contact with the lab tutors or course leader - we always have projects for students but we are also interested to hear your ideas.</p>
 
