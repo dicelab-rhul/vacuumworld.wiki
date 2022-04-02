@@ -16,17 +16,19 @@
 
 ## Actors, Dirts, and Locations
 
-- <p align="justify"><code>actor</code> and <code>dirts</code> can be dragged with the mouse onto a <code>location</code>.</p>
+- <p align="justify"><code>VWActor</code> and <code>VWDirt</code> icons can be dragged with the mouse onto a <code>VWLocation</code> area.</p>
 
-    - <p align="justify">A <code>location</code> can contain both an <code>actor</code> (<code>agent</code> or <code>user</code>) and a <code>dirt</code>, in which case the <code>dirt</code> will be placed behind the <code>actor</code>.</p>
+    - <p align="justify">A <code>VWLocation</code> area can contain both a <code>VWActor</code> (<code>VWAgent</code> or <code>VWUser</code>) icon, and a <code>VWDirt</code> icon, in which case the <code>VWDirt</code> icon will be placed behind the <code>VWActor</code> icon.</p>
 
-    - <p align="justify">Dragging onto an already filled <code>location</code> (e.g. an <code>actor</code> onto another <code>actor</code>) will replace the old <code>actor</code>. Same for <code>dirts</code>.</p>
+    - <p align="justify">Dragging a <code>VWActor</code> icon onto a <code>VWLocation</code> area that already contains a <code>VWActor</code> icon will cause the latter icon to replace the former one, and the latter <code>VWActor</code> to replace the former one.</p>
 
-- <p align="justify"><code>Actors</code> and <code>dirts</code> can be removed by double clicking on their <code>location</code>.</p>
+    - <p align="justify">Similarly, if a <code>VWDirt</code> icon is dragged onto a <code>VWLocation</code> area that already contains a <code>VWDirt</code> icon, then the latter icon will replace the former one, and the latter <code>VWDirt</code> will replace the former one.</p>
 
-- <p align="justify">Clicking on a <code>location</code> will select it.</p>
+- <p align="justify"><code>VWActor</code> icons, and <code>VWDirt</code> icons (and, therefore, the corresponding <code>VWActor</code>s, and <code>VWDirt</code>s) can be removed by double clicking on the <code>VWLocation</code> areas where they are placed.</p>
 
-- <p align="justify">An <code>actor</code> can be move rotated by selecting its <code>location</code> and pressing <code>Left</code>, or <code>D</code> to rotate clockwise, and <code>Right</code>, or <code>A</code> to rotate anti-clockwise.</p>
+- <p align="justify">Clicking on a <code>VWLocation</code> area will select it.</p>
+
+- <p align="justify">A <code>VWActor</code> icon (and, therefore, the corresponding <code>VWActor</code>) can be rotated by selecting its <code>VWLocation</code> area, and pressing <code>Left</code>, or <code>A</code> to rotate counterclockwise, and <code>Right</code>, or <code>D</code> to rotate clockwise.</p>
 
 ## Buttons
 
@@ -40,12 +42,12 @@ To save a specific configuration, write the file name in the text box above the 
   <tr>
     <th> Save </th>
     <th>[[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/save.png]]</th>
-    <td> Save the current configuration. If no filename is specified, a random one will be chosen.</td>
+    <td> Saves the current configuration. If no filename is specified, a random one will be chosen.</td>
   </tr>
   <tr>
     <th> Load </th>
     <th>[[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/load.png]]</th>
-    <td> Load a previously saved configuration. </td>
+    <td> Loads a previously saved configuration. </td>
   </tr>
 </table> 
 
@@ -59,32 +61,32 @@ The details of each in-simulation control button can be found below.</p>
   <tr>
     <th> Play </th>
     <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/play.png]] </th>
-    <td> Start the simulation. </td>
+    <td> Starts the simulation. </td>
   </tr>
    <tr>
     <th> Pause </th>
     <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/pause.png]] </th>
-    <td> Pause the simulation. </td>
+    <td> Pauses the simulation. </td>
   </tr>
   <tr>
     <th> Stop </th>
     <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/stop.png]] </th>
-    <td> Stop the simulation. Stopping the simulation will reset all of the agents. </td>
+    <td> Stops the simulation. Stopping the simulation will reset all of the <code>VWAgentMind</code>s. </td>
   </tr>
   <tr>
     <th> Speed </th>
     <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/fast.png]] </th>
-    <td> Increase the simulation speed (will be reset when the simulation stops). </td>
+    <td> Increases the simulation speed (will be reset when the simulation stops). </td>
   </tr>
   <tr>
     <th> Reset </th>
     <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/reset.png]] </th>
-    <td> Reset the configuration (remove any agents and dirts from the grid). </td>
+    <td> Clears the grid (and the corresponding VWEnvironment) by removing everything. </td>
   </tr>
   <tr>
     <th> Difficulty </th>
     <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/difficulty.png]] </th>
-    <td> Increases the cognitive capacity of the user actor. </td>
+    <td> Increases the cognitive capacity of any <code>VWUser</code>. </td>
   </tr>
   <tr>
     <th> Guide </th>
