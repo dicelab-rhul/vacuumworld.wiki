@@ -5,10 +5,10 @@ Actions are events that cause the environment to evolve. Agents can attempt acti
 
 ## Physical Actions
 
--   `VWMoveAction`: it moves an agent from one adjacent location to another in the forward direction of the agent's current orientation. The action is impossible (and therefore will not be executed) if the `VWLocation` ahead is already occupied by another `VWActor` or does not exist (i.e., it is out-of-bounds).
--   `VWTurnAction(direction: Direction)`: it turns an agent as specified by the parameter `direction`. Such `Direction` may be one of `Direction.right` and `Direction.left`.
--   `VWCleanAction()`: it cleans a compatible dirt that currently resides at the agents location. A compatible dirt is one of correct `Colour` (orange for orange agents, green for green agents and both orange and green for white agents). The action is impossible (and, therefore, will ot be executed) if there is no dirt on the agent's `VWLocation` or if the dirt is not compatible.
--   `VWIdleAction()`: it makes no changes to the environment state - it is the do-nothing action. 
+- <p align="justify"><code>VWMoveAction</code>: it moves an agent from one adjacent location to another in the forward direction of the agent's current orientation. The action is impossible (and therefore will not be executed) if the <code>VWLocation</code> ahead is already occupied by another <code>VWActor</code> or does not exist (i.e., it is out-of-bounds).</p>
+- <p align="justify"><code>VWTurnAction(direction: Direction)</code>: it turns an agent as specified by the parameter <code>direction</code>. Such <code>Direction</code> may be one of <code>Direction.right</code> and <code>Direction.left</code>.</p>
+- <p align="justify"><code>VWCleanAction()</code>: it cleans a compatible dirt that currently resides at the agents location. A compatible dirt is one of correct <code>Colour</code> (orange for orange agents, green for green agents and both orange and green for white agents). The action is impossible (and, therefore, will ot be executed) if there is no dirt on the agent's <code>VWLocation</code> or if the dirt is not compatible.</p>
+- <p align="justify"><code>VWIdleAction()</code>: it makes no changes to the environment state - it is the do-nothing action.</p>
 
 ## Code example with physical actions only
 
@@ -29,10 +29,11 @@ def decide(self) -> Union[VWAction, Tuple[VWAction]]:
 
 ## Communicative Actions
 
--   `VWSpeakAction(message: Union[int, float, str, list, tuple, dict], recipients: Iterable, sender_id: str)`: it sends a `BccMessage` wrapping the content of `message` to another agent or group of agents. It requires a set of recipient IDs and some content. If `recipients` contains no value, the message will be "broadcasted" to all agents.
--   `VWBroadcastAction(message: Union[int, float, str, list, tuple, dict], sender_id: str)`: equivalent to a `VWSpeakAction` with an empty set of recipients.
+- <p align="justify"><code>VWSpeakAction(message: Union[int, float, str, list, tuple, dict], recipients: Iterable, sender_id: str)</code>: it sends a <code>BccMessage</code> wrapping the content of <code>message</code> to another agent or group of agents. It requires a set of recipient IDs and some content. If <code>recipients</code> is an empty <code>List</code>, the message will be broadcasted to all <code>VWActor</code>s.</p>
+- <p align="justify"><code>VWBroadcastAction(message: Union[int, float, str, list, tuple, dict], sender_id: str)</code>: equivalent to a <code>VWSpeakAction</code> with an empty <code>List</code> of recipients.</p>
 
-An agent is able to send a single `BccMessage` (with 1 or more recipient) per cycle (via `VWSpeakAction` or `VWBroadcastAction`), and perform a single physical `VWAction` (any other action) per cycle. An example of the `decide` method is given below.
+<p align="justify">
+An agent is able to send a single <code>BccMessage</code> (with 1 or more recipients) per cycle (via <code>VWSpeakAction</code> or <code>VWBroadcastAction</code>), and perform a single physical <code>VWAction</code> (any other action) per cycle. An example of the <code>decide()</code> method is given below.</p>
 
 ## Code example with communicative actions only
 
