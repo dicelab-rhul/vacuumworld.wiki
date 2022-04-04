@@ -89,7 +89,7 @@ if __name__ == "__main__":
 ```
 
 <p align="justify">
-Run this file in your chosen IDE or from the command line with <code>python mymind.py</code> (assuming the file name is <code>mymind.py</code>). The interface you will be presented with is described in detail [[here|Interface]].</p>
+Run this file in your chosen IDE or from the command line with <code>python mymind.py</code> (assuming the file name is <code>mymind.py</code>). The GUI you will be presented with is described in detail [[here|User Interface]].</p>
 
 <p align="justify">
 <b>Important note:</b> many arguments can be passed to <code>run()</code>. The less important ones are presented, and discussed [[here|Tips]]. On the other hand, four arguments are crucial: <code>default_mind</code>, <code>white_mind</code>, <code>green_mind</code>, and <code>orange_mind</code>. The first one (<code>default_mind</code>) has not a default value, and must always be passed, except for a specific scenario highlighted below. The value assigned to <code>default_mind</code> represents the default mind that every agent will receive, unless a more specific mind overrides it for certain types of agents. Speaking of which, passing a non-<code>NoneType</code> value to <code>white_mind</code>, will override the default mind for white agents. A similar consideration can be made for the <code>green_mind</code> and <code>orange_mind</code> arguments. The only case when <code>default_mind</code> can be left unassigned is when <code>white_mind</code>, <code>green_mind</code>, and <code>orange_mind</code> are all assigned. In any other case, not assigning <code>default_mind</code> will trigger an error.</p>
