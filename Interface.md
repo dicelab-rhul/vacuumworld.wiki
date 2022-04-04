@@ -16,7 +16,9 @@
 [[https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/meta-imgs/ui.png]] 
 </div>
 
-## Actors, Dirts, and Locations
+## Simulation Window
+
+### Actors, Dirts, and Locations
 
 - <p align="justify"><code>VWActor</code> and <code>VWDirt</code> icons can be dragged with the mouse onto a <code>VWLocation</code> area.</p>
 
@@ -31,8 +33,6 @@
 - <p align="justify">Clicking on a <code>VWLocation</code> area will select it.</p>
 
 - <p align="justify">A <code>VWActor</code> icon (and, therefore, the corresponding <code>VWActor</code>) can be rotated by selecting its <code>VWLocation</code> area, and pressing <code>Left</code>, or <code>A</code> to rotate counterclockwise, and <code>Right</code>, or <code>D</code> to rotate clockwise.</p>
-
-## Simulation Window
 
 ### Buttons
 
