@@ -4,7 +4,7 @@
 * [[The VacuumWorld Abstraction|The VacuumWorld Abstraction]]
 * [[Real World vs Simulated Actors|Real World vs Simulated Actors]]
 * [[Installing and Running|Installing and Running]]
-* [[Interface|Interface]]
+* [[Interface|User Interface]]
 * [[Cycle|Cycle]]
 * [[Perception API|Perceptions]]
 * [[Wall API|Wall]]
