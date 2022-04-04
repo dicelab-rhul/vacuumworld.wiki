@@ -2,12 +2,13 @@
 
 ## How to install VacuumWorld
 
-<p align="justify">
-<b>WARNING</b>: do <b>NOT</b> run <code>pip install vacuumworld</code>, as that command will install an obsolete and unstable version.</p>
+### Disclaimer
 
 <p align="justify">
 VacuumWorld requires <code>Python 3.9+</code> (<code>3.10.x</code> works as well) on a compatible GNU/Linux. Unfortunately, Windows and MacOS are not supported at the moment. The main reason is that <code>tkinter</code>, the python graphical library VacuumWorld is built on the top of, is known to be unstable on both. Although in principle it might be possible to install and run VacuumWorld on some very specific MacOS and Windows configurations, we cannot provide any support in that regard.</p>
 
+<p align="justify">
+Please do <b>NOT</b> run <code>pip install vacuumworld</code>, as that command will install an obsolete and unstable version.</p>
 
 ### Step 1: create a Python Virtual Environment
 
