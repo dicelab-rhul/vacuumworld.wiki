@@ -43,7 +43,7 @@ After pressing the <code>Start</code> button, you will be presented with the sim
 #### Save, Load
 
 <p align="justify">
-To save a specific configuration, write the file name in the text box above the save and load buttons and press save . To load a previously saved configuration, write the file name in the text box and and press load. It is possible to perform a quick load on boot. Click <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/A)-Tips">here</a> to learn more about that.
+To save a specific configuration, write the file name in the text box above the save and load buttons and press save . To load a previously saved configuration, write the file name in the text box and and press load. It is possible to perform a quick load on boot. Click <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Tips">here</a> to learn more about that.
 
 
  <table style="width:100%">
