@@ -1,6 +1,6 @@
-# Interface
+# User Interface
 
-## Intial window
+## Initial window
 
 <p align="justify">After running VacuumWorld you will be presented the following:</p>
 
@@ -14,6 +14,9 @@
 
 
 ## Simulation window
+
+<p align="justify">
+After pressing the <code>Start</code> button, you will be presented the following:</p>
 
 <div align="center">
 [[https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/meta-imgs/ui.png]] 
