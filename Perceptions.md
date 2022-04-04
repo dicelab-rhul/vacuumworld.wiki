@@ -30,7 +30,7 @@ A <code>VWActor</code> can only observe at most a 3x2, or 2x3 area (depending on
 A <code>Direction</code> (<code>Direction.Left</code>, <code>Direction.Right</code>) is always relative to the <code>VWActor</code>'s current <code>Orientation</code>.</p>
 
 <p align="justify">
-Additionally, an <code>Observation</code> exposes a wall API ully described <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Wall#wall-api-for-observation">here</a>.</p>
+Additionally, an <code>Observation</code> exposes a wall API fully described <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Wall#wall-api-for-observation">here</a>.</p>
 
 ### `VWLocation` API
 
