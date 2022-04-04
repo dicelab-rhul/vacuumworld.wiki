@@ -2,7 +2,7 @@
 
 ## Initial window
 
-<p align="justify">After running VacuumWorld you will be presented the following:</p>
+<p align="justify">After running VacuumWorld you will be presented with the following:</p>
 
 <div align="center">
 [[https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/meta-imgs/main_menu.png]] 
@@ -16,7 +16,7 @@
 ## Simulation window
 
 <p align="justify">
-After pressing the <code>Start</code> button, you will be presented the following:</p>
+After pressing the <code>Start</code> button, you will be presented with the following:</p>
 
 <div align="center">
 [[https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/meta-imgs/ui.png]] 
