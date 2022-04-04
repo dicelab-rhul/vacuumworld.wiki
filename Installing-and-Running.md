@@ -30,7 +30,7 @@ Open a terminal, and navigate to the directory where you want the virtual enviro
 ```
 python3 -m pip install virtualenv
 python3 -m venv vw4
-source vw/bin/activate
+source vw4/bin/activate
 ```
 
 <p align="justify">
