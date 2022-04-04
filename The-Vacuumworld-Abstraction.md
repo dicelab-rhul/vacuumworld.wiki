@@ -14,8 +14,8 @@ A dirt is a passive object that is characterised by its colour - green or orange
 </p>
 
 <div align="center">
-<img src=https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/locations/dirt/green_dirt.png>
-<img src=https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/locations/dirt/orange_dirt.png>
+<img src=https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/locations/dirt/green_dirt.png>
+<img src=https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/locations/dirt/orange_dirt.png>
 </div>
 
 ## Actors
@@ -25,9 +25,9 @@ A dirt is a passive object that is characterised by its colour - green or orange
 Autonomous actors that are capable of performing <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/5)-Actions">actions</a> within the environment. An agent is characterised by its colour - white, green or orange. It is the job of agents to clean the grid of any dirt that may be present. Orange agents are able to clean only orange dirt, green agents, only green dirt, and white agents, both orange and green dirt. An agent can perform one physical action (e.g. move) and one communicative action (speak) per cycle.
 </p>
 <div align="center">
-<img src=https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/locations/agent/green.png>
-<img src=https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/locations/agent/orange.png>
-<img src=https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/locations/agent/white.png>
+<img src=https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/locations/agent/green.png>
+<img src=https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/locations/agent/orange.png>
+<img src=https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/locations/agent/white.png>
 </div>
 
 ### Users
@@ -35,7 +35,7 @@ Autonomous actors that are capable of performing <a href="https://github.com/dic
 Autonomous actors that move around the grid and instead of cleaning, make the grid dirty. A user may drop orange or green dirt on its current location.
 </p>
 <div align="center">
-<img src=https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/locations/agent/user.png>
+<img src=https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/locations/agent/user.png>
 </div>
 
 <p align="justify">
