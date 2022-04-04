@@ -9,6 +9,7 @@ Work in progress: being developed on the <a href="https://github.com/dicelab-rhu
 * <p align="justify">New <code>wall</code> API.</p>
 * <p align="justify">New <code>effort</code> system that allows actors to keep track of their effort towards a goal. Every <code>VWAction</code> has a default effort value (overridable via the <code>efforts</code> parameter of <code>run()</code>).</p>
 * <p align="justify">Minor changes for better compatibility with <code>Python3.10</code>.</p>
+* <p align="justify">Renamed the <code>master</code> branch to <code>main</code>.</p>
 <br/>
 
 # Every other previous version
