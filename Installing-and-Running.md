@@ -53,7 +53,7 @@ The last command will also install the required dependencies.</p>
 
 ---
 
-## Run
+## How to run VacuumWorld
 
 <p align="justify">
 Each coloured <code>VWCleaningAgent</code> that can be deployed in VacuumWorld has a <code>VWMind</code>. For it to function properly, we need to create a surrogate mind inherting from <code>ActorMindSurrogate</code>. Each <code>VWCleaningAgent</code> of the same colour automatically shares the same surrogate. Minimally, we must create a Python file that contains the surrogate(s) we want to use, and the <code>run()</code> method. A basic example where all coloured instances of <code>VWCleaningAgent</code> use the same surrogate is shown below.</p>
