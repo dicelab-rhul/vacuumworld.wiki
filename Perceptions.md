@@ -68,6 +68,7 @@ Suppose a <code>VWDirtAppearance</code> named <code>dirt</code>:</p>
 
 <p align="justify">
 The values in the <code>Orientation</code> enum can also be accessed (in orther to compare them with an <code>Orientation</code> object) using the dot notation:</p>
+
 - `Orientation.north`
 - `Orientation.east`
 - `Orientation.south`
