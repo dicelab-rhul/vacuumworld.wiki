@@ -1,5 +1,7 @@
 # Interface
 
+## Intial Window
+
 <p align="justify">After running VacuumWorld you will be presented the following:</p>
 
 <div align="center">
@@ -30,9 +32,11 @@
 
 - <p align="justify">A <code>VWActor</code> icon (and, therefore, the corresponding <code>VWActor</code>) can be rotated by selecting its <code>VWLocation</code> area, and pressing <code>Left</code>, or <code>A</code> to rotate counterclockwise, and <code>Right</code>, or <code>D</code> to rotate clockwise.</p>
 
-## Buttons
+## Simulation Window
 
-### Save, Load
+### Buttons
+
+#### Save, Load
 
 <p align="justify">
 To save a specific configuration, write the file name in the text box above the save and load buttons and press save . To load a previously saved configuration, write the file name in the text box and and press load. It is possible to perform a quick load on boot. Click <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/A)-Tips">here</a> to learn more about that.
@@ -52,7 +56,7 @@ To save a specific configuration, write the file name in the text box above the 
 </table> 
 
 
-### Simulation Control
+#### Simulation Control
 
 <p align="justify">
 The details of each in-simulation control button can be found below.</p>
@@ -95,7 +99,7 @@ The details of each in-simulation control button can be found below.</p>
   </tr>
 </table> 
 
-## Additional Options and Information
+### Additional Options and Information
 
 - <p align="justify">The <code>size</code> slider can be used to change the size of the grid, <code>3 &le; n &le; 13</code>.</p>
 
