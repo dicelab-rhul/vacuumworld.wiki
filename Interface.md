@@ -1,6 +1,6 @@
 # Interface
 
-## Intial Window
+## Intial window
 
 <p align="justify">After running VacuumWorld you will be presented the following:</p>
 
@@ -8,12 +8,12 @@
 [[https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/meta-imgs/main_menu.png]] 
 </div>
 
-* <p align="justify">Press <code>Start</code> to deploy the simulation interface where you can drag and drop the entities of the <code>VWEnvironment</code>, or load a previously saved configuration. The simulation interface is described in detail in the subsequent sections.</p>
+* <p align="justify">Press <code>Start</code> to deploy the simulation window where you can drag and drop the entities of the <code>VWEnvironment</code>, or load a previously saved configuration. The simulation interface is described in detail in the subsequent sections.</p>
 * <p align="justify">Press <code>Guide</code> to open a link to the project's GitHub page in a new browser window.</p>
 * <p align="justify">Press <code>Exit</code> to close VacuumWorld.</p>
 
 
-## Simulation Window
+## Simulation window
 
 <div align="center">
 [[https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/meta-imgs/ui.png]] 
