@@ -183,3 +183,33 @@ if __name__ == "__main__":
     # default_mind cannot be left unassigned, because not all the coloured minds are assigned.
     run(default_mind=DefaultMind(), orange_mind=OrangeMind())
 ```
+
+### Running Vacuumworld
+
+<p align="justify">
+First, make sure that your <code>virtualenv</code> is active:</p>
+
+#### If you used <code>virtualenvwrapper</code>
+
+<p align="justify">
+Open a terminal, and run the following command (assuming the name of your <code>virtualenv</code> is <code>vw4</code>):</p>
+
+```
+workon vw4
+```
+
+#### If you did not use <code>virtualenvwrapper</code>
+
+<p align="justify">
+Open a terminal, and navigate to the directory that contains the your <code>vw4</code> directory (assuming the name of your <code>virtualenv</code> is <code>vw4</code>). Then, run the following command:</p>
+
+```
+source vw4/bin/activate
+```
+
+<p align="justify">
+Either way, after you have activated the <code>virtualenv</code>, navigate to the directory where the file with the <code>run()</code> method is. Suppose such file is named <code>vw4_test.py</code>. Then, run the following command:</p>
+
+```
+python3 vw4_test.py
+```
