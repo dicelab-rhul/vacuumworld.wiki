@@ -91,6 +91,41 @@ if __name__ == "__main__":
     run(default_mind=MyMind())
 ```
 
+### Running Vacuumworld
+
+<p align="justify">
+First, make sure that your <code>virtualenv</code> is active:</p>
+
+#### If you used <code>virtualenvwrapper</code>
+
+<p align="justify">
+Open a terminal, and run the following command (assuming the name of your <code>virtualenv</code> is <code>vw4</code>):</p>
+
+```
+workon vw4
+```
+
+#### If you did not use <code>virtualenvwrapper</code>
+
+<p align="justify">
+Open a terminal, and navigate to the directory that contains the your <code>vw4</code> directory (assuming the name of your <code>virtualenv</code> is <code>vw4</code>). Then, run the following command:</p>
+
+```
+source vw4/bin/activate
+```
+
+<p align="justify">
+Either way, after you have activated the <code>virtualenv</code>, navigate to the directory where the file with the <code>run()</code> method is. Suppose such file is named <code>vw4_test.py</code>. Then, run the following command:</p>
+
+```
+python3 vw4_test.py
+```
+
+<p align="justify">
+VacuumWorld runs by default with a GUI. You can find a detailed explanation of it <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/User-Interface">here</a>.</p>
+
+### Notes regarding how to run VacuumWorld
+
 <p align="justify">
 <b>Important note A:</b> many arguments can be passed to <code>run()</code>. The less important ones are presented, and discussed [[here|Tips]]. On the other hand, four arguments are crucial: <code>default_mind</code>, <code>white_mind</code>, <code>green_mind</code>, and <code>orange_mind</code>. The first one (<code>default_mind</code>) has not a default value, and must always be passed, except for a specific scenario highlighted below. The value assigned to <code>default_mind</code> represents the default mind that every agent will receive, unless a more specific mind overrides it for certain types of agents. Speaking of which, passing a non-<code>NoneType</code> value to <code>white_mind</code>, will override the default mind for white agents. A similar consideration can be made for the <code>green_mind</code> and <code>orange_mind</code> arguments. The only case when <code>default_mind</code> can be left unassigned is when <code>white_mind</code>, <code>green_mind</code>, and <code>orange_mind</code> are all assigned. In any other case, not assigning <code>default_mind</code> will trigger an error.</p>
 
@@ -179,34 +214,4 @@ class OrangeMind(ActorMindSurrogate):
 if __name__ == "__main__":
     # default_mind cannot be left unassigned, because not all the coloured minds are assigned.
     run(default_mind=DefaultMind(), orange_mind=OrangeMind())
-```
-
-### Running Vacuumworld
-
-<p align="justify">
-First, make sure that your <code>virtualenv</code> is active:</p>
-
-#### If you used <code>virtualenvwrapper</code>
-
-<p align="justify">
-Open a terminal, and run the following command (assuming the name of your <code>virtualenv</code> is <code>vw4</code>):</p>
-
-```
-workon vw4
-```
-
-#### If you did not use <code>virtualenvwrapper</code>
-
-<p align="justify">
-Open a terminal, and navigate to the directory that contains the your <code>vw4</code> directory (assuming the name of your <code>virtualenv</code> is <code>vw4</code>). Then, run the following command:</p>
-
-```
-source vw4/bin/activate
-```
-
-<p align="justify">
-Either way, after you have activated the <code>virtualenv</code>, navigate to the directory where the file with the <code>run()</code> method is. Suppose such file is named <code>vw4_test.py</code>. Then, run the following command:</p>
-
-```
-python3 vw4_test.py
 ```
