@@ -56,7 +56,7 @@ The last command will also install the required dependencies.</p>
 ## Run
 
 <p align="justify">
-In order to run VacuumWorld we must first create a Python file that contains the <code>AgentMindSurrogate</code> we want to use. The general structure of the file is outlined below:</p>
+In order to deploy <code>VWCleaningAgent</code>s in VacuumWorld, we need to create a surrogate of their <code>VWMind</code>. In order to do so, we must create a Python file that contains the <code>AgentMindSurrogate</code> we want to use. The general structure of the file is outlined below:</p>
 
 ```python
 from typing import Iterable, Tuple, Union
