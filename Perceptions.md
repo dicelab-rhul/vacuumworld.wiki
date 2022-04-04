@@ -9,7 +9,7 @@ At the beginning of each environment cycle an agent agent will <code>perceive()<
 A <code>VWActor</code> can only observe at most a 3x2, or 2x3 area (depending on its position, and <code>Orientation</code>), as highlighted in the figure below:</p>
 
 <div align="center">
-<img src="https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/meta-imgs/grid_with_perception_range.png"></img>
+<img src="https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/meta-imgs/grid_with_perception_range.png"></img>
 <p>The area that is observable by <code>VWActor</code>s is highlighted in grey.</p>
 </div>
 
