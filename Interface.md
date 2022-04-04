@@ -12,11 +12,12 @@
 * <p align="justify">Press <code>Guide</code> to open a link to the project's GitHub page in a new browser window.</p>
 * <p align="justify">Press <code>Exit</code> to close VacuumWorld.</p>
 
+
+## Simulation Window
+
 <div align="center">
 [[https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/meta-imgs/ui.png]] 
 </div>
-
-## Simulation Window
 
 ### Actors, Dirts, and Locations
 
