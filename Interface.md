@@ -3,7 +3,7 @@
 <p align="justify">After running VacuumWorld you will be presented the following:</p>
 
 <div align="center">
-[[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/meta-imgs/main_menu.png]] 
+[[https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/meta-imgs/main_menu.png]] 
 </div>
 
 * <p align="justify">Press <code>Start</code> to continue to the simulation interface, see figure below. The simulation interface is described in detail in the subsequent sections.</p>
@@ -11,7 +11,7 @@
 * <p align="justify">Press <code>Exit</code> to close VacuumWorld.</p>
 
 <div align="center">
-[[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/meta-imgs/ui.png]] 
+[[https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/meta-imgs/ui.png]] 
 </div>
 
 ## Actors, Dirts, and Locations
