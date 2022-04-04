@@ -29,6 +29,9 @@ A <code>VWActor</code> can only observe at most a 3x2, or 2x3 area (depending on
 <p align="justify">
 A <code>Direction</code> (<code>Direction.Left</code>, <code>Direction.Right</code>) is always relative to the <code>VWActor</code>'s current <code>Orientation</code>.</p>
 
+<p align="justify">
+Additionally, an <code>Observation</code> exposes a wall API ully described <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Wall#wall-api-for-observation">here</a>.</p>
+
 ### `VWLocation` API
 
 <p align="Justify">
@@ -37,7 +40,7 @@ Suppose a <code>VWLocation</code> named <code>location</code>:</p>
 - <p align="justify"><code>location.get_coord()</code> the <code>Coord</code> (essentially a wrapper for a pair of (x,y) coordinates) of the <code>VWLocation</code>.</p>
 - <p align="justify"><code>location.get_actor_appearance()</code> the <code>VWActorAppearance</code> in the <code>VWLocation</code> (i.e., the appearance of the <code>VWActor</code> or <code>None</code> if no <code>VWActor</code> is present).</p>
 - <p align="justify"><code>location.get_dirt_appearance()</code> the <code>VWDirtAppearance</code> in the <code>VWLocation</code> (i.e., the appearance of the <code>VWDirt</code> or <code>None</code> if no <code>VWDirt</code> is present).</p>
-- <p align="justify"><code>location.get_get_wall_info()</code> a <code>Dict[Orientation, bool]</code> encoding whether or not the <code>VWLocation</code> contains walls on each cardinal point. This method is part of the wall API fully described <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Wall">here</a>.</p>
+- <p align="justify"><code>location.get_get_wall_info()</code> a <code>Dict[Orientation, bool]</code> encoding whether or not the <code>VWLocation</code> contains walls on each cardinal point. This method is part of the wall API fully described <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Wall#wall-api-for-vwlocation">here</a>.</p>
 
 <p align="justify">
 In the context of VacuumWorld a <code>VWActorAppearance</code> is the appearance of either a <code>VWCleaningAgent</code>, or a <code>VWUser</code>. An <code>Optional[VWLocation]</code> return value means that it will be either a <code>VWLocation</code>, or <code>None</code>. In the context of an <code>Optional[VWLocation]</code> return value from the <code>Observation</code> API (e.g., <code>get_forward()</code>), such value is <code>None</code> in the case of a non-existent <code>VWLocation</code> that is out of bounds (i.e. off the grid, according to its <code>Coord</code>). You should always check that any <code>Optional[VWLocation]</code> is not <code>None</code> before accessing any fields, in order to avoid exceptions.</p>
