@@ -41,12 +41,12 @@ To save a specific configuration, write the file name in the text box above the 
  <table style="width:100%">
   <tr>
     <th> Save </th>
-    <th>[[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/save.png]]</th>
+    <th>[[https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/save.png]]</th>
     <td> Saves the current configuration. If no filename is specified, a random one will be chosen.</td>
   </tr>
   <tr>
     <th> Load </th>
-    <th>[[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/load.png]]</th>
+    <th>[[https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/load.png]]</th>
     <td> Loads a previously saved configuration. </td>
   </tr>
 </table> 
@@ -60,37 +60,37 @@ The details of each in-simulation control button can be found below.</p>
 <table style="width:100%">
   <tr>
     <th> Play </th>
-    <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/play.png]] </th>
+    <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/play.png]] </th>
     <td> Starts the simulation. </td>
   </tr>
    <tr>
     <th> Pause </th>
-    <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/pause.png]] </th>
+    <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/pause.png]] </th>
     <td> Pauses the simulation. </td>
   </tr>
   <tr>
     <th> Stop </th>
-    <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/stop.png]] </th>
+    <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/stop.png]] </th>
     <td> Stops the simulation. Stopping the simulation will reset all of the <code>VWAgentMind</code>s. </td>
   </tr>
   <tr>
     <th> Speed </th>
-    <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/fast.png]] </th>
+    <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/fast.png]] </th>
     <td> Increases the simulation speed (will be reset when the simulation stops). </td>
   </tr>
   <tr>
     <th> Reset </th>
-    <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/reset.png]] </th>
+    <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/reset.png]] </th>
     <td> Clears the grid (and the corresponding <code>VWEnvironment</code>) by removing everything. </td>
   </tr>
   <tr>
     <th> Difficulty </th>
-    <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/difficulty.png]] </th>
+    <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/difficulty.png]] </th>
     <td> Increases the cognitive capacity of any <code>VWUser</code>. </td>
   </tr>
   <tr>
     <th> Guide </th>
-    <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/master/vacuumworld/res/guide.png]] </th>
+    <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/guide.png]] </th>
     <td> Opens a link to the project's GitHub page in a new browser window. </td>
   </tr>
 </table> 
