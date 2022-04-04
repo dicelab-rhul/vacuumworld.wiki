@@ -22,7 +22,7 @@ A dirt is a passive object that is characterised by its colour - green or orange
 
 ### Cleaning Agents
 <p align="justify">
-Autonomous actors that are capable of performing <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/5)-Actions">actions</a> within the environment. An agent is characterised by its colour - white, green or orange. It is the job of agents to clean the grid of any dirt that may be present. Orange agents are able to clean only orange dirt, green agents, only green dirt, and white agents, both orange and green dirt. An agent can perform one physical action (e.g. move) and one communicative action (speak) per cycle.
+Autonomous actors that are capable of performing <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Actions">actions</a> within the environment. An agent is characterised by its colour - white, green or orange. It is the job of agents to clean the grid of any dirt that may be present. Orange agents are able to clean only orange dirt, green agents, only green dirt, and white agents, both orange and green dirt. An agent can perform one physical action (e.g. move) and one communicative action (speak) per cycle.
 </p>
 <div align="center">
 <img src=https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/locations/agent/green.png>
@@ -39,5 +39,5 @@ Autonomous actors that move around the grid and instead of cleaning, make the gr
 </div>
 
 <p align="justify">
-Both cleaning and user agents autonomy arises from a decision making procedure that will be discussed in more detail <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/3)-Cycle">here</a>.
+Both cleaning and user agents autonomy arises from a decision making procedure that will be discussed in more detail <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Cycle">here</a>.
 </p>
