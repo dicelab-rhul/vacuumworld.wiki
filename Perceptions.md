@@ -23,11 +23,14 @@ A <code>VWActor</code> can only observe at most a 3x2, or 2x3 area (depending on
 - <p align="justify"><code>observation.get_forward()</code> an <code>Optional[VWLocation]</code> which is the forward <code>VWLocation</code>, if it exists, <code>None</code> otherwise.</p>
 - <p align="justify"><code>observation.get_forwardleft()</code> an <code>Optional[VWLocation]</code> which is the forward-left <code>VWLocation</code>, if it exists, <code>None</code> otherwise.</p>
 - <p align="justify"><code>observation.get_forwardright()</code> an <code>Optional[VWLocation]</code> which is the forward-right <code>VWLocation</code>, if it exists, <code>None</code> otherwise.</p>
-- <p align="justify"><code>observation.get_center()</code> the <code>Optional[VWLocation]</code> which is the <code>VWLocation</code> at the center of the observation. Note that, despite the <code>Optional</code>, this <code>VWLocation</code> always exists (i.e., it is never <code>None</code>), and always contains the appearance of the observing <code>VWActor</code>.</p>
-
+- <p align="justify"><code>observation.get_center()</code> the <code>Optional[VWLocation]</code> which is the <code>VWLocation</code> at the center of the observation. Note that, despite this <code>VWLocation</code> being the one containing the <code>VWActorAppearance</code> of the observing <code>VWActor</code>, it is possible for <code>get_center()</code> to return <code>None</code>. One possible instance of this is when you stop the simulation, add another <code>VWActor</code>, and restart the simulation.</p>
+- <p align="justify"><code>observation.is_empty()</code> <code>True</code> if the <code>observation</code> does not contain any <code>VWLocation</code>, <code>False</code> otherwise.</p>
 
 <p align="justify">
-A <code>Direction</code> (<code>Direction.Left</code>, <code>Direction.Right</code>) is always relative to the <code>VWActor</code>'s current <code>Orientation</code>.</p>
+<b>IMPORTANT</b>: the concepts of left, right, forward/ahead, backward/behind, forward-left, and forward-right, as well as <code>Direction.left</code>, and <code>Direction.right</code> are all relative to the <code>Orientation</code> of the observing <code>VWActor</code>.</p>
+
+<p align="justify">
+<b>IMPORTANT</b>: whenever the return value of a method is an <code>Optional</code>, you should check that it is not <code>None</code> before calling any of its API methods. Failure to do so could result in an <code>AttributeError</code></p>
 
 <p align="justify">
 Additionally, an <code>Observation</code> exposes a wall API fully described <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Wall#wall-api-for-observation">here</a>.</p>
@@ -43,7 +46,7 @@ Suppose a <code>VWLocation</code> named <code>location</code>:</p>
 - <p align="justify"><code>location.get_get_wall_info()</code> a <code>Dict[Orientation, bool]</code> encoding whether or not the <code>VWLocation</code> contains walls on each cardinal point. This method is part of the wall API fully described <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Wall#wall-api-for-vwlocation">here</a>.</p>
 
 <p align="justify">
-In the context of VacuumWorld a <code>VWActorAppearance</code> is the appearance of either a <code>VWCleaningAgent</code>, or a <code>VWUser</code>. An <code>Optional[VWLocation]</code> return value means that it will be either a <code>VWLocation</code>, or <code>None</code>. In the context of an <code>Optional[VWLocation]</code> return value from the <code>Observation</code> API (e.g., <code>get_forward()</code>), such value is <code>None</code> in the case of a non-existent <code>VWLocation</code> that is out of bounds (i.e. off the grid, according to its <code>Coord</code>). You should always check that any <code>Optional[VWLocation]</code> is not <code>None</code> before accessing any fields, in order to avoid exceptions.</p>
+In the context of VacuumWorld a <code>VWActorAppearance</code> is the appearance of either a <code>VWCleaningAgent</code>, or a <code>VWUser</code>. An <code>Optional[VWLocation]</code> return value means that it will be either a <code>VWLocation</code>, or <code>None</code>. In the context of an <code>Optional[VWLocation]</code> return value from the <code>Observation</code> API (e.g., <code>get_forward()</code>), such value is <code>None</code> in the case of a non-existent <code>VWLocation</code> that is out of bounds (i.e. off the grid, according to its <code>Coord</code>). As already mentioned, you should always check that any <code>Optional[VWLocation]</code> is not <code>None</code> before calling any of its API methods, in order to avoid a potential <code>AttributeError</code>.</p>
 
 <p align="justify">
 It is possible to access the <code>x</code> and </code>y</code> values from a <code>Coord</code> object using the dot notation. Suppose a <code>Coord</code> named <code>coordinate</code>:</p>
