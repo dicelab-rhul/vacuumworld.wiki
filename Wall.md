@@ -1,7 +1,7 @@
 # The wall
 
 <p align="justify">
-VacuumWorld 4.2.2+ include the Wall API. It is a different way to check for the borders of the grid.</p>
+VacuumWorld 4.2.2+ include the so called Wall API. It is a different way to check for the borders of the grid.</p>
 
 <p align="justify">
 Each <code>VWLocation</code> that has no neighbour on a particular side (with respect to the <code>Orientation</code> enum), exhibits a wall on that particular side. In particular:</p>
