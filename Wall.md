@@ -7,7 +7,7 @@ VacuumWorld 4.2.2+ include the so called Wall API. It is a different way to chec
 Each <code>VWLocation</code> that has no neighbour on a particular side (with respect to the <code>Orientation</code> enum), exhibits a wall on that particular side. In particular:</p>
 
 - <p align="justify">Every <code>VWLocation</code> at the top of the grid has a wall on <code>Orientation.north</code>.</p>
-- <p align="justify">Every <code>VWLocation</code> at the bottom of the grid has a wall on <code>Orientation.soutth</code>.</p>
+- <p align="justify">Every <code>VWLocation</code> at the bottom of the grid has a wall on <code>Orientation.south</code>.</p>
 - <p align="justify">Every <code>VWLocation</code> at the extreme left of the grid has a wall on <code>Orientation.west</code>.</p>
 - <p align="justify">Every <code>VWLocation</code> at the extreme right of the grid has a wall on <code>Orientation.east</code>.</p>
 
