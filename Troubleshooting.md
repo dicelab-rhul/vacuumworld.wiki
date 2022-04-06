@@ -37,7 +37,7 @@ This page contains a number of useful checklists you can refer to when experienc
 
 ## Why does my code make VacuumWorld crash?
 
-- <p align="justify">Did you go through the <a href="#why-deos-vacuumworld-crash-as-soon-as-i-run-it">previous</a> checklist?</p>
+- <p align="justify">Did you go through the <a href="#why-does-vacuumworld-crash-as-soon-as-i-run-it">previous</a> checklist?</p>
 
 - <p align="justify">Did you pass the surrogate mind(s) you coded to <code>run()</code> correctly? You might want to re-check <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#notes-regarding-how-to-run-vacuumworld">this</a>.</p>
 
