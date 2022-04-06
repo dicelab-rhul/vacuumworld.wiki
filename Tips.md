@@ -3,7 +3,7 @@
 ## Additional arguments of `run()`
 
 <p align="justify">
-In addition to the mandatory arguments described [[here|Installing and Running#How to run VacuumWorld]], the <code>run()</code> function accepts the following optional parameters:<p>
+In addition to the mandatory arguments described [[here|Installing and Running#How to run VacuumWorld]], the <code>run()</code> function accepts the following optional arguments:<p>
 
 - <p align="justify"><code>gui: bool</code> If <code>False</code>, runs VacuumWorld without the GUI, and starts the simulation automatically from a saved environment whose path must be provided via the <code>load</code> parameter. If <code>True</code>, or omitted, the regular GUI is used.</p>
 
