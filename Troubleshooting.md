@@ -37,6 +37,10 @@ This page contains a number of useful checklists you can refer to when experienc
 
 - <p align="justify">Did you go through the <a href="#why-deos-vacuumworld-crash-as-soon-as-i-run-it">previous</a> checklist?</p>
 
+- <p align="justify">Did you pass the surrogate mind(s) you coded to <code>run()</code> correctly? You might want to re-check <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#notes-regarding-how-to-run-vacuumworld">this</a>.</p>
+
+- <p align="justify">If you passed additional parameters to <code>run()</code>, did you follow the rules specified <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Tips#additional-arguments-of-run">here</a>?</p>
+
 - <p align="justify">Did you check that the <code>Optional[VWLocation]</code> returned by an <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Perceptions#observation-api">Observation API method</a> is not <code>None</code> before calling any of its API methods?</p>
 
 - <p align="justify">More in general: are you checking (or asserting) that a return value (or a method parameter) is not <code>None</code> before calling any of its methods?</p>
@@ -46,3 +50,16 @@ This page contains a number of useful checklists you can refer to when experienc
 - <p align="justify">Are you using something that is specific to <code>python2</code> (such as the <code>print</code> statement rather than <code>print()</code>)? Remember, VacuumWorld requires and assumes <code>python3.8+</code>.</p>
 
 - <p align="justify">Did you try to load a corrupted file, or a file referring to an older version of VacuumWorld?</p>
+
+## Why does VacuumWorld instantly close without any error as soon as I run it?
+
+- <p align="justify">Did you remember to include the following code (passing the appropriate parameters to <code>run()</code>) in the file you are trying to run with python?</p>
+
+```python
+# At the top of the file.
+from vacuumworld import run
+
+# At the bottom of the file.
+if __name__ == "__main__":
+    run(<parameters-here>)
+```
