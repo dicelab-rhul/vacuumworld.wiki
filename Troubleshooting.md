@@ -27,6 +27,8 @@ This page contains a number of useful checklists you can refer to when experienc
 
 - <p align="justify">Is your <code>virtualenv</code> active?</p>
 
+- <p align="justify">Are you using the <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Changelog">most recent</a> version of VacuumWorld?</p>
+
 - <p align="justify">Did you misspell any of the commands?</p>
 
 - <p align="justify">Do you have any shell alias that might collide with one or more of the commands?</p>
