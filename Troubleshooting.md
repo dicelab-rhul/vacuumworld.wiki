@@ -5,7 +5,7 @@ This page contains a number of useful checklists you can refer to when experienc
 
 ## Why do I get &lt;some-error&gt; when installing VacuumWorld?
 
-- <p align="justify">Are you trying to install VacuumWorld on an <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#disclaimer">unsupported OS</a> (like MacOS, or Windows)?</p>
+- <p align="justify">Are you trying to install VacuumWorld on an <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#disclaimer">unsupported OS</a> (such as all versions of MacOS/Windows)?</p>
 
 - <p align="justify">Did you create a <code>virtualenv</code>, as specified in the <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#step-1-create-a-python-virtual-environment">installation guide</a>?</p>
 
@@ -19,7 +19,7 @@ This page contains a number of useful checklists you can refer to when experienc
 
 ## Why does VacuumWorld crash as soon as I run it?
 
-- <p align="justify">Did you install VacuumWorld on an <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#disclaimer">unsupported OS</a> (like MacOS, or Windows)?</p>
+- <p align="justify">Did you install VacuumWorld on an <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#disclaimer">unsupported OS</a> (such as all versions of MacOS/Windows)?</p>
 
 - <p align="justify">Did you create a <code>virtualenv</code>, as specified in the <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#step-1-create-a-python-virtual-environment">installation guide</a>?</p>
 
@@ -55,7 +55,7 @@ This page contains a number of useful checklists you can refer to when experienc
 
 ## Why does VacuumWorld instantly close without any error as soon as I run it?
 
-- <p align="justify">Did you remember to include the following code (passing the appropriate parameters to <code>run()</code>) in the file you are trying to run with python?</p>
+- <p align="justify">Did you remember to include the following lines of code (passing the appropriate <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#notes-regarding-how-to-run-vacuumworld">mandatory</a> and <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Tips#additional-arguments-of-run">optional</a> arguments to <code>run()</code>) in the file you are trying to run with <code>python3</code>?</p>
 
 ```python
 # At the top of the file.
