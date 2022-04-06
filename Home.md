@@ -21,4 +21,4 @@ If you are a student of the multi-agents courses at Royal Holloway University of
 ## Feedback
 
 <p align="justify">
-Whether a student at Royal Holloway or not, please send us your feedback by emailing <code>vw@dicelab-rhul.org</code>.</p>
+Whether a student at Royal Holloway or not, please send us your feedback by <a href="mailto:vw@dicelab-rhul.org">e-mailing us</code>.</p>
