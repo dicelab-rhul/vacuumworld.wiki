@@ -53,7 +53,7 @@ The following code will override the default effort value (<code>1</code>) for <
 ## Using subclasses to better organise the agent minds
 
 <p align="justify">
-The relationship between <code>default_mind</code>, and the coloured minds in <code>run()</code> is explained in detail [[here|Installing-and-Running#Run]]. From a conceptual point of view, it is possible that the coloured minds share some common behaviours, while differing on more specific ones. It is possible to capture such idea with a configuration consisting of a super class containing the common behaviours, and subclasses specyfing the peculiar ones.</p>
+The relationship between <code>default_mind</code>, and the coloured minds in <code>run()</code> is explained in detail <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#notes-regarding-how-to-run-vacuumworld">here</a>. From a conceptual point of view, it is possible that the coloured minds share some common behaviours, while differing on more specific ones. It is possible to capture such idea with a configuration consisting of a super class containing the common behaviours, and subclasses specyfing the peculiar ones.</p>
 
 <p align="justify">
 The following is a simple example of smart subclassing which shows two mind surrogates, one of which is a subclass of the other. The subclass (<code>OrangeMind</code>) inherits the <code>DefaultMind</code>'s  methods (including <code>revise()</code>). It also overrides the <code>decide()</code> method by turning left rather than right.</p>
