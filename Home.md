@@ -16,4 +16,4 @@ This Wiki is intended to help you familiarise with VacuumWorld, the agent test-b
 ## Important information about VacuumWorld and Python3
 
 <p align="justify">
-If you are a CS3940-CS5940 student at Royal Holloway University of London, you will have to complete a coursework using VacuumWorld. If unfamiliar with <code>Python3</code>, <b>you must learn it, in order to successfully complete the coursework!</b> It is guaranteed that you will not be able to complete the coursework without at least a basic understanding! From now on, every mention of <code>Python</code>, and/or <code>Python3</code> will always refer to <code>Python3.9+</code>.</p>
+If you are a CS3940-CS5940 student at Royal Holloway University of London, you will have to complete a coursework using VacuumWorld. If unfamiliar with <code>Python3</code>, <b>you must learn it, in order to successfully complete the coursework!</b> It is guaranteed that you will not be able to complete the coursework without at least a basic understanding! From now on, every mention of <code>Python</code>, and/or <code>Python3</code> will always refer to <code>Python3.8+</code>.</p>
