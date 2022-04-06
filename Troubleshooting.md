@@ -5,23 +5,23 @@ This page contains a number of useful checklists you can refer to when experienc
 
 ## Why do I get &lt;some-error&gt; when installing VacuumWorld?
 
-- <p align="justify">Are you trying to install VacuumWorld on an unsupported OS (like MacOS, or Windows)?</p>
+- <p align="justify">Are you trying to install VacuumWorld on an <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#disclaimer">unsupported OS</a> (like MacOS, or Windows)?</p>
 
-- <p align="justify">Did you create a <code>virtualenv</code>, as specified in the installation guide?</p>
+- <p align="justify">Did you create a <code>virtualenv</code>, as specified in the <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#step-1-create-a-python-virtual-environment">installation guide</a>?</p>
 
 - <p align="justify">Is your <code>python</code> version <code>&ge;3.8</code>?
 
-- <p align="justify">Did you keep your <code>virtualenv</code> active throughout the installation procedure?</p>
+- <p align="justify">Did you keep your <code>virtualenv</code> active throughout the <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#step-2-install-vacuumworld">installation procedure</a>?</p>
 
 - <p align="justify">Did you misspell any of the commands?</p>
 
-- <p align="justify">Do you have any alias that might collide with one or more of the commands?</p>
+- <p align="justify">Do you have any shell alias that might collide with one or more of the commands?</p>
 
 ## Why does VacuumWorld crash as soon as I run it?
 
-- <p align="justify">Did you install VacuumWorld on an unsupported OS (like MacOS, or Windows)?</p>
+- <p align="justify">Did you install VacuumWorld on an <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#disclaimer">unsupported OS</a> (like MacOS, or Windows)?</p>
 
-- <p align="justify">Did you create a <code>virtualenv</code>, as specified in the installation guide?</p>
+- <p align="justify">Did you create a <code>virtualenv</code>, as specified in the <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#step-1-create-a-python-virtual-environment">installation guide</a>?</p>
 
 - <p align="justify">Is your <code>python</code> version <code>&ge;3.8</code>?
 
@@ -29,7 +29,7 @@ This page contains a number of useful checklists you can refer to when experienc
 
 - <p align="justify">Did you misspell any of the commands?</p>
 
-- <p align="justify">Do you have any alias that might collide with one or more of the commands?</p>
+- <p align="justify">Do you have any shell alias that might collide with one or more of the commands?</p>
 
 - <p align="justify">Is there any issue with your code (see <a href="#why-does-my-code-make-vacuumworld-crash">next</a> checklist)?</p>
 
@@ -41,11 +41,11 @@ This page contains a number of useful checklists you can refer to when experienc
 
 - <p align="justify">If you passed additional parameters to <code>run()</code>, did you follow the rules specified <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Tips#additional-arguments-of-run">here</a>?</p>
 
-- <p align="justify">Did you check that the <code>Optional[VWLocation]</code> returned by an <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Perceptions#observation-api">Observation API method</a> is not <code>None</code> before calling any of its API methods?</p>
+- <p align="justify">Did you check that the <code>Optional[VWLocation]</code> returned by an <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Perceptions#observation-api">Observation API method</a> is not <code>None</code> before calling any of its <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Perceptions#vwlocation-api">API methods</a>?</p>
 
 - <p align="justify">More in general: are you checking (or asserting) that a return value (or a method parameter) is not <code>None</code> before calling any of its methods?</p>
 
-- <p align="justify">Did you try to access anything <code>private</code> from a python object (anything starting with <code>__</code>)? Don't do that: use the API methods instead.</p>
+- <p align="justify">Did you try to access anything <code>private</code> from a python object (anything starting with <code>__</code>)? Don't do that: use the <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Perceptions#perception-type-1-observation">API methods</a> instead.</p>
 
 - <p align="justify">Are you using something that is specific to <code>python2</code> (such as the <code>print</code> statement rather than <code>print()</code>)? Remember, VacuumWorld requires and assumes <code>python3.8+</code>.</p>
 
