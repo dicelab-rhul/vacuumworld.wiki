@@ -63,5 +63,5 @@ from vacuumworld import run
 
 # At the bottom of the file.
 if __name__ == "__main__":
-    run(<parameters-here>)
+    run(<arguments-here>)
 ```
