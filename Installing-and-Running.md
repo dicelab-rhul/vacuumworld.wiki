@@ -91,6 +91,8 @@ if __name__ == "__main__":
     run(default_mind=MyMind())
 ```
 
+<p align="justify">Please note that <code>run()</code> must always be wrapped with with <code>if __name__ == "__main__":</code> for the system to properly function.</p>
+
 ### Running Vacuumworld
 
 <p align="justify">
