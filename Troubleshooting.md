@@ -39,6 +39,8 @@ This page contains a number of useful checklists you can refer to when experienc
 
 - <p align="justify">Did you go through the <a href="#why-does-vacuumworld-crash-as-soon-as-i-run-it">previous</a> checklist?</p>
 
+- <p align="justify">Did you remember to wrap <code>run()</code> with <code>if __name__ == "__main__":</code></p>
+
 - <p align="justify">Did you pass the surrogate mind(s) you coded to <code>run()</code> correctly? You might want to re-check <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#notes-regarding-how-to-run-vacuumworld">this</a>.</p>
 
 - <p align="justify">If you passed additional arguments to <code>run()</code>, did you follow the rules specified <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Tips#additional-arguments-of-run">here</a>?</p>
