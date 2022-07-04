@@ -217,3 +217,6 @@ if __name__ == "__main__":
 ```
 
 <p align="justify">In all the above examples the <code>decide()</code> method always outputs the same <code>VWAction</code> no matter what. In general, the <code>decide()</code> method is meant to output a different <code>VWAction</code>, depending on some conditions on the beliefs of the <code>VWCleaningAgent</code>. The Teleoreactive paradigm described <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Teleoreactive-Programming">here</a> constitutes a good approach of how to do that.</p>
+
+<p align="justify">
+<b>Important note C:</b> the types defined in <code>pystarworldsturbo</code>, and <code>vacuumworld</code> need to be imported first, in order to be available while coding. A list of the most useful import statements for some of the types defined in <code>pystarworldsturbo</code>, and <code>vacuumworld</code> is available <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Useful-VacuumWorld-Imports">here</a>.</p>
