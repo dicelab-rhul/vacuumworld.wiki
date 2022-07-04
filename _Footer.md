@@ -6,6 +6,7 @@
 * [[Installing and Running]]
 * [[User Interface]]
 * [[Cycle]]
+* [[Useful VacuumWorld Imports]]
 * [[Perceptions]]
 * [[Wall]]
 * [[Actions]]
