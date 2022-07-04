@@ -12,6 +12,11 @@ from pystarworldsturbo.common.message import BccMessage
 
 ## From `vacuumworld`
 
+### Run
+```python
+from vacuumworld import run
+```
+
 ### Common
 ```python
 from vacuumworld.common.colour import Colour
@@ -29,4 +34,9 @@ from vacuumworld.model.actions.idle_action import VWIdleAction
 from vacuumworld.model.actions.move_action import VWMoveAction
 from vacuumworld.model.actions.speak_action import VWSpeakAction
 from vacuumworld.model.actions.turn_action import VWTurnAction
+```
+
+### Misc.
+```python
+from vacuumworld.model.actor.actor_mind_surrogate import ActorMindSurrogate
 ```
