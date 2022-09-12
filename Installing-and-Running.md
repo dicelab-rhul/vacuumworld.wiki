@@ -5,7 +5,7 @@
 ### Disclaimer
 
 <p align="justify">
-VacuumWorld requires <code>Python 3.9+</code> (<code>3.10.x</code> works as well) on a compatible <code>GNU/Linux OS</code>. Unfortunately, all versions of <code>Microsoft Windows</code> and <code>macOS</code> are unsupported at the moment (see <a href="https://github.com/dicelab-rhul/vacuumworld/issues/121">this issue here</a>).</p>
+VacuumWorld requires <code>Python 3.9+</code> (<code>3.10.x</code> works as well) on a compatible <code>GNU/Linux OS</code>. Unfortunately, all versions of <code>Microsoft Windows</code> and <code>macOS</code> are unsupported at the moment (see <a href="https://github.com/dicelab-rhul/vacuumworld/issues/121">this issue here</a>). The compatibility with any version of any other OS is currently unknown and untested.</p>
 
 <p align="justify">
 Please do <b>NOT</b> run <code>pip install vacuumworld</code>, as that command will install an obsolete and unstable version.</p>
