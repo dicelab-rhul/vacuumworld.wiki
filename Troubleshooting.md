@@ -9,7 +9,7 @@ This page contains a number of useful checklists you can refer to when experienc
 
 - <p align="justify">Did you create a <code>virtualenv</code>, as specified in the <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#step-1-create-a-python-virtual-environment">installation guide</a>?</p>
 
-- <p align="justify">Is your <code>python</code> version <code>&ge;3.8</code>?
+- <p align="justify">Is your <code>python</code> version <code>&ge;3.9</code>?
 
 - <p align="justify">Did you keep your <code>virtualenv</code> active throughout the <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#step-2-install-vacuumworld">installation procedure</a>?</p>
 
@@ -23,7 +23,7 @@ This page contains a number of useful checklists you can refer to when experienc
 
 - <p align="justify">Did you create a <code>virtualenv</code>, as specified in the <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#step-1-create-a-python-virtual-environment">installation guide</a>?</p>
 
-- <p align="justify">Is your <code>python</code> version <code>&ge;3.8</code>?
+- <p align="justify">Is your <code>python</code> version <code>&ge;3.9</code>?
 
 - <p align="justify">Is your <code>virtualenv</code> active?</p>
 
