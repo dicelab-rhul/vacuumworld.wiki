@@ -128,6 +128,19 @@ python3 vw4_test.py
 <p align="justify">
 VacuumWorld runs by default with a GUI. You can find a detailed explanation of it <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/User-Interface">here</a>.</p>
 
+
+<p align="justify">
+<b>PRO TIP</b>: if you know what you are doing, you can include <code>#!/usr/bin/env python3</code> at the top of your file, and then make it executable via terminal with</p>
+
+```
+chmod 700 vw4_test.py
+``` 
+<p align="justify">That way you can run it as an executable via</p>
+
+```
+./vw4_test.py
+```
+
 ### Notes regarding how to run VacuumWorld
 
 <p align="justify">
