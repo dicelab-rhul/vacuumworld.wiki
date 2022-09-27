@@ -63,6 +63,8 @@ Minimally, we must create a Python file that contains the agent behaviours that 
 ```python
 from typing import Iterable, Tuple, Union
 
+from pystarworldsturbo.common.message import BccMessage
+
 from vacuumworld import run
 from vacuumworld.model.actor.actor_mind_surrogate import ActorMindSurrogate
 from vacuumworld.model.actions.idle_action import VWIdleAction
@@ -138,6 +140,8 @@ VacuumWorld runs by default with a GUI. You can find a detailed explanation of i
 from typing import Iterable, Tuple, Union
 from random import randint
 
+from pystarworldsturbo.common.message import BccMessage
+
 from vacuumworld import run
 from vacuumworld.model.actor.actor_mind_surrogate import ActorMindSurrogate
 from vacuumworld.model.actions.move_action import VWMoveAction
@@ -185,6 +189,8 @@ The following is an example of a program where each white and green <code>VWClea
 
 ```python
 from typing import Iterable, Tuple, Union
+
+from pystarworldsturbo.common.message import BccMessage
 
 from vacuumworld import run
 from vacuumworld.model.actor.actor_mind_surrogate import ActorMindSurrogate
