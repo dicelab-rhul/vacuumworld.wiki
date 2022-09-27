@@ -31,6 +31,8 @@ This page contains a number of useful checklists you can refer to when experienc
 
 - <p align="justify">Did you misspell any of the commands?</p>
 
+- <p align="justify">Are you correctly importing any non-built-in symbol that you use in your code?</p>
+
 - <p align="justify">Do you have any shell alias that might collide with one or more of the commands?</p>
 
 - <p align="justify">Is there any issue with your code (see <a href="#why-does-my-code-make-vacuumworld-crash">next</a> checklist)?</p>
