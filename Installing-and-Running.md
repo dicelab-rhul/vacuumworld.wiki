@@ -177,7 +177,7 @@ class WhiteMind(ActorMindSurrogate):
 
 class GreenMind(ActorMindSurrogate):
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-        return VWBroadcastAction(message="I am a green agent.")
+        return VWBroadcastAction(message="I am a green agent.", sender_id=self.__observation.get_center().get_actor_appearance().get_id())
         
     def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
         self.__observation = observation
