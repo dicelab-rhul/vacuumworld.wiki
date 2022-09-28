@@ -11,7 +11,7 @@ This page contains a number of useful checklists you can refer to when experienc
 
 - <p align="justify">Is your <code>python</code> version <code>&ge;3.9</code>?
 
-- <p align="justify">Did you keep your <code>virtualenv</code> active throughout the <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#step-2-install-vacuumworld">installation procedure</a>?</p>
+- <p align="justify">Did you keep your <code>virtualenv</code> active throughout the <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#step-2-install-vacuumworld">entire procedure</a>?</p>
 
 - <p align="justify">Did you misspell any of the commands?</p>
 
