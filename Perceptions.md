@@ -30,7 +30,7 @@ A <code>VWActor</code> can only observe at most a 3x2, or 2x3 area (depending on
 <b>IMPORTANT</b>: the concepts of left, right, forward/ahead, backward/behind, forward-left, and forward-right, as well as <code>Direction.left</code>, and <code>Direction.right</code> are all relative to the <code>Orientation</code> of the observing <code>VWActor</code>.</p>
 
 <p align="justify">
-<b>IMPORTANT</b>: whenever the return value of a method is an <code>Optional</code>, you should check that it is not <code>None</code> before calling any of its API methods. Failure to do so could result in an <code>AttributeError</code></p>
+<b>IMPORTANT</b>: whenever the return value of a method is an <code>Optional</code>, you should check that it is not <code>None</code> before calling any of its API methods. Failure to do so could result in an <code>AttributeError</code>.</p>
 
 <p align="justify">
 Additionally, an <code>Observation</code> exposes a wall API fully described <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Wall#wall-api-for-observation">here</a>.</p>
