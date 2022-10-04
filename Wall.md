@@ -1,7 +1,7 @@
 # The wall
 
 <p align="justify">
-VacuumWorld 4.2.2+ include the so called Wall API. It is a different way to check for the borders of the grid.</p>
+VacuumWorld 4.2.2+ include the so called Wall API. Essentially, it is an improved way to check for the borders of the grid.</p>
 
 <p align="justify">
 Each <code>VWLocation</code> that has no neighbour on a particular side (with respect to the <code>Orientation</code> enum), exhibits a wall on that particular side. In particular:</p>
@@ -15,7 +15,7 @@ Each <code>VWLocation</code> that has no neighbour on a particular side (with re
 
 ## Wall API for <code>VWLocation</code>
 
-<p align="justify">Each <code>VWLocation</code> exposes some methods that allow for detailed queries about the wall. In addition to the generic <code>get_wall_info()</code> explained <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Perceptions#vwlocation-api">here</a>, the API is as follows. Suppose a <code>VWLocation</code> named <code>location</code>:</p>
+<p align="justify">Each <code>VWLocation</code> exposes a list of methods that allow for detailed queries about the wall. In addition to the generic <code>get_wall_info()</code> explained <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Perceptions#vwlocation-api">here</a>, the API is as follows. Suppose a <code>VWLocation</code> named <code>location</code>:</p>
 
 - <p align="justify"><code>location.has_wall_on_north()</code>: <code>True</code> if <code>location</code> has a wall on its northern side, <code>False</code> otherwise.</p>
 - <p align="justify"><code>location.has_wall_on_south()</code>: <code>True</code> if <code>location</code> has a wall on its southern side, <code>False</code> otherwise.</p>
