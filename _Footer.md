@@ -16,4 +16,5 @@
 * [[Troubleshooting]]
 * [[Reporting Issues]]
 * [[Side Projects and Additional Resources]]
+* [[Other Examples]]
 * [[Changelog]]
