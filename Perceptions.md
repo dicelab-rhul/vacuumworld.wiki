@@ -25,6 +25,7 @@ A <code>VWActor</code> can only observe at most a 3x2, or 2x3 area (depending on
 - <p align="justify"><code>observation.get_forwardright()</code> an <code>Optional[VWLocation]</code> which is the forward-right <code>VWLocation</code>, if it exists, <code>None</code> otherwise.</p>
 - <p align="justify"><code>observation.get_center()</code> the <code>Optional[VWLocation]</code> which is the <code>VWLocation</code> at the center of the observation. Note that, despite this <code>VWLocation</code> being the one containing the <code>VWActorAppearance</code> of the observing <code>VWActor</code>, it is possible for <code>get_center()</code> to return <code>None</code>. One possible instance of this is when you stop the simulation, add another <code>VWActor</code>, and restart the simulation.</p>
 - <p align="justify"><code>observation.is_empty()</code> <code>True</code> if the <code>observation</code> does not contain any <code>VWLocation</code>, <code>False</code> otherwise.</p>
+- <p align="justify"><code>observation.get_latest_actions_results()</code> a <code>List[ActionResult]</code> containing an <code>ActionResult</code> for each <code>VWAction</code> that was attempted in the last cycle.</p>
 
 <p align="justify">
 <b>IMPORTANT</b>: the concepts of left, right, forward/ahead, backward/behind, forward-left, and forward-right, as well as <code>Direction.left</code>, and <code>Direction.right</code> are all relative to the <code>Orientation</code> of the observing <code>VWActor</code>.</p>
