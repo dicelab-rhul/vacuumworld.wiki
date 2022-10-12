@@ -189,8 +189,8 @@ class OrangeMind(ActorMindSurrogate):
         return VWTurnAction(direction=Direction.left)
 
     def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
-        self.observation = observation
-        self.messages = messages
+        self.__observation = observation
+        self.__messages = messages
 
 
 if __name__ == "__main__":
@@ -241,3 +241,6 @@ if __name__ == "__main__":
 
 <p align="justify">
 <b>Important note C:</b> the types defined in <code>pystarworldsturbo</code>, and <code>vacuumworld</code> need to be imported first, in order to be available while coding. A list of the most useful import statements for some of the types defined in <code>pystarworldsturbo</code>, and <code>vacuumworld</code> is available <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Useful-VacuumWorld-Imports">here</a>.</p>
+
+<p align="justify">
+<b>Important note D:</b> You might have noticed that some of the code examples use class inheritance. <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Tips#using-subclasses-to-better-organise-the-agent-minds">This page</a> explains how a sub-class can access attributes and methods defined by an ancestor class.</p>
