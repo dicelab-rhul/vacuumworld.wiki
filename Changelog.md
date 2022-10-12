@@ -1,8 +1,18 @@
-# Version 4.2.2
+# Version 4.2.3
 ## Status
 
 <p align="justify">
 Work in progress: being developed on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/dev">dev</a> branch, and incrementally merged into <a href="https://github.com/dicelab-rhul/vacuumworld/tree/main">main</a> through <a href="https://github.com/dicelab-rhul/vacuumworld/pulls">pull requests</a>.</p>
+
+## Changes
+* <p align="justify">Better management of custom exceptions.</p>
+* <p align="justify">Bugfix: the <code>Observation</code> perceived by a <code>VWActor</code> does not lag behind anymore when a <code>VWPhysicalAction</code> and a <code>VWCommunicativeAction</code> are attempted together in the same cycle.</p>
+<br/>
+
+# Version 4.2.2
+## Status
+
+<p align="justify">Unavailable.</p>
 
 ## Changes
 * <p align="justify">Explicit representation of the wall within a <code>VWLocation</code>.</p>
