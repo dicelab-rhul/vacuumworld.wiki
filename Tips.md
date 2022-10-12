@@ -59,19 +59,40 @@ The relationship between <code>default_mind</code>, and the coloured minds in <c
 The following is a simple example of smart subclassing which shows two mind surrogates, one of which is a subclass of the other. The subclass (<code>OrangeMind</code>) inherits the <code>DefaultMind</code>'s  methods (including <code>revise()</code>). It also overrides the <code>decide()</code> method by turning left rather than right.</p>
 
 ```python
-# ...
+# ... imports here ...
 
 class DefaultMind(ActorMindSurrogate):
-    def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-        return VWTurnAction(direction=Direction.right)
+    def __init__(self) -> None:
+        super(DefaultMind, self).__init__()
 
     def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
-        pass
+        self.__observation: Observation = observation
+        
+    def decide(self) -> Union[VWAction, Tuple[VWAction]]:
+        return VWTurnAction(Direction.left)
+
+    # Explicit getter for the `self.__observation`.
+    def get_observation(self) -> Observation:
+        return self.__observation
 
 class OrangeMind(DefaultMind):
-    def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-        return VWTurnAction(direction=Direction.left)
+    def __init__(self) -> None:
+        super(OrangeMind, self).__init__()
+    
+    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
+        # Calling the parent `revise(...)`
+        DefaultMind.revise(self, observation, messages)
 
-# default_mind cannot be left unassigned, because not all the coloured minds are assigned.
-run(default_mind=DefaultMind(), orange_mind=OrangeMind())
+        # Calling the getter defined in the parent class.
+        print(self.get_observation())
+
+    def decide(self) -> Union[VWAction, Tuple[VWAction]]:
+        return VWTurnAction(Direction.right)
+
+
+if __name__ == "__main__":
+    # default_mind cannot be left unassigned, because not all the coloured minds are assigned.
+    run(default_mind=DefaultMind(), orange_mind=OrangeMind())
 ```
+
+<p align="justify">Please remember to define getter methods for sub-classes to be able to access private attributes of ancestor classes (e.g., <code>get_observation()</code> in the example above).</p>
