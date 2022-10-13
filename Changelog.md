@@ -13,7 +13,7 @@ Work in progress: being developed on the <a href="https://github.com/dicelab-rhu
 # Version 4.2.2
 ## Status
 
-<p align="justify">Unavailable.</p>
+**OBSOLETE** and **UNAVAILABLE**
 
 ## Changes
 * <p align="justify">Explicit representation of the wall within a <code>VWLocation</code>.</p>
