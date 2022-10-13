@@ -96,3 +96,7 @@ if __name__ == "__main__":
 ```
 
 <p align="justify">Please remember to define getter methods for sub-classes to be able to access private attributes of ancestor classes (e.g., <code>get_observation()</code> in the example above).</p>
+
+## Printing an `Observation`
+
+<p align="justify">VacuumWorld provides two different ways to print an <code>Observation</code> object. The first option is to simply use <code>print(observation)</code> which, assuming an <code>Observation</code> named <code>observation</code>, will print a compact version of it. The second option is to use <code>print(observation.pretty_format())</code> which, assuming an <code>Observation</code> named <code>observation</code>, will print a well-formatted JSON version of it.</p>
