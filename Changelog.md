@@ -7,6 +7,7 @@ Work in progress: being developed on the <a href="https://github.com/dicelab-rhu
 ## Changes
 * <p align="justify">Better management of custom exceptions.</p>
 * <p align="justify">Bugfix: the <code>Observation</code> perceived by a <code>VWActor</code> does not lag behind anymore when a <code>VWPhysicalAction</code> and a <code>VWCommunicativeAction</code> are attempted together in the same cycle.</p>
+* <p align="justify">The wall is now hightlighted in GUI-less mode.</p>
 <br/>
 
 # Version 4.2.2
