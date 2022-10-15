@@ -65,7 +65,10 @@ This page contains a number of useful checklists you can refer to when experienc
 # At the top of the file.
 from vacuumworld import run
 
+# ...
+
 # At the bottom of the file.
 if __name__ == "__main__":
     run(<arguments-here>)
+
 ```
