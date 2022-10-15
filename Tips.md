@@ -67,7 +67,7 @@ class DefaultMind(ActorMindSurrogate):
 
     def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
         self.__observation: Observation = observation
-        
+
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         return VWTurnAction(Direction.left)
 
@@ -75,10 +75,11 @@ class DefaultMind(ActorMindSurrogate):
     def get_observation(self) -> Observation:
         return self.__observation
 
+
 class OrangeMind(DefaultMind):
     def __init__(self) -> None:
         super(OrangeMind, self).__init__()
-    
+
     def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
         # Calling the parent `revise(...)`
         DefaultMind.revise(self, observation, messages)
@@ -93,6 +94,7 @@ class OrangeMind(DefaultMind):
 if __name__ == "__main__":
     # default_mind cannot be left unassigned, because not all the coloured minds are assigned.
     run(default_mind=DefaultMind(), orange_mind=OrangeMind())
+
 ```
 
 <p align="justify">Please remember to define getter methods for sub-classes to be able to access private attributes of ancestor classes (e.g., <code>get_observation()</code> in the example above).</p>
