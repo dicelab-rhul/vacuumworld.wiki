@@ -71,7 +71,7 @@ def decide(self) -> Union[VWAction, Tuple[VWAction]]:
 ## Effort
 
 <p align="justify">
-Each kind of <code>VWAction</code> has an associated <code>Effort</code>. The system assigns by default a value of <code>1</code> to the <code>Effort</code> of each <code>VWAction</code>. It is possible to override the default <code>Effort</code> value for one or more kind of <code>VWAction</code> via the <code>efforts</code> argument of the <code>run()</code> method (see <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Tips#additional-arguments-of-run">here</a>).</p>
+Each kind of <code>VWAction</code> has an associated <code>Effort</code>. The system assigns by default a value of <code>1</code> to the <code>Effort</code> of each kind of <code>VWAction</code>. It is possible to override the default <code>Effort</code> value for one or more kinds of <code>VWAction</code> via the <code>efforts</code> argument of the <code>run()</code> method (see <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Tips#additional-arguments-of-run">here</a>).</p>
 
 <p align="justify">
 The <code>Effort</code> of each <code>VWAction</code> that is attempted by a certain <code>VWCleaningAgent</code> throughout the simulation is added to a counter that starts at <code>0</code>. The current value of such counter for that specific <code>VWCleaningAgent</code>, can be accessed by the <code>ActorSurrogateMind</code> (or sub-classes) assigned to that <code>VWCleaningAgent</code> via <code>get_effort()</code>.</p>
