@@ -15,11 +15,12 @@ For debugging purposes, it is sometimes convenient to be able to access the enti
 ```python
 from IPython import embed
 
+
 def some_function() -> str:
     s: str = "bar"
 
     print("Give me the magic word")
-    
+
     i: str = input() # Input from command line
 
     embed()
