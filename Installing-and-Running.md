@@ -84,7 +84,6 @@ from vacuumworld.model.actions.vwactions import VWAction
 from vacuumworld.common.observation import Observation
 
 
-
 class MyMind(ActorMindSurrogate):
     def __init__(self) -> None:
         super(MyMind, self).__init__()
@@ -103,6 +102,7 @@ class MyMind(ActorMindSurrogate):
 
 if __name__ == "__main__":
     run(default_mind=MyMind())
+
 ```
 
 <p align="justify">Please note that <code>run()</code> must always be wrapped with with <code>if __name__ == "__main__":</code> for the system to properly function.</p>
@@ -177,11 +177,10 @@ from vacuumworld.common.direction import Direction
 from vacuumworld.common.observation import Observation
 
 
-
 class WhiteMind(ActorMindSurrogate):    
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         return [VWMoveAction(), VWTurnAction(direction=Direction.left), VWTurnAction(direction=Direction.right)][randint(0, 2)]
-        
+
     def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
         self.__observation = observation
         self.__messages = messages
@@ -190,7 +189,7 @@ class WhiteMind(ActorMindSurrogate):
 class GreenMind(ActorMindSurrogate):
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         return VWBroadcastAction(message="I am a green agent.", sender_id=self.__observation.get_center().get_actor_appearance().get_id())
-        
+
     def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
         self.__observation = observation
         self.__messages = messages
@@ -207,6 +206,7 @@ class OrangeMind(ActorMindSurrogate):
 
 if __name__ == "__main__":
     run(green_mind=GreenMind(), orange_mind=OrangeMind(), white_mind=WhiteMind())
+
 ```
 
 <p align="justify">
@@ -223,7 +223,6 @@ from vacuumworld.model.actions.turn_action import VWTurnAction
 from vacuumworld.model.actions.vwactions import VWAction
 from vacuumworld.common.direction import Direction
 from vacuumworld.common.observation import Observation
-
 
 
 class DefaultMind(ActorMindSurrogate):
@@ -247,6 +246,7 @@ class OrangeMind(ActorMindSurrogate):
 if __name__ == "__main__":
     # default_mind cannot be left unassigned, because not all the coloured minds are assigned.
     run(default_mind=DefaultMind(), orange_mind=OrangeMind())
+
 ```
 
 <p align="justify">In all the above examples the <code>decide()</code> method always outputs the same <code>VWAction</code> no matter what. In general, the <code>decide()</code> method is meant to output a different <code>VWAction</code>, depending on some conditions on the beliefs of the <code>VWCleaningAgent</code>. The Teleoreactive paradigm described <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Teleoreactive-Programming">here</a> constitutes a good approach of how to do that.</p>
