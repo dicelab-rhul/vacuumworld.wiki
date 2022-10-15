@@ -1,8 +1,20 @@
-# Version 4.2.3
+# Version 4.2.4
 ## Status
 
 <p align="justify">
 Work in progress: being developed on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/dev">dev</a> branch, and incrementally merged into <a href="https://github.com/dicelab-rhul/vacuumworld/tree/main">main</a> through <a href="https://github.com/dicelab-rhul/vacuumworld/pulls">pull requests</a>.</p>
+
+## Changes
+* <p align="justify">Fixed a minor bug with the <code>saveload</code> module.</p>
+* <p align="justify">General code cleanup.</p>
+* <p align="justify">New tests for <code>VWEnvironment</code>, and the <code>saveload</code> module.</p>
+* <p align="justify">Improved tests for <code>VWLocation</code>.</p>
+<br/>
+
+# Version 4.2.3
+## Status
+
+**OBSOLETE** and **UNAVAILABLE**
 
 ## Changes
 * <p align="justify">Better management of custom exceptions.</p>
