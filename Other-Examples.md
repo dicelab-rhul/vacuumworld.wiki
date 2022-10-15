@@ -75,6 +75,7 @@ class MyMind(ActorMindSurrogate):
 
 if __name__ == "__main__":
     run(default_mind=MyMind(), skip=True)
+
 ```
 
 ## Finding a corner
@@ -166,4 +167,5 @@ class MyMind(ActorMindSurrogate):
 
 if __name__ == "__main__":
     run(default_mind=MyMind(), skip=True)
+
 ```
