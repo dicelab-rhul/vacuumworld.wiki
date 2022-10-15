@@ -1,14 +1,15 @@
 # Actions
 
 <p align="justify">
-Actions are events that cause the environment to evolve. Agents can attempt actions via their actuators. There are a number of <code>VWAction</code>s available to a cleaning agent, each is described below.</p>
+Actions are events that cause the environment to evolve. Each <code>VWActor</code> can attempt actions via its actuators. <code>VWAction</code> is an ancestor class to all the kinds of actions that are available to a <code>VWActor</code>. Such kinds of actions are described below.</p>
 
 ## Physical Actions
 
-- <p align="justify"><code>VWMoveAction</code>: it moves an agent from one adjacent location to another in the forward direction of the agent's current orientation. The action is impossible (and therefore will not be executed) if the <code>VWLocation</code> ahead is already occupied by another <code>VWActor</code> or does not exist (i.e., it is out-of-bounds).</p>
-- <p align="justify"><code>VWTurnAction(direction: Direction)</code>: it turns an agent as specified by the parameter <code>direction</code>. Such <code>Direction</code> may be one of <code>Direction.right</code> and <code>Direction.left</code>.</p>
-- <p align="justify"><code>VWCleanAction()</code>: it cleans a compatible dirt that currently resides at the agents location. A compatible dirt is one of correct <code>Colour</code> (orange for orange agents, green for green agents and both orange and green for white agents). The action is impossible (and, therefore, will ot be executed) if there is no dirt on the agent's <code>VWLocation</code> or if the dirt is not compatible.</p>
-- <p align="justify"><code>VWIdleAction()</code>: it makes no changes to the environment state - it is the do-nothing action.</p>
+- <p align="justify"><code>VWMoveAction</code>: available to both <code>VWCleaningAgent</code>, and <code>VWUser</code>. It moves the <code>VWActor</code> from its current <code>VWLocation</code> to the adjacent one in the <cpde>forward</code> direction with respect to the <code>VWActor</code>'s current <code>Orientation</code>. This <code>VWAction</code> is <code>impossible</code> (and therefore will not be performed) if the <code>VWLocation</code> ahead is already occupied by another <code>VWActor</code> or does not exist (i.e., it is out-of-bounds). It may result in a <code>failure</code> if two different <code>VWActor</code> instances attempt to move to the same (previously <code>VWActor</code>-less) <code>VWLocation</code>.</p>
+- <p align="justify"><code>VWTurnAction(direction: Direction)</code>: available to both <code>VWCleaningAgent</code>, and <code>VWUser</code>. It turns the <code>VWActor</code> as specified by the parameter <code>direction</code>. Such <code>Direction</code> may only be one of <code>Direction.right</code> and <code>Direction.left</code>.</p>
+- <p align="justify"><code>VWCleanAction()</code>: available only to <code>VWCleaningAgent</code>. It cleans a compatible piece of <code>Dirt</code> that currently resides at the <code>VWCleaningAgent</code>'s curent <code>VWLocation</code>. A compatible <code>Dirt</code> always exhibits a compatible <code>Colour</code> (<code>orange</code> for an <code>orange</code> <code>VWCleaningAgent</code>, <code>green</code> for a <code>green</code> <code>VWCleaningAgent</code> and both <code>orange</code> and <code>green</code> for a <code>white</code> <code>VWCleaningAgent</code>). This <code>VWAction</code> is <code>impossible</code> (and, therefore, will not be performed) if there is no <code>Dirt</code> on the agent's <code>VWLocation</code> or if the dirt is not compatible.</p>
+- <p align="justify"><code>VWDropAction()</code>: available only to <code>VWUSer</code>. It drops a random piace of <code>Dirt</code> on the <code>VWUser</code>'s current <code>VWLocation</code>. This <code>VWAction</code> is <code>impossible</code> (and, therefore, will not be performed) if there is already a piece of <code>Dirt</code> on the <code>VWUser</code>'s current <code>VWLocation</code>,.</p>
+- <p align="justify"><code>VWIdleAction()</code>: available to both <code>VWCleaningAgent</code>, and <code>VWUser</code>. It makes no changes to the environment state - it is the do-nothing <code>VWAction</code>.</p>
 
 ## Code example with physical actions only
 
@@ -29,7 +30,7 @@ def decide(self) -> Union[VWAction, Tuple[VWAction]]:
 
 ## Communicative Actions
 
-- <p align="justify"><code>VWSpeakAction(message: Union[int, float, str, list, tuple, dict], recipients: Iterable, sender_id: str)</code>: it sends a <code>BccMessage</code> wrapping the content of <code>message</code> to another agent or group of agents. It requires a set of recipient IDs and some content. If <code>recipients</code> is an empty <code>List</code>, the message will be broadcasted to all <code>VWActor</code>s.</p>
+- <p align="justify"><code>VWSpeakAction(message: Union[int, float, str, list, tuple, dict], recipients: Iterable, sender_id: str)</code>: it sends a <code>BccMessage</code> wrapping the content of <code>message</code> to one or more <code>VWActor</code> instances within the <code>VWEnvironment</code>. It requires a set of recipient IDs and some content. If <code>recipients</code> is an empty <code>List</code>, the message will be broadcasted to each <code>VWActor</code> in the <code>VWEnvironemnt</code> whose ID does not match the sender's ID.</p>
 - <p align="justify"><code>VWBroadcastAction(message: Union[int, float, str, list, tuple, dict], sender_id: str)</code>: equivalent to a <code>VWSpeakAction</code> with an empty <code>List</code> of recipients.</p>
 
 <p align="justify">
@@ -66,3 +67,11 @@ def decide(self) -> Union[VWAction, Tuple[VWAction]]:
     else:
         return VWIdleAction()
 ```
+
+## Effort
+
+<p align="justify">
+Each kind of <code>VWAction</code> has an associated <code>Effort</code>. The system assigns by default a value of <code>1</code> to the <code>Effort</code> of each <code>VWAction</code>. It is possible to override the default <code>Effort</code> value for one or more kind of <code>VWAction</code> via the <code>efforts</code> argument of the <code>run()</code> method (see <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Tips#additional-arguments-of-run">here</a>).</p>
+
+<p align="justify">
+The <code>Effort</code> of each <code>VWAction</code> that is attempted by a certain <code>VWCleaningAgent</code> throughout the simulation is added to a counter that starts at <code>0</code>. The current value of such counter for that specific <code>VWCleaningAgent</code>, can be accessed by the <code>ActorSurrogateMind</code> (or sub-classes) assigned to that <code>VWCleaningAgent</code> via <code>get_effort()</code>.</p>
