@@ -7,8 +7,9 @@ Work in progress: being developed on the <a href="https://github.com/dicelab-rhu
 ## Changes
 * <p align="justify">Fixed a minor bug with the <code>saveload</code> module.</p>
 * <p align="justify">General code cleanup.</p>
-* <p align="justify">New tests for <code>VWEnvironment</code>, and the <code>saveload</code> module.</p>
-* <p align="justify">Improved tests for <code>VWLocation</code>.</p>
+* <p align="justify">Updated <code>pystarworldsturbo</code> version to <code>1.0.7</code>.</p>
+* <p align="justify">New and improved tests.</p>
+* <p align="justify">Added version check.</p>
 <br/>
 
 # Version 4.2.3
