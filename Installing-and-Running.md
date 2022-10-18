@@ -56,12 +56,19 @@ The last command will also install the required dependencies.</p>
 ## How to update VacuumWorld
 
 <p align="justify">
-From a terminal, make sure that your <code>virtualenv</code> is active, i.e., you must see <code>(vw4)</code> - or whatever you called your virtualenv - before the shell name. Then, navigate to the VacuumWorld directory that you cloned when you installed VacuumWorld. From there, make sure that <code>update_vw.sh</code> is executable (if not, <code>chmod 700 update_vw.sh</code> will make it executable), and input the following command:</p>
+Updating VacuumWorld is as easy as executing the <code>update_vw.sh</code> script. From a terminal, make sure that your <code>virtualenv</code> is active, i.e., you must see <code>(vw4)</code> - or whatever you called your virtualenv - before the shell name. Then, navigate to the VacuumWorld directory that you cloned when you installed VacuumWorld. From there, make sure that <code>update_vw.sh</code> is executable (if not, <code>chmod 700 update_vw.sh</code> will make it executable), and input the following command:</p>
 
 ```
 ./update_vw.sh
 ```
 
+<p align="justify">
+If, on the other hand, you wish to update VacuumWorld manually without <code>update_vw.sh</code>, you can open a terminal, navigate to the cloned directory, and input the commands below. Still, please make sure that your <code>virtualenv</code> is active, i.e., you must see <code>(vw4)</code> - or whatever you called your virtualenv - before the shell name.</p>
+
+```
+git pull
+pip install .
+```
 ---
 
 ## How to run VacuumWorld
