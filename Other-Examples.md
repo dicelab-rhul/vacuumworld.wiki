@@ -7,6 +7,8 @@
 <p align="justify">The goal of this code is to make the <code>VWCleaningAgent</code> directly face the left wall of the grid. It is accomplished without using the <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Wall">Wall API</a>. Therefore, it is not optimal. How to make it optimal is left to the reader as an exercise.</p>
 
 ```python
+#!/usr/bin/env python3
+
 from typing import Iterable, Tuple, Union
 
 from pystarworldsturbo.common.message import BccMessage
@@ -83,6 +85,8 @@ if __name__ == "__main__":
 <p align="justify">The goal of this code is to make the <code>VWCleaningAgent</code> find any corner of the grid. It is accomplished without using the <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Wall">Wall API</a>. Therefore, it is not optimal. How to make it optimal is left to the reader as an exercise.</p>
 
 ```python
+#!/usr/bin/env python3
+
 from typing import Iterable, Tuple, Union
 from unittest import skip
 
