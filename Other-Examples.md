@@ -31,7 +31,7 @@ class MyMind(ActorMindSurrogate):
     Your task is to improve it by means of the Wall API, so to save some cycles.
     '''
 
-    def __init__(self)-> None:
+    def __init__(self) -> None:
         super(MyMind, self).__init__() 
 
     def __found_wall(self) -> bool:
