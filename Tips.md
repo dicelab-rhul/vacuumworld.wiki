@@ -59,7 +59,10 @@ The relationship between <code>default_mind</code>, and the coloured minds in <c
 The following is a simple example of smart subclassing which shows two mind surrogates, one of which is a subclass of the other. The subclass (<code>OrangeMind</code>) inherits the <code>DefaultMind</code>'s  methods (including <code>revise()</code>). It also overrides the <code>decide()</code> method by turning left rather than right.</p>
 
 ```python
+#!/usr/bin/env python3
+
 # ... imports here ...
+
 
 class DefaultMind(ActorMindSurrogate):
     def __init__(self) -> None:
