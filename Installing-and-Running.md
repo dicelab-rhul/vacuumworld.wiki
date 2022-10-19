@@ -79,14 +79,18 @@ pip install .
 Minimally, we must create a Python file that contains the agent behaviours that you coded, and the <code>run()</code> method. Each coloured <code>VWCleaningAgent</code> that can be deployed in VacuumWorld has a <code>VWMind</code>. For it to function properly, we need to create a surrogate mind inherting from <code>ActorMindSurrogate</code>. Each <code>VWCleaningAgent</code> of the same colour automatically shares the same surrogate. A basic example where all coloured instances of <code>VWCleaningAgent</code> use the same surrogate is shown below.</p>
 
 ```python
+#!/usr/bin/env python3
+
 from typing import Iterable, Tuple, Union
 
 from pystarworldsturbo.common.message import BccMessage
 
 from vacuumworld import run
-from vacuumworld.model.actor.actor_mind_surrogate import ActorMindSurrogate
-from vacuumworld.model.actions.idle_action import VWIdleAction
 from vacuumworld.model.actions.vwactions import VWAction
+from vacuumworld.model.actions.idle_action import VWIdleAction
+from vacuumworld.model.actions.broadcast_action import VWBroadcastAction
+from vacuumworld.model.actions.effort import ActionEffort
+from vacuumworld.model.actor.actor_mind_surrogate import ActorMindSurrogate
 from vacuumworld.common.observation import Observation
 
 
@@ -97,17 +101,20 @@ class MyMind(ActorMindSurrogate):
         # Add here all the attributes you need/want.
 
     def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
-        # Do something with the observation and the messages. For instance:
-        print("Observation: {}".format(observation))
+        # Do something with the observation, the messages, and the effort instead of simply printing them.
+
+        print("Observation:", observation.pretty_format())
         print("Messages: {}".format([str(m) for m in messages]))
+        print("Current effort from the beginning of the simulation: {}.".format(self.get_effort()))
 
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-        # Return an action. For instance:
-        return VWIdleAction()
+        return VWIdleAction(), VWBroadcastAction(message="Hello!", sender_id="HIDDEN")
+
+        # Replace this trivial decision process with something meaningful.
 
 
 if __name__ == "__main__":
-    run(default_mind=MyMind())
+    run(default_mind=MyMind(), efforts=ActionEffort.REASONABLE_EFFORTS, total_cycles=10)
 
 ```
 
@@ -148,7 +155,7 @@ VacuumWorld runs by default with a GUI. You can find a detailed explanation of i
 
 
 <p align="justify">
-<b>PRO TIP</b>: if you know what you are doing, you can include <code>#!/usr/bin/env python3</code> at the top of your file, and then make it executable via terminal with</p>
+<b>PRO TIP</b>: have you noticed the <code>#!/usr/bin/env python3</code> at the top of every code example? Try including it in your file that contains the <code>run()</code> function, and then make it executable via terminal with (assuming a file named <code>vw4_test.py</code>)</p>
 
 ```
 chmod 700 vw4_test.py
@@ -168,6 +175,8 @@ chmod 700 vw4_test.py
 <b>Important note B:</b> As mentioned earlier, each <code>VWCleaningAgent</code> of the same colour automatically shares the same surrogate. However, it is possible to assign different surrogates to different classes of <code>VWCleaningAgent</code>, where each class is identified by one colour. The following is an example of a program where each white <code>VWCleaningAgent</code> always performs a random action, each green <code>VWCleaningAgent</code> always broadcasts the same message, and each orange <code>VWCleaningAgent</code> always turns left. Also, each <code>VWCleaningAgent</code> stores the latest <code>Observation</code> and received <code>Iterable[BccMessage]</code>, overwriting any previously stored values. Note that <code>default_mind</code> can be left unassigned only because all the coloured minds are assigned.</p>
 
 ```python
+#!/usr/bin/env python3
+
 from typing import Iterable, Tuple, Union
 from random import randint
 
@@ -219,6 +228,8 @@ if __name__ == "__main__":
 The following is an example of a program where each white and green <code>VWCleaningAgent</code> always turn right, and each orange <code>VWCleaningAgent</code> always turns left. Also, each <code>VWCleaningAgent</code> stores the latest <code>Observation</code> and received <code>BccMessages</code>, overwriting any previously stored values. Note that the behaviour of each white and green <code>VWCleaningAgent</code> descends from <code>default_mind</code>, while the behaviour of each orange <code>VWCleaningAgent</code> derives from the fact that a different mind surrogate is assigned to <code>orange_mind</code>. Also, note that <code>default_mind</code> cannot be left unassigned, because not all the coloured minds are assigned.</p>
 
 ```python
+#!/usr/bin/env python3
+
 from typing import Iterable, Tuple, Union
 
 from pystarworldsturbo.common.message import BccMessage
