@@ -19,7 +19,9 @@ In addition to the mandatory arguments described [[here|Installing and Running#H
 
 - <p align="justify"><code>tooltips: bool</code> Explicitly enables (<code>True</code>) or disables (<code>False</code>) the button tooltips. If omitted, the tooltips are enabled by default. It is ignored if <code>gui == False</code>.</p>
 
-- <p align="justify"><code>efforts: Dict[str, int]</code> overrides the default effort value(s) for one or more of the actions.</p>
+- <p align="justify"><code>efforts: Dict[str, int]</code> Overrides the default effort value(s) for one or more of the actions.</p>
+
+- <p align="justify"><code>total_cycles: int</code> Makes any simulations stop and closes VacuumWorld after <code>total_cycles</code> cycles. The allowed values are non-negative integers. A <code>0</code> value is equivalent to omitting the argument completely.</p>
 
 ### Example 1
 
@@ -38,9 +40,9 @@ The following code will scale (magnify) the graphics by a factor of 2, and disab
 ### Example 3
 
 <p align="justify">
-The following code will decrease the latency between cycles from 1 second to 0.1 seconds.</p>
+The following code will decrease the latency between cycles from 1 second to 0.1 seconds. Any simulation will also stop after 10 cycles.</p>
 
-`run(default_mind=MyMind(), speed=0.9)`
+`run(default_mind=MyMind(), speed=0.9, total_cycles=10)`
 
 ### Example 4
 
