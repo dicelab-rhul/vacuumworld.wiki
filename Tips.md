@@ -21,7 +21,7 @@ In addition to the mandatory arguments described [[here|Installing and Running#H
 
 - <p align="justify"><code>efforts: Dict[str, int]</code> Overrides the default effort value(s) for one or more of the actions.</p>
 
-- <p align="justify"><code>total_cycles: int</code> Makes any simulations stop and closes VacuumWorld after <code>total_cycles</code> cycles. The allowed values are non-negative integers. A <code>0</code> value is equivalent to omitting the argument completely.</p>
+- <p align="justify"><code>total_cycles: int</code> Makes any simulations stop and closes VacuumWorld after <code>total_cycles</code> cycles. The allowed values are non-negative integers. A <code>0</code> value is equivalent to omitting the argument completely. Omitting the argument makes every simulation continue indefinitely.</p>
 
 ### Example 1
 
