@@ -101,24 +101,29 @@ class MyMind(ActorMindSurrogate):
         # Add here all the attributes you need/want.
 
     def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
-        # Do something with the observation, the messages, and the effort instead of simply printing them.
+        # Do something with the observation, the messages, and the effort instead of simply storing/printing them.
 
-        print("Observation:", observation.pretty_format())
-        print("Messages: {}".format([str(m) for m in messages]))
+        self.__observation: Observation = observation
+        self.__latest_messages: Iterable[BccMessage] = messages
+        self.__my_id: str = self.__observation.get_center().get_actor_appearance().get_id()
+
+        print("Observation:", self.__observation.pretty_format())
+        print("Messages: {}".format([str(m) for m in self.__latest_messages]))
         print("Current effort from the beginning of the simulation: {}.".format(self.get_effort()))
 
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-        return VWIdleAction(), VWBroadcastAction(message="Hello!", sender_id="HIDDEN")
+        # VWSpeakAction and VWBroadcastAction will result in a failure if `sender_id` is not the same as the actor ID.
+        return VWIdleAction(), VWBroadcastAction(message="Hello!", sender_id=self.__my_id)
 
         # Replace this trivial decision process with something meaningful.
 
 
 if __name__ == "__main__":
-    run(default_mind=MyMind(), efforts=ActionEffort.REASONABLE_EFFORTS, total_cycles=10)
+    run(default_mind=MyMind(), efforts=ActionEffort.REASONABLE_EFFORTS)
 
 ```
 
-<p align="justify">Please note that <code>run()</code> must always be wrapped with with <code>if __name__ == "__main__":</code> for the system to properly function.</p>
+<p align="justify">Please note that <code>run()</code> must be always wrapped with with <code>if __name__ == "__main__":</code> for the system to properly function.</p>
 
 ### Running Vacuumworld
 
@@ -178,7 +183,7 @@ chmod 700 vw4_test.py
 #!/usr/bin/env python3
 
 from typing import Iterable, Tuple, Union
-from random import randint
+from random import choice
 
 from pystarworldsturbo.common.message import BccMessage
 
@@ -193,30 +198,30 @@ from vacuumworld.common.observation import Observation
 
 
 class WhiteMind(ActorMindSurrogate):    
-    def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-        return [VWMoveAction(), VWTurnAction(direction=Direction.left), VWTurnAction(direction=Direction.right)][randint(0, 2)]
-
     def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
-        self.__observation = observation
-        self.__messages = messages
+        self.__observation: Observation = observation
+        self.__messages: Iterable[BccMessage] = messages
+
+    def decide(self) -> Union[VWAction, Tuple[VWAction]]:
+        return choice([VWMoveAction(), VWTurnAction(direction=Direction.left), VWTurnAction(direction=Direction.right)])
 
 
 class GreenMind(ActorMindSurrogate):
+    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
+        self.__observation: Observation = observation
+        self.__messages: Iterable[BccMessage] = messages
+
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         return VWBroadcastAction(message="I am a green agent.", sender_id=self.__observation.get_center().get_actor_appearance().get_id())
 
-    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
-        self.__observation = observation
-        self.__messages = messages
-
 
 class OrangeMind(ActorMindSurrogate):
+    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
+        self.__observation: Observation = observation
+        self.__messages: Iterable[BccMessage] = messages
+
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         return VWTurnAction(direction=Direction.left)
-
-    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
-        self.__observation = observation
-        self.__messages = messages
 
 
 if __name__ == "__main__":
@@ -243,21 +248,21 @@ from vacuumworld.common.observation import Observation
 
 
 class DefaultMind(ActorMindSurrogate):
+    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
+        self.__observation: Observation = observation
+        self.__messages: Iterable[BccMessage] = messages
+
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         return VWTurnAction(direction=Direction.right)
 
-    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
-        self.__observation = observation
-        self.__messages = messages
-
 
 class OrangeMind(ActorMindSurrogate):
+    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
+        self.__observation: Observation = observation
+        self.__messages: Iterable[BccMessage] = messages
+
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         return VWTurnAction(direction=Direction.left)
-
-    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
-        self.__observation = observation
-        self.__messages = messages
 
 
 if __name__ == "__main__":
