@@ -1,8 +1,18 @@
-# Version 4.2.4
+# Version 4.2.5
 ## Status
 
 <p align="justify">
 Work in progress: being developed on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/dev">dev</a> branch, and incrementally merged into <a href="https://github.com/dicelab-rhul/vacuumworld/tree/main">main</a> through <a href="https://github.com/dicelab-rhul/vacuumworld/pulls">pull requests</a>.</p>
+
+## Changes
+* <p align="justify">Added an anti-spoofing mechanism to <code>VWSpeakAction</code> and <code>VWSpeakAction</code>. Now spoofing the sender ID will result in a <code>failure</code>, and the message will not be delivered.</p>
+* <p align="justify">Updated <code>pystarworldsturbo</code> version to <code>1.0.9</code>.</p>
+<br/>
+
+# Version 4.2.4
+## Status
+
+**OBSOLETE** and **UNAVAILABLE**
 
 ## Changes
 * <p align="justify">Fixed a minor bug with the <code>saveload</code> module.</p>
