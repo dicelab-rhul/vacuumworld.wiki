@@ -5,7 +5,7 @@
 Work in progress: being developed on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/dev">dev</a> branch, and incrementally merged into <a href="https://github.com/dicelab-rhul/vacuumworld/tree/main">main</a> through <a href="https://github.com/dicelab-rhul/vacuumworld/pulls">pull requests</a>.</p>
 
 ## Changes
-* <p align="justify">Replaced <code>VWGUI</code> and <code>VWGuilessRunner</code> with <code>VWGUIRunner</code> and <code>VWGUIlessRunner</code>, both inheriting from <code>VWRUnner</code>.</p>
+* <p align="justify">Replaced <code>VWGUI</code> and <code>VWGuilessRunner</code> with <code>VWGUIRunner</code> and <code>VWGUIlessRunner</code>, both inheriting from <code>VWRunner</code>.</p>
 * <p align="justify">Created the package <code>vacuumworld.runner</code> for <code>VWRunner</code> and its children.</p>
 * <p align="justify">Enhanced <code>Coord</code> to support basic operations between <code>Coord</code> objects.</p>
 * <p align="justify">Added the <code>examples</code> folder with a code example.</p>
