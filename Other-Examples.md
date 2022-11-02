@@ -173,3 +173,8 @@ if __name__ == "__main__":
     run(default_mind=MyMind(), skip=True)
 
 ```
+
+
+## More examples
+
+<p align="justify">More examples can be found in <a href="https://github.com/dicelab-rhul/vacuumworld/tree/main/examples">this</a> folder.</p>
