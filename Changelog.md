@@ -1,12 +1,29 @@
-# Version 4.2.6
+# Version 4.2.7
 ## Status
 
 <p align="justify">
 Work in progress: being developed on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/dev">dev</a> branch, and incrementally merged into <a href="https://github.com/dicelab-rhul/vacuumworld/tree/main">main</a> through <a href="https://github.com/dicelab-rhul/vacuumworld/pulls">pull requests</a>.</p>
 
 ## Changes
+* <p align="justify">Replaced <code>VWGUI</code> and <code>VWGuilessrunner</code> with <code>VWGUIRunner</code> and <code>VWGUIlessRunner</code>, both inheriting from <code>VWRUnner</code>.</p>
+* <p align="justify">Created the package <code>vacuumworld.runner</code> for <code>VWRunner</code> and its children.</p>
+* <p align="justify">Enhanced <code>Coord</code> to support basic operations between <code>Coord</code> objects.</p>
+* <p align="justify">Added the <code>examples</code> folder with a code example.</p>
+* <p align="justify">Transformed <code>ConfigManager</code> in a class with only static methods.</p>
+* <p align="justify">Enhanced version checking for VacuumWorld and Python.</p>
+* <p align="justify">Refactored <code>AutocompleteEntry</code>.</p>
+* <p align="justify">Adapted the tests to the new classes.</p>
+<br/>
+
+# Version 4.2.6
+## Status
+
+<p align="justify">
+Available on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/4_2_6">4_2_6</a> branch.</p>
+
+## Changes
 * <p align="justify">Reorganised the <code>vacuumworld</code> module by creating the <code>VacuumWorld</code> class. This particular change is back-compatible with version <code>4.2.5</code>.</p>
-* <p align="justify">Changed the anti-spoofing mechanism for <code>VWSpeakAction</code> and <code>VWSpeakAction</code>. Now whether or not spoofing the sender ID results in a <code>failure</code> (with the message will not being delivered), depends on the <code>sender_id_spoofing_allowed</code> boolean setting that can be customised in <code>config.json</code>.</p>
+* <p align="justify">Changed the anti-spoofing mechanism for <code>VWSpeakAction</code> and <code>VWBroadcastAction</code>. Now whether or not spoofing the sender ID results in a <code>failure</code> (with the message will not being delivered), depends on the <code>sender_id_spoofing_allowed</code> boolean setting that can be customised in <code>config.json</code>.</p>
 * <p align="justify">Updated <code>pystarworldsturbo</code> version to <code>1.1.0</code>.</p>
 <br/>
 
