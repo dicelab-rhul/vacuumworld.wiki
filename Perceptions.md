@@ -97,7 +97,7 @@ Their meaning is self-explanatory. Just note that, while the <code>Direction</co
 ## Perception type 2: <code>Iterable[BccMessage]</code>
 
 <p align="justify">
-The other type of perception to discuss consists of messages (i.e., <code>BccMessage</code> objects). <code>BccMessages</code> can be sent by <code>VWActors</code> to one-another via <code>VWSpeakAction</code> and <code>VWBroadcastAction</code>. <code>BccMessage</code>s have two attributes which can be accessed with dot notation.</p>
+The other type of perception to discuss consists of messages (i.e., <code>BccMessage</code> objects). <code>BccMessages</code> can be sent by <code>VWActors</code> to one-another via <code>VWSpeakAction</code> and <code>VWBroadcastAction</code>. Each <code>BccMessage</code> has two attributes which can be accessed with dot notation.</p>
 
 ### `BccMessage` API
 
