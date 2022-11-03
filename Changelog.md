@@ -12,6 +12,7 @@ Work in progress: being developed on the <a href="https://github.com/dicelab-rhu
 * <p align="justify">Transformed <code>ConfigManager</code> in a class with only static methods.</p>
 * <p align="justify">Enhanced version checking for VacuumWorld and Python.</p>
 * <p align="justify">Refactored <code>AutocompleteEntry</code>.</p>
+* <p align="justify">Added a fallback to GUI-less mode if no monitors are available.</p>
 * <p align="justify">Adapted the tests to the new classes.</p>
 <br/>
 
