@@ -177,4 +177,4 @@ if __name__ == "__main__":
 
 ## More examples
 
-<p align="justify">More examples can be found in <a href="https://github.com/dicelab-rhul/vacuumworld/tree/main/examples">this</a> folder.</p>
+<p align="justify">More examples can be found in <a href="https://github.com/dicelab-rhul/vacuumworld/tree/main/examples">this</a> folder. You can also find the same examples in the <code>examples</code> directory of your cloned <code>vacuumworld</code> directory.</p>
