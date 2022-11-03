@@ -105,7 +105,7 @@ The other type of perception to discuss consists of messages (i.e., <code>BccMes
 Suppose a <code>BccMessage</code> named <code>message</code>:</p>
 
 - <p align="justify"><code>message.get_sender_id()</code>: the ID of the <code>VWActor</code> who sent the <code>BccMessage</code>.</p>
-- <p align="justify"><code>message.get_content()</code>: the <code>BccMessage</code> content, which can be any of the following: <code>Union[int, float, str, list, tuple, dict]</code>.</p>
+- <p align="justify"><code>message.get_content()</code>: the <code>BccMessage</code> content, which can be any of the following: <code>Union[int, float, str, bytes, list, tuple, dict]</code>.</p>
 
 ## Code Example
 
