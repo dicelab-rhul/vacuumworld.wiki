@@ -22,6 +22,7 @@ Each <code>VWLocation</code> that has no neighbour on a particular side (with re
 - <p align="justify"><code>location.has_wall_on_west()</code>: <code>True</code> if <code>location</code> has a wall on its western side, <code>False</code> otherwise.</p>
 - <p align="justify"><code>location.has_wall_on_east()</code>: <code>True</code> if <code>location</code> has a wall on its eastern side, <code>False</code> otherwise.</p>
 - <p align="justify"><code>location.has_wall_on(orientation: Orientation)</code>: <code>True</code> if <code>location</code> has a wall on the side specified by <code>orientation</code>, <code>False</code> otherwise.</p>
+- <p align="justify"><code>location.has_wall_somewhere()</code>: <code>True</code> if <code>location</code> has a wall on at least one of its sides (with respect to <code>Orientation</code>), <code>False</code> otherwise.</p>
 
 
 ## Wall API for <code>Observation</code>
