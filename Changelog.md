@@ -6,6 +6,7 @@ Work in progress: being developed on the <a href="https://github.com/dicelab-rhu
 
 ## Changes
 * <p align="justify">Re-implemented <code>Coord</code> as a standalone class, rather than a subclass of <code>NamedTuple</code>.</p>
+* <p align="justify">Added a temporary fallback to <code>Coord</code>, so to make it compatible with the old implementation.</p>
 * <p align="justify">Adapted the tests to the new <code>Coord</code> class.</p>
 <br/>
 
