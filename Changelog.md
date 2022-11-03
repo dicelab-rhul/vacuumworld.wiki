@@ -1,8 +1,19 @@
+# Version 4.2.8
+## Status
+
+<p align="justify">
+Work in progress: being developed on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/experimental">experimental</a> branch. The new features are incrementally merged into the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/dev">dev</a> branch via <a href="https://github.com/dicelab-rhul/vacuumworld/pulls">pull requests</a>. When a new feature is stable enough, it will be merged into <a href="https://github.com/dicelab-rhul/vacuumworld/tree/main">main</a> via <a href="https://github.com/dicelab-rhul/vacuumworld/pulls">pull requests</a>.</p>
+
+## Changes
+* <p align="justify">Re-implemented <code>Coord</code> as a standalone class, rather than a subclass of <code>NamedTuple</code>.</p>
+* <p align="justify">Adapted the tests to the new <code>Coord</code> class.</p>
+<br/>
+
 # Version 4.2.7
 ## Status
 
 <p align="justify">
-Work in progress: being developed on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/dev">dev</a> branch, and incrementally merged into <a href="https://github.com/dicelab-rhul/vacuumworld/tree/main">main</a> through <a href="https://github.com/dicelab-rhul/vacuumworld/pulls">pull requests</a>.</p>
+Available on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/4_2_7">4_2_7</a> branch.</p>
 
 ## Changes
 * <p align="justify">Replaced <code>VWGUI</code> and <code>VWGuilessRunner</code> with <code>VWGUIRunner</code> and <code>VWGUIlessRunner</code>, both inheriting from <code>VWRunner</code>.</p>
