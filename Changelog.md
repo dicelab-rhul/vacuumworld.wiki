@@ -13,7 +13,9 @@ Work in progress: being developed on the <a href="https://github.com/dicelab-rhu
 * <p align="justify">Enhanced version checking for VacuumWorld and Python.</p>
 * <p align="justify">Refactored <code>AutocompleteEntry</code>.</p>
 * <p align="justify">Added a fallback to GUI-less mode if no monitors are available.</p>
+* <p align="justify">Added <code>bytes</code> to the supported content types of messages.</p>
 * <p align="justify">Adapted the tests to the new classes.</p>
+* <p align="justify">Updated <code>pystarworldsturbo</code> version to <code>1.1.1</code>.</p>
 <br/>
 
 # Version 4.2.6
