@@ -8,6 +8,9 @@ Work in progress: being developed on the <a href="https://github.com/dicelab-rhu
 * <p align="justify">Re-implemented <code>Coord</code> as a standalone class, rather than a subclass of <code>NamedTuple</code>.</p>
 * <p align="justify">Added a temporary fallback to <code>Coord</code>, so to make it compatible with the old implementation.</p>
 * <p align="justify">Adapted the tests to the new <code>Coord</code> class.</p>
+* <p align="justify">Added docstrings.</p>
+* <p align="justify">Enhanced the debug.</p>
+* <p align="justify">Updated <code>pystarworldsturbo</code> version to <code>1.1.2</code>.</p>
 <br/>
 
 # Version 4.2.7
