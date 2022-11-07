@@ -52,6 +52,7 @@ Suppose a <code>VWLocation</code> named <code>location</code>:</p>
 <p align="justify">
 In the context of VacuumWorld a <code>VWActorAppearance</code> is the appearance of either a <code>VWCleaningAgent</code>, or a <code>VWUser</code>. An <code>Optional[VWLocation]</code> return value means that it will be either a <code>VWLocation</code>, or <code>None</code>. In the context of an <code>Optional[VWLocation]</code> return value from the <code>Observation</code> API (e.g., <code>get_forward()</code>), such value is <code>None</code> in the case of a non-existent <code>VWLocation</code> that is out of bounds (i.e. off the grid, according to its <code>Coord</code>). As already mentioned, you should always check that any <code>Optional[VWLocation]</code> is not <code>None</code> before calling any of its API methods, in order to avoid a potential <code>AttributeError</code>.</p>
 
+### `Coord` API
 <p align="justify">
 It is possible to access the <code>x</code> and <code>y</code> values from a <code>Coord</code> object using the exposed API methods. Suppose a <code>Coord</code> named <code>coordinate</code>:</p>
 
