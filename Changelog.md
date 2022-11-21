@@ -5,9 +5,10 @@
 Work in progress: being developed on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/experimental">experimental</a> branch. The new features are incrementally merged into the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/dev">dev</a> branch via <a href="https://github.com/dicelab-rhul/vacuumworld/pulls">pull requests</a>. When a new feature is stable enough, it will be merged into <a href="https://github.com/dicelab-rhul/vacuumworld/tree/main">main</a> via <a href="https://github.com/dicelab-rhul/vacuumworld/pulls">pull requests</a>.</p>
 
 ## Changes
-* <p align="justify">Re-implemented <code>Coord</code> as a standalone class, rather than a subclass of <code>NamedTuple</code>.</p>
-* <p align="justify">Added a temporary fallback to <code>Coord</code>, so to make it compatible with the old implementation.</p>
-* <p align="justify">Adapted the tests to the new <code>Coord</code> class.</p>
+* <p align="justify">Refactored, renamed, and reorganised most classes and files. <b>WARNING</b>: this breakes compatibility with all previous versions.</p>
+* <p align="justify">Re-implemented <code>Coord</code> (now <code>VWCoord</code> - see above) as a standalone class, rather than a subclass of <code>NamedTuple</code>.</p>
+* <p align="justify">Streamlined the process of loading a <code>VWENvironment</code> from a saved state.</p>
+* <p align="justify">Adapted the tests to the new <code>VWCoord</code> class.</p>
 * <p align="justify">Added docstrings.</p>
 * <p align="justify">Enhanced the debug.</p>
 * <p align="justify">Updated <code>pystarworldsturbo</code> version to <code>1.1.2</code>.</p>
