@@ -76,7 +76,7 @@ class DefaultMind(ActorMindSurrogate):
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         return VWTurnAction(Direction.left)
 
-    # Explicit getter for the `self.__observation`.
+    # Explicit getter for `self.__observation`.
     def get_observation(self) -> Observation:
         return self.__observation
 
