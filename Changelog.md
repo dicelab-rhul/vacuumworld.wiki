@@ -43,7 +43,7 @@ Available on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/4_2_6
 
 ## Changes
 * <p align="justify">Reorganised the <code>vacuumworld</code> module by creating the <code>VacuumWorld</code> class. This particular change is back-compatible with version <code>4.2.5</code>.</p>
-* <p align="justify">Changed the anti-spoofing mechanism for <code>VWSpeakAction</code> and <code>VWBroadcastAction</code>. Now whether or not spoofing the sender ID results in a <code>failure</code> (with the message will not being delivered), depends on the <code>sender_id_spoofing_allowed</code> boolean setting that can be customised in <code>config.json</code>.</p>
+* <p align="justify">Changed the anti-spoofing mechanism for <code>VWSpeakAction</code> and <code>VWBroadcastAction</code>. Now whether or not spoofing the sender ID results in a <code>failure</code> (i.e., the message will not being delivered), depends on the <code>sender_id_spoofing_allowed</code> boolean setting that can be customised in <code>config.json</code>.</p>
 * <p align="justify">Updated <code>pystarworldsturbo</code> version to <code>1.1.0</code>.</p>
 <br/>
 
