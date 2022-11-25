@@ -81,7 +81,7 @@ Minimally, we must create a Python file that contains the agent behaviours that 
 ```python
 #!/usr/bin/env python3
 
-from typing import Iterable, Tuple, Union
+from typing import Iterable, Tuple, Union, Optional
 
 from pystarworldsturbo.common.message import BccMessage
 
@@ -105,17 +105,18 @@ class MyMind(ActorMindSurrogate):
 
         self.__observation: Observation = observation
         self.__latest_messages: Iterable[BccMessage] = messages
-        self.__my_id: str = self.__observation.get_center().get_actor_appearance().get_id()
+        self.__my_id: Optional[str] = self.__observation.get_observer_id()
 
         print("Observation:", self.__observation.pretty_format())
         print("Messages: {}".format([str(m) for m in self.__latest_messages]))
         print("Current effort since the beginning of the simulation: {}.".format(self.get_effort()))
 
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-        # VWSpeakAction and VWBroadcastAction will result in a failure if `sender_id` is not the same as the actor ID.
-        return VWIdleAction(), VWBroadcastAction(message="Hello!", sender_id=self.__my_id)
-
         # Replace this trivial decision process with something meaningful.
+        if self.__my_id is not None:
+            return VWIdleAction(), VWBroadcastAction(message="Hello!", sender_id=self.__my_id)
+        else:
+            return VWIdleAction()
 
 
 if __name__ == "__main__":
@@ -191,6 +192,7 @@ from vacuumworld import run
 from vacuumworld.model.actor.actor_mind_surrogate import ActorMindSurrogate
 from vacuumworld.model.actions.move_action import VWMoveAction
 from vacuumworld.model.actions.turn_action import VWTurnAction
+from vacuumworld.model.actions.idle_action import VWIdleAction
 from vacuumworld.model.actions.broadcast_action import VWBroadcastAction
 from vacuumworld.model.actions.vwactions import VWAction
 from vacuumworld.common.direction import Direction
@@ -212,7 +214,10 @@ class GreenMind(ActorMindSurrogate):
         self.__messages: Iterable[BccMessage] = messages
 
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-        return VWBroadcastAction(message="I am a green agent.", sender_id=self.__observation.get_center().get_actor_appearance().get_id())
+        if self.__observation.get_observer_id() is not None:
+            return VWBroadcastAction(message="I am a green agent.", sender_id=self.__observation.get_observer_id())
+        else:
+            return VWIdleAction()
 
 
 class OrangeMind(ActorMindSurrogate):
@@ -266,7 +271,7 @@ class OrangeMind(ActorMindSurrogate):
 
 
 if __name__ == "__main__":
-    # default_mind cannot be left unassigned, because not all the coloured minds are assigned.
+    # `default_mind` cannot be left unassigned, because not all the coloured minds are assigned.
     run(default_mind=DefaultMind(), orange_mind=OrangeMind())
 
 ```
