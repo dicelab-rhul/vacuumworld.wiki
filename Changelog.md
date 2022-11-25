@@ -9,6 +9,7 @@ Work in progress: being developed on the <a href="https://github.com/dicelab-rhu
 * <p align="justify">Re-implemented <code>Coord</code> (now <code>VWCoord</code> - see above) as a standalone class, rather than a subclass of <code>NamedTuple</code>.</p>
 * <p align="justify">Streamlined the process of loading a <code>VWEnvironment</code> from a saved state.</p>
 * <p align="justify">Expanded the <code>VWObservation</code> API with a new method that returns the ID of the <code>VWActor</code> that is the presumed observer.</p>
+* <p align="justify">Fixed a bug where previously a new <code>VWActor</code> dropped into the <code>VWEnvironment</code> while the simulation is stopped would have no <code>VWObservation</code> on its first cycle.</p>
 * <p align="justify">Adapted the tests to the new <code>VWCoord</code> class.</p>
 * <p align="justify">Added docstrings.</p>
 * <p align="justify">Enhanced the debug.</p>
