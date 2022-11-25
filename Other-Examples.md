@@ -9,11 +9,12 @@
 ```python
 #!/usr/bin/env python3
 
-from typing import Iterable, Tuple, Union
+from typing import Iterable, Tuple, Union, Optional
 
 from pystarworldsturbo.common.message import BccMessage
 
 from vacuumworld import run
+from vacuumworld.model.actor.vwactor_appearance import VWActorAppearance
 from vacuumworld.model.actor.actor_mind_surrogate import ActorMindSurrogate
 from vacuumworld.model.actions.idle_action import VWIdleAction
 from vacuumworld.model.actions.move_action import VWMoveAction
@@ -41,14 +42,14 @@ class MyMind(ActorMindSurrogate):
 
         return self.__observation.get_forward() is None
 
-    def __get_orientation(self) -> bool:
-        '''Returns the orientation of the actor in the stored observation.'''
+    def __get_orientation(self) -> Optional[Orientation]:
+        '''Returns the `Orientation` of the `VWActor` in the stored `Observation`.'''
 
-        return self.__me.get_orientation()
+        return self.__me.get_orientation() if self.__me is not None else None
 
     def __facing_left_wall(self) -> bool:
         '''
-        Returns whether the actor is facing the left wall.
+        Returns whether the `VWActor` is facing the left wall.
 
         We are facing the left wall if there is a wall in front of us, and we are facing west.
         '''
@@ -57,9 +58,9 @@ class MyMind(ActorMindSurrogate):
 
     def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
         # Store the observation
-        self.__observation = observation
+        self.__observation: Observation = observation
         # Store the observation of yourself (for ease of access).
-        self.__me = observation.get_center().get_actor_appearance()
+        self.__me: Optional[VWActorAppearance] = observation.get_center().get_actor_appearance() if observation.get_center() is not None else None
 
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         # Once we've found the left wall, we can stop.
