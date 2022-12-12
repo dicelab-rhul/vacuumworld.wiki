@@ -51,7 +51,7 @@ def decide(self) -> Union[VWAction, Tuple[VWAction]]:
     # Assuming the observation is stored in `self.__observation`.
     # Condition C_1.
     if self.__observation.get_forward() is not None and self.__observation.get_forward().get_actor_appearance() is not None:
-        return VWTurnAction(direction=Direction.left) # Action a_1.
+        return VWTurnAction(direction=VWDirection.left) # Action a_1.
     # Condition C_2.
     elif self.__observation.get_forward() is not None:
         return VWMoveAction() # Action a_2.
