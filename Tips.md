@@ -19,7 +19,7 @@ In addition to the mandatory arguments described [[here|Installing and Running#H
 
 - <p align="justify"><code>tooltips: bool</code> Explicitly enables (<code>True</code>) or disables (<code>False</code>) the button tooltips. If omitted, the tooltips are enabled by default. It is ignored if <code>gui == False</code>.</p>
 
-- <p align="justify"><code>efforts: Dict[str, int]</code> Overrides the default effort value(s) for one or more of the actions.</p>
+- <p align="justify"><code>efforts: Dict[str, int]</code> Overrides the default <code>VWActionEffort</code> value(s) for one or more of the actions.</p>
 
 - <p align="justify"><code>total_cycles: int</code> Makes any simulations stop and closes VacuumWorld after <code>total_cycles</code> cycles. The allowed values are non-negative integers. A <code>0</code> value is equivalent to omitting the argument completely. Omitting the argument makes every simulation continue indefinitely.</p>
 
@@ -70,14 +70,14 @@ class DefaultMind(ActorMindSurrogate):
     def __init__(self) -> None:
         super(DefaultMind, self).__init__()
 
-    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
-        self.__observation: Observation = observation
+    def revise(self, observation: VWObservation, messages: Iterable[BccMessage]) -> None:
+        self.__observation: VWObservation = observation
 
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-        return VWTurnAction(Direction.left)
+        return VWTurnAction(VWDirection.left)
 
     # Explicit getter for `self.__observation`.
-    def get_observation(self) -> Observation:
+    def get_observation(self) -> VWObservation:
         return self.__observation
 
 
@@ -85,7 +85,7 @@ class OrangeMind(DefaultMind):
     def __init__(self) -> None:
         super(OrangeMind, self).__init__()
 
-    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
+    def revise(self, observation: VWObservation, messages: Iterable[BccMessage]) -> None:
         # Calling the parent `revise(...)`
         DefaultMind.revise(self, observation, messages)
 
@@ -93,7 +93,7 @@ class OrangeMind(DefaultMind):
         print(self.get_observation())
 
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-        return VWTurnAction(Direction.right)
+        return VWTurnAction(VWDirection.right)
 
 
 if __name__ == "__main__":
@@ -104,6 +104,6 @@ if __name__ == "__main__":
 
 <p align="justify">Please remember to define getter methods for sub-classes to be able to access private attributes of ancestor classes (e.g., <code>get_observation()</code> in the example above).</p>
 
-## Printing an `Observation`
+## Printing a `VWObservation`
 
-<p align="justify">VacuumWorld provides two different ways to print an <code>Observation</code> object. The first option is to simply use <code>print(observation)</code> which, assuming an <code>Observation</code> named <code>observation</code>, will print a compact version of it. The second option is to use <code>print(observation.pretty_format())</code> which, assuming an <code>Observation</code> named <code>observation</code>, will print a well-formatted JSON version of it.</p>
+<p align="justify">VacuumWorld provides two different ways to print an <code>VWObservation</code> object. The first option is to simply use <code>print(observation)</code> which, assuming an <code>VWObservation</code> named <code>observation</code>, will print a compact version of it. The second option is to use <code>print(observation.pretty_format())</code> which, assuming an <code>VWObservation</code> named <code>observation</code>, will print a well-formatted JSON version of it.</p>
