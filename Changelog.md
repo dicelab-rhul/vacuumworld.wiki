@@ -2,7 +2,7 @@
 ## Status
 
 <p align="justify">
-Work in progress: being developed on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/experimental">experimental</a> branch. The new features are incrementally merged into the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/dev">dev</a> branch via <a href="https://github.com/dicelab-rhul/vacuumworld/pulls">pull requests</a>. When a new feature is stable enough, it will be merged into <a href="https://github.com/dicelab-rhul/vacuumworld/tree/main">main</a> via <a href="https://github.com/dicelab-rhul/vacuumworld/pulls">pull requests</a>.</p>
+Work in progress: being developed on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/dev">dev</a> branch. When a this version is stable enough, it will be merged into <a href="https://github.com/dicelab-rhul/vacuumworld/tree/main">main</a> via <a href="https://github.com/dicelab-rhul/vacuumworld/pulls">pull requests</a>.</p>
 
 ## Changes
 * <p align="justify">Refactored, renamed, and reorganised most classes and files. <b>WARNING</b>: this breakes compatibility with all previous versions.</p>
