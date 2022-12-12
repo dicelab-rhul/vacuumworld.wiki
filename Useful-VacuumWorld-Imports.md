@@ -12,31 +12,31 @@ from pystarworldsturbo.common.message import BccMessage
 
 ## From `vacuumworld`
 
-### Run
+### The `run()` method
 ```python
 from vacuumworld import run
 ```
 
 ### Common
 ```python
-from vacuumworld.common.colour import Colour
-from vacuumworld.common.coordinates import Coord
-from vacuumworld.common.direction import Direction
-from vacuumworld.common.orientation import Orientation
-from vacuumworld.common.observation import Observation
+from vacuumworld.common.vwcolour import VWColour
+from vacuumworld.common.vwcoordinates import VWCoord
+from vacuumworld.common.vwdirection import VWDirection
+from vacuumworld.common.vworientation import VWOrientation
+from vacuumworld.common.vwobservation import VWObservation
 ```
 
 ### Actions
 ```python
-from vacuumworld.model.actions.broadcast_action import VWBroadcastAction
-from vacuumworld.model.actions.clean_action import VWCleanAction
-from vacuumworld.model.actions.idle_action import VWIdleAction
-from vacuumworld.model.actions.move_action import VWMoveAction
-from vacuumworld.model.actions.speak_action import VWSpeakAction
-from vacuumworld.model.actions.turn_action import VWTurnAction
+from vacuumworld.model.actions.vwbroadcast_action import VWBroadcastAction
+from vacuumworld.model.actions.vwclean_action import VWCleanAction
+from vacuumworld.model.actions.vwidle_action import VWIdleAction
+from vacuumworld.model.actions.vwmove_action import VWMoveAction
+from vacuumworld.model.actions.vwspeak_action import VWSpeakAction
+from vacuumworld.model.actions.vwturn_action import VWTurnAction
 ```
 
 ### Misc.
 ```python
-from vacuumworld.model.actor.actor_mind_surrogate import ActorMindSurrogate
+from vacuumworld.model.actor.mind.surrogate.vwactor_mind_surrogate import VWActorMindSurrogate
 ```
