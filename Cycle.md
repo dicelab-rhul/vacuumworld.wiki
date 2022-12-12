@@ -5,7 +5,7 @@ Each actor in the environment is organised along the lines of the agent architec
 </p>
 
 ## Revise
-**Signature:** `revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None`
+**Signature:** `revise(self, observation: VWObservation, messages: Iterable[BccMessage]) -> None`
 <p align="justify">
 The revise method changes the internal state of the mind, if applicable, given what the agent has perceived at a specific cycle. The perceptions of the agent include two main components:  observations -- what the agent has seen, and messages -- what the agent has been told by other agents. This method should be thought of as the agent's ability to draw new knowledge and beliefs from its perceptions. If you simply record the most recent observations in revise and do not implement any further processing/reasoning of these observations by updating additional variables, then you obtain a purely reactive agent. Perceptions are desribed in detail <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Perceptions">here</a>.</p>
 
