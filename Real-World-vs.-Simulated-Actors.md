@@ -9,7 +9,7 @@ The VacuumWorld test-bed is only a simulation model of a practical application. 
 </div>
 
 <p align="justify">
-The user actor is supposed to be an inconsiderate human who spends time by engaging in the anti-social behaviour of fly tipping, and wears a pair of insulating headphones to ignore any received communication. 
+The user actor is supposed to be an inconsiderate human who spends time by engaging in the anti-social behaviour of fly tipping, and wears a pair of noise-cancelling headphones to ignore any received communication. 
 </p>
 
 <p align="justify">
