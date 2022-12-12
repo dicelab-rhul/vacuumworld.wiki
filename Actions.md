@@ -41,10 +41,10 @@ An agent is able to send a single <code>BccMessage</code> (with 1 or more recipi
 ```python
 def decide(self) -> Union[VWAction, Tuple[VWAction]]:
     # Assuming `self.__is_dirty()` is defined somewhere.
-    if self.__is_dirty(coord=Coord(1,3)):
+    if self.__is_dirty(coord=VWCoord(1,3)):
         # One's ID needs to be discovered via `VWObservation`, and saved to an attribute such as `__my_id`.
         # The IDs of other agents must be discovered via `VWObservation`. The ones below are just placeholders.
-        return VWSpeakAction(message="Location {} has {} dirt on it.".format(Coord(1,3), VWColour.Orange), recipients=["Agent1", "Agent2"], sender_id=self.__my_id)
+        return VWSpeakAction(message="Location {} has {} dirt on it.".format(VWCoord(1,3), VWColour.Orange), recipients=["Agent1", "Agent2"], sender_id=self.__my_id)
     else:
         # One's ID needs to be discovered via `VWObservation`, and saved to an attribute such as `__my_id`.
         return VWBroadcastAction(message="Hello World!", sender_id=self.__my_id)
@@ -58,7 +58,7 @@ def decide(self) -> Union[VWAction, Tuple[VWAction]]:
     if self.__should_clean():
         # One physical and one communicative action at most.
         # One's ID needs to be discovered via perception, and saved to an attribute such as `__my_id`.
-        return VWCleanAction(), VWBroadcastAction(message="I am going to clean some dirt at {}.".format(Coord(2,4)), sender_id=self.__my_id)
+        return VWCleanAction(), VWBroadcastAction(message="I am going to clean some dirt at {}.".format(VWCoord(2,4)), sender_id=self.__my_id)
     # Assuming the method `__should_move()` is defined somewhere.
     elif self.__should_move():
         return VWMoveAction()
