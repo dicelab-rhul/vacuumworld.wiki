@@ -13,7 +13,7 @@ In addition to the mandatory arguments described [[here|Installing and Running#H
 
 - <p align="justify"><code>load: str</code> The relative path of file (containing the saved environment) you wish to load. If omitted, or the file does not exist, or the file is invalid, nothing is loaded.</p>
 
-- <p align="justify"><code>speed: int</code> Sets the simulation speed, <code>0</code> = slow, <code>0.999</code> = fast. If omitted, <code>0</code> is assumed (i.e., consecutive cycles will have a latency of 1 second between them). Any value <code>&lt; 0</code> or <code>&ge; 1</code> will return an error, and make VacuumWorld abruptly stop. <b>WARNING</b>: Python will approximate a value with too many <code>9</code>s to <code>1</code> (e.g., <code>0.99999999999999999999</code>).</p>
+- <p align="justify"><code>speed: float</code> Sets the simulation speed, <code>0</code> = slow, <code>0.999</code> = fast. If omitted, <code>0</code> is assumed (i.e., consecutive cycles will have a latency of 1 second between them). Any value <code>&lt; 0</code> or <code>&ge; 1</code> will return an error, and make VacuumWorld abruptly stop. <b>WARNING</b>: Python will approximate a value with too many <code>9</code>s to <code>1</code> (e.g., <code>0.99999999999999999999</code>).</p>
 
 - <p align="justify"><code>scale: float</code> Scales the graphics window by a factor (it should not be needed). If omitted, no scaling happens. It is ignored if <code>gui == False</code>. The allowed values range from <code>0</code> to <code>2.5</code> (both inclusive). A <code>0</code> value is equivalent to omitting the argument completely.</p>
 
