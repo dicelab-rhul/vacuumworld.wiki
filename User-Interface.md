@@ -89,17 +89,17 @@ The details of each in-simulation control button can be found below.</p>
   <tr>
     <th> Reset </th>
     <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/reset.png]] </th>
-    <td> Clears the grid (and the corresponding <code>VWEnvironment</code>) by removing everything. </td>
+    <td> Clears the grid (and the corresponding <code>VWEnvironment</code>) by removing everything.</td>
   </tr>
   <tr>
     <th> Difficulty </th>
     <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/difficulty.png]] </th>
-    <td> Increases the cognitive capacity of any <code>VWUser</code>. </td>
+    <td> Switches the cognitive capacity of any <code>VWUser</code> from basic to advanced, or vice versa.</td>
   </tr>
   <tr>
     <th> Guide </th>
     <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/guide.png]] </th>
-    <td> Opens a link to the project's GitHub page in a new browser window. </td>
+    <td> Opens a link to the project's GitHub page in a new browser window.</td>
   </tr>
 </table> 
 
