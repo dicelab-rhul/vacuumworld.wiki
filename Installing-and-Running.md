@@ -76,7 +76,7 @@ pip install .
 ### Prerequisites
 
 <p align="justify">
-Minimally, we must create a Python file that contains the agent behaviours that you coded, and the <code>run()</code> method. Each coloured <code>VWCleaningAgent</code> that can be deployed in VacuumWorld has a <code>VWMind</code>. For it to function properly, we need to create a surrogate mind inherting from <code>ActorMindSurrogate</code>. Each <code>VWCleaningAgent</code> of the same colour automatically shares the same surrogate. A basic example where all coloured instances of <code>VWCleaningAgent</code> use the same surrogate is shown below.</p>
+Minimally, we must create a Python file that contains the agent behaviours that you coded, and the <code>run()</code> method. Each coloured <code>VWCleaningAgent</code> that can be deployed in VacuumWorld has a <code>VWMind</code>. For it to function properly, we need to create a surrogate mind inherting from <code>VWActorMindSurrogate</code>. Each <code>VWCleaningAgent</code> of the same colour automatically shares the same surrogate. A basic example where all coloured instances of <code>VWCleaningAgent</code> use the same surrogate is shown below.</p>
 
 ```python
 #!/usr/bin/env python3
@@ -87,27 +87,27 @@ from pystarworldsturbo.common.message import BccMessage
 
 from vacuumworld import run
 from vacuumworld.model.actions.vwactions import VWAction
-from vacuumworld.model.actions.idle_action import VWIdleAction
-from vacuumworld.model.actions.broadcast_action import VWBroadcastAction
-from vacuumworld.model.actions.effort import ActionEffort
-from vacuumworld.model.actor.actor_mind_surrogate import ActorMindSurrogate
-from vacuumworld.common.observation import Observation
+from vacuumworld.model.actions.vwidle_action import VWIdleAction
+from vacuumworld.model.actions.vwbroadcast_action import VWBroadcastAction
+from vacuumworld.model.actions.vweffort import VWActionEffort
+from vacuumworld.model.actor.mind.surrogate.vwactor_mind_surrogate import VWActorMindSurrogate
+from vacuumworld.common.vwobservation import VWObservation
 
 
-class MyMind(ActorMindSurrogate):
+class MyMind(VWActorMindSurrogate):
     def __init__(self) -> None:
         super(MyMind, self).__init__()
 
         # Add here all the attributes you need/want.
 
-    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
+    def revise(self, observation: VWObservation, messages: Iterable[BccMessage]) -> None:
         # Do something with the observation, the messages, and the effort instead of simply storing/printing them.
 
-        self.__observation: Observation = observation
+        self.__observation: VWObservation = observation
         self.__latest_messages: Iterable[BccMessage] = messages
         self.__my_id: Optional[str] = self.__observation.get_observer_id()
 
-        print("Observation:", self.__observation.pretty_format())
+        print("VWObservation:", self.__observation.pretty_format())
         print("Messages: {}".format([str(m) for m in self.__latest_messages]))
         print("Current effort since the beginning of the simulation: {}.".format(self.get_effort()))
 
@@ -120,7 +120,7 @@ class MyMind(ActorMindSurrogate):
 
 
 if __name__ == "__main__":
-    run(default_mind=MyMind(), efforts=ActionEffort.REASONABLE_EFFORTS)
+    run(default_mind=MyMind(), efforts=VWActionEffort.REASONABLE_EFFORTS)
 
 ```
 
@@ -178,7 +178,7 @@ chmod 700 vw4_test.py
 <b>Important note A:</b> the <code>run()</code> method accept a number of named arguments. The optional ones are presented and discussed <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Tips#additional-arguments-of-run">here</a>. On the other hand, four arguments are crucial: <code>default_mind</code>, <code>white_mind</code>, <code>green_mind</code>, and <code>orange_mind</code>. The first one (<code>default_mind</code>) must be included and assigned, except for a specific scenario detailed towards the end of the paragraph. The value assigned to <code>default_mind</code> represents the default mind that every agent will receive, unless a more specific mind overrides it for certain types of <code>VWActor</code>. Speaking of which, assigning a valid value different from <code>None</code> to <code>white_mind</code>, will override the default mind for each white <code>VWActor</code>. Likewise, the <code>green_mind</code> and <code>orange_mind</code> arguments (if valid, and not <code>None</code>) will override <code>default_mind</code> for all instances of green and orange <code>VWActor</code>. The <code>default_mind</code> argument can be omitted if and only if <code>white_mind</code>, <code>green_mind</code>, and <code>orange_mind</code> are all assigned. In every other scenario, not assigning <code>default_mind</code> will immediately trigger an error.</p>
 
 <p align="justify">
-<b>Important note B:</b> As mentioned earlier, each <code>VWCleaningAgent</code> of the same colour automatically shares the same surrogate. However, it is possible to assign different surrogates to different classes of <code>VWCleaningAgent</code>, where each class is identified by one colour. The following is an example of a program where each white <code>VWCleaningAgent</code> always performs a random action, each green <code>VWCleaningAgent</code> always broadcasts the same message, and each orange <code>VWCleaningAgent</code> always turns left. Also, each <code>VWCleaningAgent</code> stores the latest <code>Observation</code> and received <code>Iterable[BccMessage]</code>, overwriting any previously stored values. Note that <code>default_mind</code> can be left unassigned only because all the coloured minds are assigned.</p>
+<b>Important note B:</b> As mentioned earlier, each <code>VWCleaningAgent</code> of the same colour automatically shares the same surrogate. However, it is possible to assign different surrogates to different classes of <code>VWCleaningAgent</code>, where each class is identified by one colour. The following is an example of a program where each white <code>VWCleaningAgent</code> always performs a random action, each green <code>VWCleaningAgent</code> always broadcasts the same message, and each orange <code>VWCleaningAgent</code> always turns left. Also, each <code>VWCleaningAgent</code> stores the latest <code>VWObservation</code> and received <code>Iterable[BccMessage]</code>, overwriting any previously stored values. Note that <code>default_mind</code> can be left unassigned only because all the coloured minds are assigned.</p>
 
 ```python
 #!/usr/bin/env python3
@@ -189,28 +189,28 @@ from random import choice
 from pystarworldsturbo.common.message import BccMessage
 
 from vacuumworld import run
-from vacuumworld.model.actor.actor_mind_surrogate import ActorMindSurrogate
-from vacuumworld.model.actions.move_action import VWMoveAction
-from vacuumworld.model.actions.turn_action import VWTurnAction
-from vacuumworld.model.actions.idle_action import VWIdleAction
-from vacuumworld.model.actions.broadcast_action import VWBroadcastAction
+from vacuumworld.model.actor.mind.surrogate.vwactor_mind_surrogate import VWActorMindSurrogate
+from vacuumworld.model.actions.vwmove_action import VWMoveAction
+from vacuumworld.model.actions.vwturn_action import VWTurnAction
+from vacuumworld.model.actions.vwidle_action import VWIdleAction
+from vacuumworld.model.actions.vwbroadcast_action import VWBroadcastAction
 from vacuumworld.model.actions.vwactions import VWAction
-from vacuumworld.common.direction import Direction
-from vacuumworld.common.observation import Observation
+from vacuumworld.common.vwdirection import VWDirection
+from vacuumworld.common.vwobservation import VWObservation
 
 
-class WhiteMind(ActorMindSurrogate):    
-    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
-        self.__observation: Observation = observation
+class WhiteMind(VWActorMindSurrogate):    
+    def revise(self, observation: VWObservation, messages: Iterable[BccMessage]) -> None:
+        self.__observation: VWObservation = observation
         self.__messages: Iterable[BccMessage] = messages
 
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-        return choice([VWMoveAction(), VWTurnAction(direction=Direction.left), VWTurnAction(direction=Direction.right)])
+        return choice([VWMoveAction(), VWTurnAction(direction=VWDirection.left), VWTurnAction(direction=VWDirection.right)])
 
 
-class GreenMind(ActorMindSurrogate):
-    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
-        self.__observation: Observation = observation
+class GreenMind(VWActorMindSurrogate):
+    def revise(self, observation: VWObservation, messages: Iterable[BccMessage]) -> None:
+        self.__observation: VWObservation = observation
         self.__messages: Iterable[BccMessage] = messages
 
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
@@ -220,13 +220,13 @@ class GreenMind(ActorMindSurrogate):
             return VWIdleAction()
 
 
-class OrangeMind(ActorMindSurrogate):
-    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
-        self.__observation: Observation = observation
+class OrangeMind(VWActorMindSurrogate):
+    def revise(self, observation: VWObservation, messages: Iterable[BccMessage]) -> None:
+        self.__observation: VWObservation = observation
         self.__messages: Iterable[BccMessage] = messages
 
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-        return VWTurnAction(direction=Direction.left)
+        return VWTurnAction(direction=VWDirection.left)
 
 
 if __name__ == "__main__":
@@ -235,7 +235,7 @@ if __name__ == "__main__":
 ```
 
 <p align="justify">
-The following is an example of a program where each white and green <code>VWCleaningAgent</code> always turn right, and each orange <code>VWCleaningAgent</code> always turns left. Also, each <code>VWCleaningAgent</code> stores the latest <code>Observation</code> and received <code>BccMessages</code>, overwriting any previously stored values. Note that the behaviour of each white and green <code>VWCleaningAgent</code> descends from <code>default_mind</code>, while the behaviour of each orange <code>VWCleaningAgent</code> derives from the fact that a different mind surrogate is assigned to <code>orange_mind</code>. Also, note that <code>default_mind</code> cannot be left unassigned, because not all the coloured minds are assigned.</p>
+The following is an example of a program where each white and green <code>VWCleaningAgent</code> always turn right, and each orange <code>VWCleaningAgent</code> always turns left. Also, each <code>VWCleaningAgent</code> stores the latest <code>VWObservation</code> and received <code>BccMessages</code>, overwriting any previously stored values. Note that the behaviour of each white and green <code>VWCleaningAgent</code> descends from <code>default_mind</code>, while the behaviour of each orange <code>VWCleaningAgent</code> derives from the fact that a different mind surrogate is assigned to <code>orange_mind</code>. Also, note that <code>default_mind</code> cannot be left unassigned, because not all the coloured minds are assigned.</p>
 
 ```python
 #!/usr/bin/env python3
@@ -245,29 +245,29 @@ from typing import Iterable, Tuple, Union
 from pystarworldsturbo.common.message import BccMessage
 
 from vacuumworld import run
-from vacuumworld.model.actor.actor_mind_surrogate import ActorMindSurrogate
-from vacuumworld.model.actions.turn_action import VWTurnAction
+from vacuumworld.model.actor.mind.surrogate.vwactor_mind_surrogate import VWActorMindSurrogate
+from vacuumworld.model.actions.vwturn_action import VWTurnAction
 from vacuumworld.model.actions.vwactions import VWAction
-from vacuumworld.common.direction import Direction
-from vacuumworld.common.observation import Observation
+from vacuumworld.common.vwdirection import VWDirection
+from vacuumworld.common.vwobservation import VWObservation
 
 
-class DefaultMind(ActorMindSurrogate):
-    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
-        self.__observation: Observation = observation
+class DefaultMind(VWActorMindSurrogate):
+    def revise(self, observation: VWObservation, messages: Iterable[BccMessage]) -> None:
+        self.__observation: VWObservation = observation
         self.__messages: Iterable[BccMessage] = messages
 
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-        return VWTurnAction(direction=Direction.right)
+        return VWTurnAction(direction=VWDirection.right)
 
 
-class OrangeMind(ActorMindSurrogate):
-    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
-        self.__observation: Observation = observation
+class OrangeMind(VWActorMindSurrogate):
+    def revise(self, observation: VWObservation, messages: Iterable[BccMessage]) -> None:
+        self.__observation: VWObservation = observation
         self.__messages: Iterable[BccMessage] = messages
 
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-        return VWTurnAction(direction=Direction.left)
+        return VWTurnAction(direction=VWDirection.left)
 
 
 if __name__ == "__main__":
