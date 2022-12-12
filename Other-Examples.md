@@ -4,28 +4,27 @@
 
 ## Facing the left wall
 
-<p align="justify">The goal of this code is to make the <code>VWCleaningAgent</code> directly face the left wall of the grid. It is accomplished without using the <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Wall">Wall API</a>. Therefore, it is not optimal. How to make it optimal is left to the reader as an exercise.</p>
+<p align="justify">The goal of this code is to make the <code>VWCleaningAgent</code> directly face the left wall of the grid.</p>
 
 ```python
 #!/usr/bin/env python3
 
-from typing import Iterable, Tuple, Union, Optional
+from typing import Iterable, Tuple, Union
 
 from pystarworldsturbo.common.message import BccMessage
 
 from vacuumworld import run
-from vacuumworld.model.actor.vwactor_appearance import VWActorAppearance
-from vacuumworld.model.actor.actor_mind_surrogate import ActorMindSurrogate
-from vacuumworld.model.actions.idle_action import VWIdleAction
-from vacuumworld.model.actions.move_action import VWMoveAction
-from vacuumworld.model.actions.turn_action import VWTurnAction
+from vacuumworld.model.actor.mind.surrogate.vwactor_mind_surrogate import VWActorMindSurrogate
+from vacuumworld.model.actions.vwidle_action import VWIdleAction
+from vacuumworld.model.actions.vwmove_action import VWMoveAction
+from vacuumworld.model.actions.vwturn_action import VWTurnAction
 from vacuumworld.model.actions.vwactions import VWAction
-from vacuumworld.common.observation import Observation
-from vacuumworld.common.orientation import Orientation
-from vacuumworld.common.direction import Direction
+from vacuumworld.common.vwobservation import VWObservation
+from vacuumworld.common.vworientation import VWOrientation
+from vacuumworld.common.vwdirection import VWDirection
 
 
-class MyMind(ActorMindSurrogate):
+class MyMind(VWActorMindSurrogate):
     '''
     The goal of this surrogate mind is to make the actor face the left wall.
 
@@ -35,17 +34,17 @@ class MyMind(ActorMindSurrogate):
     '''
 
     def __init__(self) -> None:
-        super(MyMind, self).__init__() 
+        super(MyMind, self).__init__()
 
     def __found_wall(self) -> bool:
-        '''If the stored forward observation is a wall return True, otherwise False.'''
+        '''If the stored forward observation is a wall return `True`, otherwise `False`.'''
 
         return self.__observation.get_forward() is None
 
-    def __get_orientation(self) -> Optional[Orientation]:
-        '''Returns the `Orientation` of the `VWActor` in the stored `Observation`.'''
+    def __get_orientation(self) -> VWOrientation:
+        '''Returns the `VWOrientation` of the `VWActor` in the stored `VWObservation`.'''
 
-        return self.__me.get_orientation() if self.__me is not None else None
+        return self.__me.get_orientation()
 
     def __facing_left_wall(self) -> bool:
         '''
@@ -54,13 +53,13 @@ class MyMind(ActorMindSurrogate):
         We are facing the left wall if there is a wall in front of us, and we are facing west.
         '''
 
-        return self.__get_orientation() == Orientation.west and self.__found_wall()
+        return self.__get_orientation() == VWOrientation.west and self.__found_wall()
 
-    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
+    def revise(self, observation: VWObservation, messages: Iterable[BccMessage]) -> None:
         # Store the observation
-        self.__observation: Observation = observation
+        self.__observation = observation
         # Store the observation of yourself (for ease of access).
-        self.__me: Optional[VWActorAppearance] = observation.get_center().get_actor_appearance() if observation.get_center() is not None else None
+        self.__me = observation.get_center().get_actor_appearance()
 
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
         # Once we've found the left wall, we can stop.
@@ -68,12 +67,12 @@ class MyMind(ActorMindSurrogate):
             print("I am at the left wall - success!")
             return VWIdleAction()
         # If we're heading the right way, move forward (in search of a wall).
-        elif self.__get_orientation() == Orientation.west:
+        elif self.__get_orientation() == VWOrientation.west:
             return VWMoveAction()
         # Otherwise, keep turning until we're oriented correctly.
         # Note: this is not optimal, as sometimes turning left would be faster overall.
         else:
-            return VWTurnAction(Direction.right)
+            return VWTurnAction(VWDirection.right)
 
 
 if __name__ == "__main__":
@@ -83,91 +82,69 @@ if __name__ == "__main__":
 
 ## Finding a corner
 
-<p align="justify">The goal of this code is to make the <code>VWCleaningAgent</code> find any corner of the grid. It is accomplished without using the <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Wall">Wall API</a>. Therefore, it is not optimal. How to make it optimal is left to the reader as an exercise.</p>
+<p align="justify">The goal of this code is to make the <code>VWCleaningAgent</code> find and go to any corner of the grid.</p>
 
 ```python
 #!/usr/bin/env python3
 
 from typing import Iterable, Tuple, Union
-from unittest import skip
 
 from pystarworldsturbo.common.message import BccMessage
 
 from vacuumworld import run
-from vacuumworld.model.actor.actor_mind_surrogate import ActorMindSurrogate
-from vacuumworld.model.actions.idle_action import VWIdleAction
+from vacuumworld.model.actor.appearance.vwactor_appearance import VWActorAppearance
+from vacuumworld.model.actor.mind.surrogate.vwactor_mind_surrogate import VWActorMindSurrogate
+from vacuumworld.model.actions.vwidle_action import VWIdleAction
+from vacuumworld.model.actions.vwmove_action import VWMoveAction
+from vacuumworld.model.actions.vwturn_action import VWTurnAction
 from vacuumworld.model.actions.vwactions import VWAction
-from vacuumworld.model.actions.move_action import VWMoveAction
-from vacuumworld.model.actions.turn_action import VWTurnAction
-from vacuumworld.common.observation import Observation
-from vacuumworld.common.direction import Direction
+from vacuumworld.common.vwobservation import VWObservation
+from vacuumworld.common.vworientation import VWOrientation
+from vacuumworld.common.vwdirection import VWDirection
 
 
-class MyMind(ActorMindSurrogate):
+class MyMind(VWActorMindSurrogate):
     '''
-    The goal of this surrogate mind is to find any corner of the grid.
-
-    Since it does not use the Wall API, it is not optimal.
-
-    Your task is to improve it by means of the Wall API, so to save some cycles.
+    The goal of this surrogate mind is to make the actor directly face the left wall.
     '''
 
     def __init__(self) -> None:
         super(MyMind, self).__init__()
 
-    def revise(self, observation: Observation, messages: Iterable[BccMessage]) -> None:
-        # We store our observation.
-        self.__observation: Observation = observation
+        self.__facing_left_wall: bool = False
+
+    def revise(self, observation: VWObservation, messages: Iterable[BccMessage]) -> None:
+        # Store the observation
+        self.__observation = observation
+
+        # We are done.
+        if not self.__facing_left_wall and self.__get_own_appearance().is_facing_west() and self.__observation.is_wall_immediately_ahead():
+            print("I am at the left wall - success!")
+
+            self.__facing_left_wall = True
+        # One more step.
+        elif not self.__facing_left_wall and self.__get_own_appearance().is_facing_west() and self.__observation.is_wall_one_step_ahead():
+            print("Almost there! One more step and I'll be at the left wall.")
 
     def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-        # If we've found a corner, don't do anything else.
-        if self.__in_corner():
-            print("I found a corner")
+        # Once we have found the left wall, we remain idle.
+        if self.__facing_left_wall:
             return VWIdleAction()
-        # If we can see a wall, turn.
-        # Note: this is not optimal, as sometimes turning left would be faster overall.
-        elif self.__wall_ahead():
-            return VWTurnAction(Direction.right)
-        # Otherwise move forward.
-        else:
+        # If we are heading the right way, move forward (in search of a wall).
+        elif self.__get_own_appearance().is_facing_west():
             return VWMoveAction()
+        # If we are facing north, turn left.
+        elif self.__get_own_appearance().is_facing_north():
+            return VWTurnAction(VWDirection.left)
+        # Otherwise (i.e., facing east or south), turn right.
+        else:
+            return VWTurnAction(VWDirection.right)
 
-    def __wall_ahead(self) -> bool:
+    def __get_own_appearance(self) -> VWActorAppearance:
         '''
-        Returns whether or not the forward location exists.
-
-        Equivalent to `self.__observation.is_wall_immediately_ahead()` via Wall API.
+        Convenience method to get the `VWActorAppearance` of the `VWActor` this surrogate mind refers to.
         '''
-
-        return self.__observation.get_forward() is None
-
-    def __wall_right(self) -> bool:
-        '''
-        Returns whether or not the right location exists.
-
-        Equivalent to `self.__observation.is_wall_immediately_to_the_right()` via Wall API.
-        '''
-
-        return self.__observation.get_right() is None
-
-    def __wall_left(self) -> bool:
-        '''
-        Returns whether or not the left location exists.
-
-        Equivalent to `self.__observation.is_wall_immediately_to_the_left()` via Wall API.
-        '''
-
-        return self.__observation.get_left() is None
-
-    def __in_corner(self) -> bool:
-        '''
-        Returns whether or not the actor is in a corner of the grid.
-
-        We know we're looking at a corner when there's a wall in front of us, and on
-        one of our sides.
-        '''
-
-        return self.__wall_ahead() and (self.__wall_left() or self.__wall_right())
+        return self.__observation.get_center().get_actor_appearance()
 
 
 if __name__ == "__main__":
