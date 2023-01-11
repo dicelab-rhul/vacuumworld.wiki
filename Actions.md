@@ -39,7 +39,7 @@ An agent is able to send a single <code>BccMessage</code> (with 1 or more recipi
 ## Code example with communicative actions only
 
 ```python
-def decide(self) -> Union[VWAction, Tuple[VWAction]]:
+def decide(self) -> Iterable[VWAction]:
     # Assuming `self.__is_dirty()` is defined somewhere.
     if self.__is_dirty(coord=VWCoord(1,3)):
         # One's ID needs to be discovered via `VWObservation`, and saved to an attribute such as `__my_id`.
@@ -53,7 +53,7 @@ def decide(self) -> Union[VWAction, Tuple[VWAction]]:
 ## Code example combining physical and communicative actions
 
 ```python
-def decide(self) -> Union[VWAction, Tuple[VWAction]]:
+def decide(self) -> Iterable[VWAction]:
     # Assuming the method `__should_clean()` is defined somewhere.
     if self.__should_clean():
         # One physical and one communicative action at most.
