@@ -8,6 +8,7 @@ Work in progress: being developed on the <a href="https://github.com/dicelab-rhu
 * <p align="justify">Replaced <code>Optional</code> with <code>PyOptional</code>.</p>
 * <p align="justify">Improved the type hints.</p>
 * <p align="justify">Updated <code>pystarworldsturbo</code> version to <code>1.1.6</code>.</p>
+* <p align="justify">Removed the unofficial support for Python 3.8.</p>
 
 # Version 4.2.8
 ## Status
