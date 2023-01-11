@@ -5,7 +5,7 @@
 ### Disclaimer
 
 <p align="justify">
-VacuumWorld requires <code>Python 3.9+</code> (<code>3.10.x</code> works as well) on a compatible <code>GNU/Linux OS</code>. Unfortunately, all versions of <code>Microsoft Windows</code> and <code>macOS</code> are unsupported at the moment (see <a href="https://github.com/dicelab-rhul/vacuumworld/issues/121">this issue</a>). The compatibility with any version of any other OS is currently unknown and untested.</p>
+VacuumWorld requires <code>Python 3.9+</code> on a compatible <code>GNU/Linux OS</code>. Unfortunately, all versions of <code>Microsoft Windows</code> and <code>macOS</code> are unsupported at the moment (see <a href="https://github.com/dicelab-rhul/vacuumworld/issues/121">this issue</a>). The compatibility with any version of any other OS is currently unknown and untested.</p>
 
 <p align="justify">
 Please do <b>NOT</b> run <code>pip install vacuumworld</code>, as that command will install an obsolete and unstable version.</p>
@@ -81,9 +81,7 @@ Minimally, we must create a Python file that contains the agent behaviours that 
 ```python
 #!/usr/bin/env python3
 
-from typing import Iterable, Tuple, Union, Optional
-
-from pystarworldsturbo.common.message import BccMessage
+from typing import Iterable
 
 from vacuumworld import run
 from vacuumworld.model.actions.vwactions import VWAction
@@ -91,7 +89,6 @@ from vacuumworld.model.actions.vwidle_action import VWIdleAction
 from vacuumworld.model.actions.vwbroadcast_action import VWBroadcastAction
 from vacuumworld.model.actions.vweffort import VWActionEffort
 from vacuumworld.model.actor.mind.surrogate.vwactor_mind_surrogate import VWActorMindSurrogate
-from vacuumworld.common.vwobservation import VWObservation
 
 
 class MyMind(VWActorMindSurrogate):
@@ -100,23 +97,16 @@ class MyMind(VWActorMindSurrogate):
 
         # Add here all the attributes you need/want.
 
-    def revise(self, observation: VWObservation, messages: Iterable[BccMessage]) -> None:
+    def revise(self) -> None:
         # Do something with the observation, the messages, and the effort instead of simply storing/printing them.
 
-        self.__observation: VWObservation = observation
-        self.__latest_messages: Iterable[BccMessage] = messages
-        self.__my_id: Optional[str] = self.__observation.get_observer_id()
-
-        print("VWObservation:", self.__observation.pretty_format())
-        print("Messages: {}".format([str(m) for m in self.__latest_messages]))
+        print("Observation:", self.get_latest_observation().pretty_format())
+        print("Messages: {}".format([str(m) for m in self.get_latest_received_messages()]))
         print("Current effort since the beginning of the simulation: {}.".format(self.get_effort()))
 
-    def decide(self) -> Union[VWAction, Tuple[VWAction]]:
+    def decide(self) -> Iterable[VWAction]:
         # Replace this trivial decision process with something meaningful.
-        if self.__my_id is not None:
-            return VWIdleAction(), VWBroadcastAction(message="Hello!", sender_id=self.__my_id)
-        else:
-            return VWIdleAction()
+        return [VWIdleAction(), VWBroadcastAction(message="Hello!", sender_id=self.get_own_id())]
 
 
 if __name__ == "__main__":
@@ -183,10 +173,8 @@ chmod 700 vw4_test.py
 ```python
 #!/usr/bin/env python3
 
-from typing import Iterable, Tuple, Union
+from typing import Iterable
 from random import choice
-
-from pystarworldsturbo.common.message import BccMessage
 
 from vacuumworld import run
 from vacuumworld.model.actor.mind.surrogate.vwactor_mind_surrogate import VWActorMindSurrogate
@@ -196,37 +184,30 @@ from vacuumworld.model.actions.vwidle_action import VWIdleAction
 from vacuumworld.model.actions.vwbroadcast_action import VWBroadcastAction
 from vacuumworld.model.actions.vwactions import VWAction
 from vacuumworld.common.vwdirection import VWDirection
-from vacuumworld.common.vwobservation import VWObservation
 
 
 class WhiteMind(VWActorMindSurrogate):    
-    def revise(self, observation: VWObservation, messages: Iterable[BccMessage]) -> None:
-        self.__observation: VWObservation = observation
-        self.__messages: Iterable[BccMessage] = messages
+    def revise(self) -> None:
+        # Do something.
 
-    def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-        return choice([VWMoveAction(), VWTurnAction(direction=VWDirection.left), VWTurnAction(direction=VWDirection.right)])
+    def decide(self) -> Iterable[VWAction]:
+        return [choice([VWMoveAction(), VWTurnAction(direction=VWDirection.left), VWTurnAction(direction=VWDirection.right)])]
 
 
 class GreenMind(VWActorMindSurrogate):
-    def revise(self, observation: VWObservation, messages: Iterable[BccMessage]) -> None:
-        self.__observation: VWObservation = observation
-        self.__messages: Iterable[BccMessage] = messages
+    def revise(self) -> None:
+        # Do something.
 
-    def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-        if self.__observation.get_observer_id() is not None:
-            return VWBroadcastAction(message="I am a green agent.", sender_id=self.__observation.get_observer_id())
-        else:
-            return VWIdleAction()
+    def decide(self) -> Iterable[VWAction]:
+        return [VWIdleAction(), VWBroadcastAction(message="I am a green agent.", sender_id=self.__observation.get_own_id())]
 
 
 class OrangeMind(VWActorMindSurrogate):
-    def revise(self, observation: VWObservation, messages: Iterable[BccMessage]) -> None:
-        self.__observation: VWObservation = observation
-        self.__messages: Iterable[BccMessage] = messages
+    def revise(self) -> None:
+        # Do something.
 
-    def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-        return VWTurnAction(direction=VWDirection.left)
+    def decide(self) -> Iterable[VWAction]:
+        return [VWTurnAction(direction=VWDirection.left)]
 
 
 if __name__ == "__main__":
@@ -240,34 +221,29 @@ The following is an example of a program where each white and green <code>VWClea
 ```python
 #!/usr/bin/env python3
 
-from typing import Iterable, Tuple, Union
-
-from pystarworldsturbo.common.message import BccMessage
+from typing import Iterable
 
 from vacuumworld import run
 from vacuumworld.model.actor.mind.surrogate.vwactor_mind_surrogate import VWActorMindSurrogate
 from vacuumworld.model.actions.vwturn_action import VWTurnAction
 from vacuumworld.model.actions.vwactions import VWAction
 from vacuumworld.common.vwdirection import VWDirection
-from vacuumworld.common.vwobservation import VWObservation
 
 
 class DefaultMind(VWActorMindSurrogate):
-    def revise(self, observation: VWObservation, messages: Iterable[BccMessage]) -> None:
-        self.__observation: VWObservation = observation
-        self.__messages: Iterable[BccMessage] = messages
+    def revise(self) -> None:
+        # Do something.
 
-    def decide(self) -> Union[VWAction, Tuple[VWAction]]:
+    def decide(self) -> Iterable[VWAction]:
         return VWTurnAction(direction=VWDirection.right)
 
 
 class OrangeMind(VWActorMindSurrogate):
-    def revise(self, observation: VWObservation, messages: Iterable[BccMessage]) -> None:
-        self.__observation: VWObservation = observation
-        self.__messages: Iterable[BccMessage] = messages
+    def revise() -> None:
+        # Do something.
 
-    def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-        return VWTurnAction(direction=VWDirection.left)
+    def decide(self) -> Iterable[VWAction]:
+        return [VWTurnAction(direction=VWDirection.left)]
 
 
 if __name__ == "__main__":
@@ -276,7 +252,7 @@ if __name__ == "__main__":
 
 ```
 
-<p align="justify">In all the above examples the <code>decide()</code> method always outputs the same <code>VWAction</code> no matter what. In general, the <code>decide()</code> method is meant to output a different <code>VWAction</code>, depending on some conditions on the beliefs of the <code>VWCleaningAgent</code>. The Teleoreactive paradigm described <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Teleoreactive-Programming">here</a> constitutes a good approach of how to do that.</p>
+<p align="justify">In all the above examples the <code>decide()</code> method always outputs a <code>List</code> containing the same <code>VWAction</code> no matter what. In general, the <code>decide()</code> method is meant to output a different <code>List[VWAction]</code>, depending on some conditions on the beliefs of the <code>VWCleaningAgent</code>. The Teleoreactive paradigm described <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Teleoreactive-Programming">here</a> constitutes a good approach of how to do that.</p>
 
 <p align="justify">
 <b>Important note C:</b> the types defined in <code>pystarworldsturbo</code>, and <code>vacuumworld</code> need to be imported first, in order to be available while coding. A list of the most useful import statements for some of the types defined in <code>pystarworldsturbo</code>, and <code>vacuumworld</code> is available <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Useful-VacuumWorld-Imports">here</a>.</p>
