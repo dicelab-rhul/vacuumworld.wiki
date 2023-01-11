@@ -1,8 +1,18 @@
-# Version 4.2.8
+# Version 4.2.9
 ## Status
 
 <p align="justify">
 Work in progress: being developed on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/dev">dev</a> branch. When a this version is stable enough, it will be merged into <a href="https://github.com/dicelab-rhul/vacuumworld/tree/main">main</a> via <a href="https://github.com/dicelab-rhul/vacuumworld/pulls">pull requests</a>.</p>
+
+## Changes
+* <p align="justify">Replaced <code>Optional</code> with <code>PyOptional</code>.</p>
+* <p align="justify">Improved the type hints.</p>
+* <p align="justify">Updated <code>pystarworldsturbo</code> version to <code>1.1.6</code>.</p>
+
+# Version 4.2.8
+## Status
+
+**OBSOLETE** and **UNAVAILABLE**
 
 ## Changes
 * <p align="justify">Refactored, renamed, and reorganised most classes and files. <b>WARNING</b>: this breakes compatibility with all previous versions.</p>
