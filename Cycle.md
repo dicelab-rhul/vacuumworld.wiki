@@ -5,12 +5,12 @@ Each actor in the environment is organised along the lines of the agent architec
 </p>
 
 ## Revise
-**Signature:** `revise(self, observation: VWObservation, messages: Iterable[BccMessage]) -> None`
+**Signature:** `revise(self) -> None`
 <p align="justify">
-The revise method changes the internal state of the mind, if applicable, given what the agent has perceived at a specific cycle. The perceptions of the agent include two main components:  observations -- what the agent has seen, and messages -- what the agent has been told by other agents. This method should be thought of as the agent's ability to draw new knowledge and beliefs from its perceptions. If you simply record the most recent observations in revise and do not implement any further processing/reasoning of these observations by updating additional variables, then you obtain a purely reactive agent. Perceptions are desribed in detail <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Perceptions">here</a>.</p>
+The revise method changes the internal state of the mind, if applicable, given what the agent has perceived at a specific cycle. The perceptions of the agent include two main components: observation (what the agent has seen), and messages (what the agent has been told by other agents). This method should be thought of as the agent's ability to draw new knowledge and beliefs from its perceptions. Perceptions (and how to access them) are described in detail <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Perceptions">here</a>.</p>
 
 ## Decide
-**Signature:** `decide(self) -> Union[VWAction, Tuple[VWAction]]`
+**Signature:** `decide(self) -> Iterable[VWAction]`
 <p align="justify">
-The decide method implements an agent's decision making ability. An agent may attempt one physical action and one communicative action per environment cycle. The preferred paradigm for implementing the <code>decide()</code> method is the Teleoreactive one, described in detail <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Teleoreactive">here</a>. A comprehensive list of the actions that may be attempted by an agent is available <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Actions">here</a>.</p>
+The decide method implements an agent's decision making ability. An agent may attempt one physical action and one communicative action per environment cycle. The decided actions must be returned as an <code>Iterable</code> (e.g., a <code>List</code>) The preferred paradigm for implementing the <code>decide()</code> method is the Teleoreactive one, described in detail <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Teleoreactive">here</a>. A comprehensive list of the actions that may be attempted by an agent is available <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Actions">here</a>.</p>
 
