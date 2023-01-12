@@ -50,16 +50,15 @@ For VacuumWorld we update our beliefs via the <code>revise()</code> method. An e
 # Imports are omitted in this example.
 
 def decide(self) -> Iterable[VWAction]:
-    # Assuming the observation is stored in `self.__observation`.
     # Condition C_1.
     if not self.get_latest_observation().is_wall_immediately_ahead() and self.get_latest_observation().get_forward().or_else_raise().has_actor():
-        return [VWTurnAction(direction=VWDirection.left)] # Action a_1.
+        return [VWTurnAction(direction=VWDirection.left)] # Action(s) a_1.
     # Condition C_2.
     elif not self.get_latest_observation().is_wall_immediately_ahead():
-        return [VWMoveAction()] # Action a_2.
+        return [VWMoveAction()] # Action(s) a_2.
     # Default Condition T.
     else:
-        return [VWIdleAction()] # Action a_3
+        return [VWIdleAction()] # Action(s) a_3
 ```
 
 <p align="justify"><b>TASK:</b> Can you work out how this agent will behave? Can you add sub-goals to the mix?</p>
