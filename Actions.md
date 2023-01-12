@@ -55,6 +55,8 @@ def decide(self) -> Iterable[VWAction]:
 ## Code example combining physical and communicative actions
 
 ```python
+# Imports are omitted in this example.
+
 def decide(self) -> Iterable[VWAction]:
     # Assuming the method `__should_clean()` is defined somewhere.
     if self.__should_clean():
