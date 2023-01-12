@@ -239,7 +239,7 @@ class DefaultMind(VWActorMindSurrogate):
 
 
 class OrangeMind(VWActorMindSurrogate):
-    def revise() -> None:
+    def revise(self) -> None:
         # Do something.
 
     def decide(self) -> Iterable[VWAction]:
