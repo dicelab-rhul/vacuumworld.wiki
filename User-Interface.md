@@ -26,7 +26,7 @@ After pressing the <code>Start</code> button, you will be presented with the sim
 
 - <p align="justify"><code>VWActor</code> and <code>VWDirt</code> icons can be dragged with the mouse onto a <code>VWLocation</code> area.</p>
 
-    - <p align="justify">A <code>VWLocation</code> area can contain both a <code>VWActor</code> (<code>VWAgent</code> or <code>VWUser</code>) icon, and a <code>VWDirt</code> icon, in which case the <code>VWDirt</code> icon will be placed behind the <code>VWActor</code> icon.</p>
+    - <p align="justify">A <code>VWLocation</code> area can contain both a <code>VWActor</code> (<code>VWCleaningAgent</code> or <code>VWUser</code>) icon, and a <code>VWDirt</code> icon, in which case the <code>VWDirt</code> icon will be placed behind the <code>VWActor</code> icon.</p>
 
     - <p align="justify">Dragging a <code>VWActor</code> icon onto a <code>VWLocation</code> area that already contains a <code>VWActor</code> icon will cause the latter icon to replace the former one, and the latter <code>VWActor</code> to replace the former one.</p>
 
@@ -79,7 +79,7 @@ The details of each in-simulation control button can be found below.</p>
   <tr>
     <th> Stop </th>
     <th> [[https://github.com/dicelab-rhul/vacuumworld/blob/main/vacuumworld/res/stop.png]] </th>
-    <td> Stops the simulation. Stopping the simulation will reset all of the <code>VWAgentMind</code>s. </td>
+    <td> Stops the simulation. Stopping the simulation will reset each <code>VWMind</code> (including the internal state of all the surrogates). </td>
   </tr>
   <tr>
     <th> Speed </th>
