@@ -1,7 +1,7 @@
 # Actions
 
 <p align="justify">
-Actions are events that cause the environment to evolve. Each <code>VWActor</code> can attempt actions via its actuators. <code>VWAction</code> is an ancestor class to all the kinds of actions that are available to a <code>VWActor</code>. Such kinds of actions are described below.</p>
+A <code>VWAction</code> is an <code>Event</code> that may cause the <code>VWEnvironment</code> to evolve. A <code>VWAction</code> can be attempted by a particular <code>VWActor</code> via a specific subclass of <code>VWActuator</code>. In particular, a <code>VWPhysicalAction</code> is attempted via a <code>VWPhysicalActuator</code>, while a <code>VWCommunicativeAction</code> is attempted via a <code>VWCommunicativeActuator</code>. <code>VWAction</code> is an ancestor class to both <code>VWPhysicalAction</code>, and <code>VWCommunicativeAction</code>. <code>VWPhysicalAction</code> is an ancestor class to all the physical actions, while <code>VWCommunicativeAction</code> is an ancestor class to all the communicative actions.</p>
 
 ## Physical Actions
 
@@ -14,18 +14,20 @@ Actions are events that cause the environment to evolve. Each <code>VWActor</cod
 ## Code example with physical actions only
 
 ```python
-def decide(self) -> Union[VWAction, Tuple[VWAction]]:
+# Imports are omitted in this example.
+
+def decide(self) -> Iterable[VWAction]:
     # Assuming the method `__can_move_ahead()` is defined somewhere.
     if self.__can_move_ahead():
-        return VWMoveAction()
+        return [VWMoveAction()]
     # Assuming the method `__left_free()` is defined somewhere.
     elif self.__left_free():
-        return VWTurnAction(direction=VWDirection.left)
+        return [VWTurnAction(direction=VWDirection.left)]
     # Assuming the method `__right_free()` is defined somewhere.
     elif self.__right_free():
-        return VWTurnAction(direction=VWDirection.right)
+        return [VWTurnAction(direction=VWDirection.right)]
     else:
-        return VWIdleAction()
+        return [VWIdleAction()]
 ```
 
 ## Communicative Actions
@@ -39,15 +41,15 @@ An agent is able to send a single <code>BccMessage</code> (with 1 or more recipi
 ## Code example with communicative actions only
 
 ```python
+# Imports are omitted in this example.
+
 def decide(self) -> Iterable[VWAction]:
     # Assuming `self.__is_dirty()` is defined somewhere.
     if self.__is_dirty(coord=VWCoord(1,3)):
-        # One's ID needs to be discovered via `VWObservation`, and saved to an attribute such as `__my_id`.
-        # The IDs of other agents must be discovered via `VWObservation`. The ones below are just placeholders.
-        return VWSpeakAction(message="Location {} has {} dirt on it.".format(VWCoord(1,3), VWColour.Orange), recipients=["Agent1", "Agent2"], sender_id=self.__my_id)
+        # The IDs of other agents must be discovered via `VWObservation`. The ones below are just placeholders (i.e, this example won't work like this).
+        return [VWSpeakAction(message="Location {} has {} dirt on it.".format(VWCoord(1,3), VWColour.Orange), recipients=["Agent1", "Agent2"], sender_id=self.get_own_id())]
     else:
-        # One's ID needs to be discovered via `VWObservation`, and saved to an attribute such as `__my_id`.
-        return VWBroadcastAction(message="Hello World!", sender_id=self.__my_id)
+        return [VWBroadcastAction(message="Hello World!", sender_id=self.get_own_id())]
 ```
 
 ## Code example combining physical and communicative actions
@@ -57,16 +59,15 @@ def decide(self) -> Iterable[VWAction]:
     # Assuming the method `__should_clean()` is defined somewhere.
     if self.__should_clean():
         # One physical and one communicative action at most.
-        # One's ID needs to be discovered via perception, and saved to an attribute such as `__my_id`.
-        return VWCleanAction(), VWBroadcastAction(message="I am going to clean some dirt at {}.".format(VWCoord(2,4)), sender_id=self.__my_id)
+        return [VWCleanAction(), VWBroadcastAction(message="I am going to clean some dirt at {}.".format(VWCoord(2,4)), sender_id=self.get_own_id())]
     # Assuming the method `__should_move()` is defined somewhere.
     elif self.__should_move():
-        return VWMoveAction()
+        return [VWMoveAction()]
     # Assuming the method `__should_turn_left()` is defined somewhere.
     elif self.__should_turn_left():
-        return VWTurnAction(direction=VWDirection.left)
+        return [VWTurnAction(direction=VWDirection.left)]
     else:
-        return VWIdleAction()
+        return [VWIdleAction()]
 ```
 
 ## Effort
