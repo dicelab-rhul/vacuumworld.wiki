@@ -27,7 +27,8 @@ A <code>VWActor</code> can only observe at most a 3x2, or 2x3 area (depending on
 
 ### `VWObservation` API 
 
-Assuming a `VWObservation` named `observation`:
+<p align="Justify">
+Suppose a <code>VWObservation</code> named <code>observation</code>:</p>
 
 - <p align="justify"><code>observation.get_forward()</code>: returns a <code>PyOptional</code> wrapping the <code>VWLocation</code> in front of the <code>VWActor</code>, or an empty <code>PyOptional</code> if there is no <code>VWLocation</code> at that position.</p>
 - <p align="justify"><code>observation.get_left()</code>: returns a <code>PyOptional</code> wrapping the <code>VWLocation</code> to the left of the <code>VWActor</code>, or an empty <code>PyOptional</code> if there is no <code>VWLocation</code> at that position.</p>
@@ -53,15 +54,18 @@ Additionally, an <code>VWObservation</code> exposes a wall API fully described <
 <p align="Justify">
 Suppose a <code>VWLocation</code> named <code>location</code>:</p>
 
-- <p align="justify"><code>location.get_coord()</code>: the <code>VWCoord</code> (essentially a wrapper for a pair of (x,y) coordinates) of the <code>VWLocation</code>.</p>
-- <p align="justify"><code>location.get_actor_appearance()</code>: the <code>VWActorAppearance</code> in the <code>VWLocation</code> (i.e., the appearance of the <code>VWActor</code> or <code>None</code> if no <code>VWActor</code> is present).</p>
-- <p align="justify"><code>location.get_dirt_appearance()</code>: the <code>VWDirtAppearance</code> in the <code>VWLocation</code> (i.e., the appearance of the <code>VWDirt</code> or <code>None</code> if no <code>VWDirt</code> is present).</p>
-- <p align="justify"><code>location.is_corner()</code>: <code>True</code> if the <code>VWLocation</code> is a corner of the grid, <code>False</code> otherwise.</p>
-- <p align="justify"><code>location.is_edge()</code>: <code>True</code> if the <code>VWLocation</code> is an edge of the grid, <code>False</code> otherwise.</p>
-- <p align="justify"><code>location.get_get_wall_info()</code>: a <code>Dict[VWOrientation, bool]</code> encoding whether or not the <code>VWLocation</code> contains walls on each cardinal point. This method is part of the wall API fully described <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Wall#wall-api-for-vwlocation">here</a>.</p>
+- <p align="justify"><code>location.get_coord()</code>: returns the <code>VWCoord</code> (essentially a wrapper for a pair of (x,y) coordinates) of the <code>VWLocation</code>.</p>
+- <p align="justify"><code>location.has_actor()</code>: returns whether or not this <code>VWLocation</code> has a <code>VWActor</code> in it, i.e., whether or not this <code>VWLocation</code> contains a <code>VWActorAppearance</code>.</p>
+- <p align="justify"><code>location.has_cleaning_agent()</code>: returns whether or not this <code>VWLocation</code> has a <code>VWCleaningAgent</code> in it, i.e., whether or not this <code>VWLocation</code> contains the <code>VWActorAppearance</code> of a <code>VWCleaningAgent</code>.</p>
+- <p align="justify"><code>location.has_user()</code>: returns whether or not this <code>VWLocation</code> has a <code>VWUser</code> in it, i.e., whether or not this <code>VWLocation</code> contains a <code>VWActorAppearance</code> of a <code>VWUser</code>.</p>
+- <p align="justify"><code>location.get_actor_appearance()</code>: returns a <code>PyOptional</code> wrapping the <code>VWActorAppearance</code> of the <code>VWActor</code> who is at this <code>VWLocation</code>, if any. Otherwise, returns an empty <code>PyOptional</code>.</p>
+- <p align="justify"><code>location.has_dirt()</code>: returns whether or not this <code>VWLocation</code> has a <code>VWDirt</code> in it, i.e., whether or not this <code>VWLocation</code> contains a <code>VWDirtAppearance</code>.</p>
+- <p align="justify"><code>location.get_dirt_appearance()</code>: returns a <code>PyOptional</code> wrapping the <code>VWDirtAppearance</code> of the <code>VWDirt</code> which is at this <code>VWLocation</code>, if any. Otherwise, returns an empty <code>PyOptional</code>.</p>
+- <p align="justify"><code>location.is_edge()</code>: returns <code>True</code> if the <code>VWLocation</code> is an edge of the grid, <code>False</code> otherwise.</p>
+- <p align="justify"><code>location.get_get_wall_info()</code>: returns a <code>Dict[VWOrientation, bool]</code> encoding whether or not the <code>VWLocation</code> contains walls on each cardinal point. This method is part of the wall API fully described <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Wall#wall-api-for-vwlocation">here</a>.</p>
 
 <p align="justify">
-In the context of VacuumWorld a <code>VWActorAppearance</code> is the appearance of either a <code>VWCleaningAgent</code>, or a <code>VWUser</code>. An <code>Optional[VWLocation]</code> return value means that it will be either a <code>VWLocation</code>, or <code>None</code>. In the context of an <code>Optional[VWLocation]</code> return value from the <code>VWObservation</code> API (e.g., <code>get_forward()</code>), such value is <code>None</code> in the case of a non-existent <code>VWLocation</code> that is out of bounds (i.e. off the grid, according to its <code>VWCoord</code>). As already mentioned, you should always check that any <code>Optional[VWLocation]</code> is not <code>None</code> before calling any of its API methods, in order to avoid a potential <code>AttributeError</code>.</p>
+<b>IMPORTANT</b>: whenever the return value of a method is a <code>PyOptional</code>, you should check that it is not <code>empty</code> before calling any of its API methods. Failure to do so could result in a <code>ValueError</code>. A complete guide to <code>PyOptional</code> can be found <a href="https://pypi.org/project/pyjoptional/">here</a>.</p>
 
 ### `VWCoord` API
 <p align="justify">
@@ -131,20 +135,19 @@ Suppose a <code>BccMessage</code> named <code>message</code>:</p>
 A <code>VWActor</code> may receive many messages in a single cycle, but will only ever receive a single <code>VWObservation</code>.
 
 ```python
-# ...
+# Imports are omitted in this example
 
-def revise(observation: VWObservation, messages: Iterable[BccMessage]):
+def revise(self):
     # You should probably do something with the observation.
-    # Remember that one or more of the printed values can be `None`, as all the methods below return an `Optional[VWLocation]`.
-    print(observation.get_center())
-    print(observation.get_forward())
-    print(observation.get_left())
-    print(observation.get_right())
-    print(observation.get_forwardleft())
-    print(observation.get_forwardright())
+    self.get_latest_observation().get_center().if_present(lambda l: print("Center: {}".format(l)))
+    self.get_latest_observation().get_left().if_present(lambda l: print("Left: {}".format(l)))
+    self.get_latest_observation().get_right().if_present(lambda l: print("Right: {}".format(l)))
+    self.get_latest_observation().get_forward().if_present(lambda l: print("Forward: {}".format(l)))
+    self.get_latest_observation().get_forwardleft().if_present(lambda l: print("Forward-Left: {}".format(l)))
+    self.get_latest_observation().get_forwardright().if_present(lambda l: print("Forward-Right: {}".format(l)))
 
     # You should probably do something with the messages.
-    for message in messages:
+    for message in self.get_latest_received_messages():
         print(message.get_sender_id())
         print(message.get_content())
 # ...
