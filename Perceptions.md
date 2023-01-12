@@ -11,6 +11,7 @@ At the beginning of each environment cycle an agent agent will <code>perceive()<
 - <p align="justify"><code>self.get_own_position()</code>: returns the <code>VWCoord</code> of the <code>VWLocation</code> where the <code>VWactor</code> this surrogate mind is part of resides at.</p>
 - <p align="justify"><code>self.get_latest_observation()</code>: returns the latest <code>VWObservation</code> perceived by the <code>VWActor</code> this surrogate mind is part of.</p>
 - <p align="justify"><code>self.get_latest_received_messages()</code>: returns the latest <code>Iterable[BccMessage]</code> perceived by the <code>VWActor</code> this surrogate mind is part of.</p>
+- <p align="justify"><code>self.get_effort()</code>: returns an <code>int</code> value representing the cumulative effort for the <code>VWActor</code> this surrogate mind is part of since the beginning of the simulation.</p>
 
 ## Perception type 1: `VWObservation`
 
