@@ -70,30 +70,25 @@ class DefaultMind(ActorMindSurrogate):
     def __init__(self) -> None:
         super(DefaultMind, self).__init__()
 
-    def revise(self, observation: VWObservation, messages: Iterable[BccMessage]) -> None:
-        self.__observation: VWObservation = observation
+    def revise(self) -> None:
+        # Do something.
 
-    def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-        return VWTurnAction(VWDirection.left)
-
-    # Explicit getter for `self.__observation`.
-    def get_observation(self) -> VWObservation:
-        return self.__observation
+    def decide(self) -> Iterable[VWAction]:
+        return [VWTurnAction(VWDirection.left)]
 
 
 class OrangeMind(DefaultMind):
     def __init__(self) -> None:
         super(OrangeMind, self).__init__()
 
-    def revise(self, observation: VWObservation, messages: Iterable[BccMessage]) -> None:
-        # Calling the parent `revise(...)`
-        DefaultMind.revise(self, observation, messages)
+    def revise(self) -> None:
+        # Calling the parent `revise()` (may not be needed, depending on the circumstances, especially if the parent has no `revise()` method).
+        DefaultMind.revise(self)
 
-        # Calling the getter defined in the parent class.
-        print(self.get_observation())
+        print(self.get_latest_observation())
 
-    def decide(self) -> Union[VWAction, Tuple[VWAction]]:
-        return VWTurnAction(VWDirection.right)
+    def decide(self) -> Iterable[VWAction]:
+        return [VWTurnAction(VWDirection.right)]
 
 
 if __name__ == "__main__":
