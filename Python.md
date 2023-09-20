@@ -40,9 +40,9 @@ In the example above, <code>embed()</code> causes the execution to pause, and an
 test@test~$ python3 test.py
 Give me the magic word
 whatever
-Python 3.10.4 (main, Mar 24 2022, 13:07:27) [GCC 11.2.0]
+Python 3.11.5 (main, Aug 29 2023, 15:31:31) [GCC 13.2.0]
 Type 'copyright', 'credits' or 'license' for more information
-IPython 7.31.1 -- An enhanced Interactive Python. Type '?' for help.
+IPython 8.14.0 -- An enhanced Interactive Python. Type '?' for help.
 
 In [1]: s
 Out[1]: 'bar'
