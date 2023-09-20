@@ -1,8 +1,12 @@
+# Version 4.3.0
+## Status
+
+<p align="justify">Available on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/main">main</a> branch. New features for future versions (as well as bugfixes) are being developed on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/dev">dev</a> branch.</p>
+
 # Version 4.2.9
 ## Status
 
-<p align="justify">
-Work in progress: being developed on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/dev">dev</a> branch. When a this version is stable enough, it will be merged into <a href="https://github.com/dicelab-rhul/vacuumworld/tree/main">main</a> via <a href="https://github.com/dicelab-rhul/vacuumworld/pulls">pull requests</a>.</p>
+**OBSOLETE** and **UNAVAILABLE**
 
 ## Changes
 * <p align="justify">Replaced <code>Optional</code> with <code>PyOptional</code>.</p>
