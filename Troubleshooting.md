@@ -9,7 +9,7 @@ This page contains a number of useful checklists you can refer to when experienc
 
 - <p align="justify">Did you create a <code>virtualenv</code>, as specified in the <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#step-1-create-a-python-virtual-environment">installation guide</a>?</p>
 
-- <p align="justify">Is your <code>python</code> version <code>&ge;3.9</code>?
+- <p align="justify">Is your <code>python</code> version <code>&ge;3.10</code>?
 
 - <p align="justify">Did you keep your <code>virtualenv</code> active throughout the <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#step-2-install-vacuumworld">entire procedure</a>?</p>
 
@@ -23,7 +23,7 @@ This page contains a number of useful checklists you can refer to when experienc
 
 - <p align="justify">Did you create a <code>virtualenv</code>, as specified in the <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Installing-and-Running#step-1-create-a-python-virtual-environment">installation guide</a>?</p>
 
-- <p align="justify">Is your <code>python</code> version <code>&ge;3.9</code>?
+- <p align="justify">Is your <code>python</code> version <code>&ge;3.10</code>?
 
 - <p align="justify">Is your <code>virtualenv</code> active?</p>
 
@@ -55,7 +55,7 @@ This page contains a number of useful checklists you can refer to when experienc
 
 - <p align="justify">Did you attempt to access anything <code>private</code> from a python object (anything starting with <code>__</code>)? Don't do that: use the <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Perceptions#perception-type-1-observation">API methods</a> instead.</p>
 
-- <p align="justify">Are you using something that is specific to <code>python2</code> (such as the <code>print</code> statement rather than <code>print()</code>)? Remember, VacuumWorld requires and assumes <code>python3.9+</code>.</p>
+- <p align="justify">Are you using something that is specific to <code>python2</code> (such as the <code>print</code> statement rather than <code>print()</code>)? Remember, VacuumWorld requires and assumes <code>python3.10+</code>.</p>
 
 - <p align="justify">Did you try to load a corrupted file, or a file referring to an older version of VacuumWorld?</p>
 
