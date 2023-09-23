@@ -107,6 +107,13 @@ The values in the <code>VWOrientation</code> enum can also be accessed (in orthe
 - `VWOrientation.south`
 - `VWOrientation.west`
 
+<p align="justify">
+Additionally, <code>VWOrientation</code> objects expose an API of convenience methods. Suppose a <code>VWOrientation</code> named <code>orientation</code>:</p>
+
+- <p align="justify"><code>orientation.get_left()</code>: returns the <code>VWOrientation</code> to the <code>left</code> of <code>orientation</code>.</p>
+- <p align="justify"><code>orientation.get_right()</code>: returns the <code>VWOrientation</code> to the <code>right</code> of <code>orientation</code>.</p>
+- <p align="justify"><code>orientation.get(direction: VWDirection)</code>: returns the <code>VWOrientation</code> to the <code>left</code> or <code>right</code> of <code>orientation</code>, depending on the value of <code>direction</code>.</p>
+- <p align="justify"><code>orientation.get_opposite()</code>: returns the <code>VWOrientation</code> opposite to <code>orientation</code>.</p>
 
 <p align="justify">
 Their meaning is self-explanatory. Just note that, while the <code>VWDirection</code> an actor is facing is relative to its <code>VWOrientation</code>, its <code>VWOrientation</code> is absolute.</p>
