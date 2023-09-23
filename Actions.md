@@ -32,8 +32,20 @@ def decide(self) -> Iterable[VWAction]:
 
 ## Communicative Actions
 
-- <p align="justify"><code>VWSpeakAction(message: Union[int, float, str, bytes, list, tuple, dict], recipients: Iterable[str], sender_id: str)</code>: it sends a <code>BccMessage</code> wrapping the content of <code>message</code> to one or more <code>VWActor</code> instances within the <code>VWEnvironment</code>. It requires a set of recipient IDs and some content. If <code>recipients</code> is an empty <code>List</code>, the message will be broadcasted to each <code>VWActor</code> in the <code>VWEnvironemnt</code> whose ID does not match the sender's ID.</p>
-- <p align="justify"><code>VWBroadcastAction(message: Union[int, float, str, bytes, list, tuple, dict], sender_id: str)</code>: equivalent to a <code>VWSpeakAction</code> with an empty <code>List</code> of recipients.</p>
+- <p align="justify"><code>VWSpeakAction(message: MessageContentType, recipients: Iterable[str], sender_id: str)</code>: it sends a <code>BccMessage</code> wrapping the content of <code>message</code> to one or more <code>VWActor</code> instances within the <code>VWEnvironment</code>. It requires a set of recipient IDs and some content. If <code>recipients</code> is an empty <code>List</code>, the message will be broadcasted to each <code>VWActor</code> in the <code>VWEnvironemnt</code> whose ID does not match the sender's ID.</p>
+- <p align="justify"><code>VWBroadcastAction(message: MessageContentType, sender_id: str)</code>: equivalent to a <code>VWSpeakAction</code> with an empty <code>List</code> of recipients.</p>
+
+<p align="justify">
+<code>MessageContentType</code> is a type alias for a union of the following></p>
+
+- <p align="justify"></p>
+- <p align="justify"></p>
+- <p align="justify"></p>
+- <p align="justify"></p>
+- <p align="justify"></p>
+- <p align="justify"></p>
+- <p align="justify"></p>
+- <p align="justify"></p>
 
 <p align="justify">
 An agent is able to send a single <code>BccMessage</code> (with 1 or more recipients) per cycle (via <code>VWSpeakAction</code> or <code>VWBroadcastAction</code>), and perform a single physical <code>VWAction</code> (any other action) per cycle. An example of the <code>decide()</code> method is given below.</p>
