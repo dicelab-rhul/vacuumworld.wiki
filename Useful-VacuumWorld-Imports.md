@@ -2,6 +2,12 @@
 
 <p align="justify">In order to use the types defined in VacuumWorld, they need to be imported from their modules. Below is a list of the import statements for the most useful types.</p>
 
+## `PyOptional` library
+
+```python
+from pyoptional.pyoptional import PyOptional
+```
+
 ## From `pystarworldsturbo`
 
 ```python
