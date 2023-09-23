@@ -135,7 +135,25 @@ Each <code>BccMessage</code> has two attributes which can be accessed with dot n
 Suppose a <code>BccMessage</code> named <code>message</code>:</p>
 
 - <p align="justify"><code>message.get_sender_id()</code>: the ID of the <code>VWActor</code> who sent the <code>BccMessage</code>.</p>
-- <p align="justify"><code>message.get_content()</code>: the <code>BccMessage</code> content, which can be any of the following: <code>Union[int, float, str, bytes, list, tuple, dict]</code>.</p>
+- <p align="justify"><code>message.get_content()</code>: the <code>BccMessage</code> content as a <code>MessageContentType</code> object.</p>
+
+<p align="justify">
+In particular, <code>MessageContentType</code> is a type alias for a <code>Union</code> of the following:</p>
+
+- <p align="justify"><code>MessageContentSimpleType</code></p>
+- <p align="justify"><code>bytes</code></p>
+- <p align="justify">A <code>list</code> of <code>MessageContentType</code> elements</p>
+- <p align="justify">A <code>dict</code> from <code>MessageContentSimpleType</code> keys to <code>MessageContentType</code> elements</p>
+
+<p align="justify">
+<code>MessageContentSimpleType</code> is a type alias for a <code>Union</code> of the following:</p>
+
+- <p align="justify"><code>int</code></p>
+- <p align="justify"><code>float</code></p>
+- <p align="justify"><code>str</code></p>
+- <p align="justify"><code>bool</code></p>
+
+<p align="justify">The definition of <code>MessageContentType</code> is intentionally recursive, in order to allow for complex messages.</p>
 
 ## Code Example
 
@@ -147,12 +165,12 @@ A <code>VWActor</code> may receive many messages in a single cycle, but will onl
 
 def revise(self):
     # You should probably do something with the observation.
-    self.get_latest_observation().get_center().if_present(lambda l: print("Center: {}".format(l)))
-    self.get_latest_observation().get_left().if_present(lambda l: print("Left: {}".format(l)))
-    self.get_latest_observation().get_right().if_present(lambda l: print("Right: {}".format(l)))
-    self.get_latest_observation().get_forward().if_present(lambda l: print("Forward: {}".format(l)))
-    self.get_latest_observation().get_forwardleft().if_present(lambda l: print("Forward-Left: {}".format(l)))
-    self.get_latest_observation().get_forwardright().if_present(lambda l: print("Forward-Right: {}".format(l)))
+    self.get_latest_observation().get_center().if_present(lambda l: print(f"Center: {l}"))
+    self.get_latest_observation().get_left().if_present(lambda l: print(f"Left: {l}"))
+    self.get_latest_observation().get_right().if_present(lambda l: print(f"Right: {l}"))
+    self.get_latest_observation().get_forward().if_present(lambda l: print(f"Forward: {l}"))
+    self.get_latest_observation().get_forwardleft().if_present(lambda l: print(f"Forward-Left: {l}"))
+    self.get_latest_observation().get_forwardright().if_present(lambda l: print(f"Forward-Right: {l}"))
 
     # You should probably do something with the messages.
     for message in self.get_latest_received_messages():
