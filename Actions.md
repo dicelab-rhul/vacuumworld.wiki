@@ -35,18 +35,26 @@ def decide(self) -> Iterable[VWAction]:
 - <p align="justify"><code>VWSpeakAction(message: MessageContentType, recipients: Iterable[str], sender_id: str)</code>: it sends a <code>BccMessage</code> wrapping the content of <code>message</code> to one or more <code>VWActor</code> instances within the <code>VWEnvironment</code>. It requires a set of recipient IDs and some content. If <code>recipients</code> is an empty <code>List</code>, the message will be broadcasted to each <code>VWActor</code> in the <code>VWEnvironemnt</code> whose ID does not match the sender's ID.</p>
 - <p align="justify"><code>VWBroadcastAction(message: MessageContentType, sender_id: str)</code>: equivalent to a <code>VWSpeakAction</code> with an empty <code>List</code> of recipients.</p>
 
+### Message content
 <p align="justify">
-<code>MessageContentType</code> is a type alias for a union of the following></p>
+<code>MessageContentType</code> is a type alias for a <code>Union</code> of the following:</p>
 
-- <p align="justify"></p>
-- <p align="justify"></p>
-- <p align="justify"></p>
-- <p align="justify"></p>
-- <p align="justify"></p>
-- <p align="justify"></p>
-- <p align="justify"></p>
-- <p align="justify"></p>
+- <p align="justify"><code>MessageContentSimpleType</code></p>
+- <p align="justify"><code>bytes</code></p>
+- <p align="justify">A <code>list</code> of <code>MessageContentType</code> elements</p>
+- <p align="justify">A <code>dict</code> from <code>MessageContentSimpleType</code> keys to <code>MessageContentType</code> elements</p>
 
+<p align="justify">
+<code>MessageContentSimpleType</code> is a type alias for a <code>Union</code> of the following:</p>
+
+- <p align="justify"><code>int</code></p>
+- <p align="justify"><code>float</code></p>
+- <p align="justify"><code>str</code></p>
+- <p align="justify"><code>bool</code></p>
+
+<p align="justify">The definition of <code>MessageContentType</code> is intentionally recursive, in order to allow for complex messages.</p>
+
+### Multiple actions per cycle
 <p align="justify">
 An agent is able to send a single <code>BccMessage</code> (with 1 or more recipients) per cycle (via <code>VWSpeakAction</code> or <code>VWBroadcastAction</code>), and perform a single physical <code>VWAction</code> (any other action) per cycle. An example of the <code>decide()</code> method is given below.</p>
 
@@ -59,7 +67,7 @@ def decide(self) -> Iterable[VWAction]:
     # Assuming `self.__is_dirty()` is defined somewhere.
     if self.__is_dirty(coord=VWCoord(1,3)):
         # The IDs of other agents must be discovered via `VWObservation`. The ones below are just placeholders (i.e, this example won't work like this).
-        return [VWSpeakAction(message="Location {} has {} dirt on it.".format(VWCoord(1,3), VWColour.Orange), recipients=["Agent1", "Agent2"], sender_id=self.get_own_id())]
+        return [VWSpeakAction(message=f"Location {VWCoord(1,3)} has {VWColour.Orange} dirt on it.", recipients=["Agent1", "Agent2"], sender_id=self.get_own_id())]
     else:
         return [VWBroadcastAction(message="Hello World!", sender_id=self.get_own_id())]
 ```
@@ -73,7 +81,7 @@ def decide(self) -> Iterable[VWAction]:
     # Assuming the method `__should_clean()` is defined somewhere.
     if self.__should_clean():
         # One physical and one communicative action at most.
-        return [VWCleanAction(), VWBroadcastAction(message="I am going to clean some dirt at {}.".format(VWCoord(2,4)), sender_id=self.get_own_id())]
+        return [VWCleanAction(), VWBroadcastAction(message=f"I am going to clean some dirt at {VWCoord(2,4)}.", sender_id=self.get_own_id())]
     # Assuming the method `__should_move()` is defined somewhere.
     elif self.__should_move():
         return [VWMoveAction()]
