@@ -5,6 +5,7 @@ At the beginning of each environment cycle an agent agent will <code>perceive()<
 
 ## General <code>VWActorMindSurrogate</code> API
 
+- <p align="justify"><code>self.get_own_appearance()</code>: returns the <code>VWActorAppearance</code> of the <code>VWActor</code> this surrogate mind if part of.</p>
 - <p align="justify"><code>self.get_own_id()</code>: returns the <code>str</code> ID of the <code>VWActor</code> this surrogate mind if part of.</p>
 - <p align="justify"><code>self.get_own_colour()</code>: returns the <code>VWColour</code> of the <code>VWActor</code> this surrogate mind is part of.</p>
 - <p align="justify"><code>self.get_own_orientation()</code>: returns the <code>VWOrientation</code> of the <code>VWActor</code> this surrogate mind is part of.</p>
