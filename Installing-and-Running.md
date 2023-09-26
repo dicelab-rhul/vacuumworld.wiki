@@ -7,6 +7,8 @@
 <p align="justify">
 VacuumWorld requires at minimum <code>Python 3.10+</code> (preferrably <code>Python 3.11+</code>) on a compatible <code>GNU/Linux OS</code>. Unfortunately, all versions of <code>Microsoft Windows</code> and <code>macOS</code> are unsupported at the moment (see <a href="https://github.com/dicelab-rhul/vacuumworld/issues/121">this issue</a>). The compatibility with any version of any other OS is currently unknown and untested.</p>
 
+<p align="justify">On Windows 10 (Build 19041 and higher) or above, it is possible to install the <a href"https://learn.microsoft.com/en-us/windows/wsl/install">Windows Subsytem for Linux (WSL)</a>, and subsequently install and run VacuumWorld from there.</p>
+
 <p align="justify">
 Please do <b>NOT</b> run <code>pip install vacuumworld</code>, as that command will install an obsolete and unstable version.</p>
 
