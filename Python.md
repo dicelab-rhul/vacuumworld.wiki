@@ -10,7 +10,7 @@ For an introduction on type hints, read <a href="https://docs.python.org/3/libra
 ## Live debugging with IPython
 
 <p align="justify">
-For debugging purposes, it is sometimes convenient to be able to access the entire state of the program (e.g., to check the value of the local variables) at specific points of the code. It is possible to do so thanks to `IPython`.</p>
+For debugging purposes, it is sometimes convenient to be able to access the entire state of the program (e.g., to check the value of the local variables) at specific points of the code. It is possible to do so thanks to <code>IPython</code>.</p>
 
 ```python
 from IPython import embed
