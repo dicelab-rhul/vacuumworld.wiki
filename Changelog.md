@@ -1,13 +1,14 @@
-# Version 4.3.0
+# Version 4.3.3
 ## Status
 
 <p align="justify">Available on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/main">main</a> branch. New features for future versions (as well as bugfixes) are being developed on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/dev">dev</a> branch.</p>
 
 ## Changes
 * <p align="justify">Improved type hints.</p>
-* <p align="justify">Updated <code>pystarworldsturbo</code> version to <code>1.2.2</code>.</p>
-* <p align="justify">Updated <code>pyjoptional</code> version to <code>1.1.0</code>.</p>
+* <p align="justify">Updated <code>pystarworldsturbo</code> version to <code>1.2.3</code>.</p>
+* <p align="justify">Updated <code>pyjoptional</code> version to <code>1.1.1</code>.</p>
 * <p align="justify">Removed support for Python 3.9.</p>
+* <p align="justify">Added <code>pymonitors</code> as a backup to look for available displays.</p>
 
 # Version 4.2.9
 ## Status
