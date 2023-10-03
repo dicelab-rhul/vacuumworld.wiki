@@ -1,7 +1,15 @@
-# Version 4.3.3
+# Version 4.3.4
 ## Status
 
 <p align="justify">Available on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/main">main</a> branch. New features for future versions (as well as bugfixes) are being developed on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/dev">dev</a> branch.</p>
+
+## Changes
+* <p align="justify">Improved error messages.</p>
+
+# Version 4.3.3
+## Status
+
+**OBSOLETE** and **UNAVAILABLE**
 
 ## Changes
 * <p align="justify">Improved type hints.</p>
@@ -9,6 +17,15 @@
 * <p align="justify">Updated <code>pyjoptional</code> version to <code>1.1.1</code>.</p>
 * <p align="justify">Removed support for Python 3.9.</p>
 * <p align="justify">Added <code>pymonitors</code> as a backup to look for available displays.</p>
+
+# Version 4.3.0 ~ 4.3.2
+## Status
+
+**OBSOLETE** and **UNAVAILABLE**
+
+## Changes
+
+**N/A**
 
 # Version 4.2.9
 ## Status
