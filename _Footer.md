@@ -13,6 +13,7 @@
 * [[Teleoreactive Programming]]
 * [[General Tips|Tips]]
 * [[Python Tips|Python]]
+* [[Optimal Setup]]
 * [[Troubleshooting]]
 * [[Reporting Issues]]
 * [[Side Projects and Additional Resources]]
