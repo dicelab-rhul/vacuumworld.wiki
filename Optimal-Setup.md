@@ -32,6 +32,7 @@
 
 <p align="justify">When coupled with <a href="https://peps.python.org/pep-0483/">Type Hints</a>, Strict syntax checking and Sonarlint will warn you of most of the real and potential errors in your code, including, but not limited to:</p>
 
+* Referencing non-existent (or not yet imported) symbols.
 * Accessing non-existent attributes of objects.
 * Accessing attributes from potentially `None` objects.
 * Type mismatch in method arguments and variable assignings.
