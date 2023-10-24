@@ -15,7 +15,7 @@
 
 <p align="justify">You can install both of them in VSCode from the <code>Extensions</code> menu entry in the vertical bar on the left.</p>
 
-## Strict Syntax Checking and Import Auto Completion
+## Strict Syntax Checking and Auto Import Completion
 
 <p align="justify">In your project main directory create (if it does not already exist) a new directory, and name it <code>.vscode</code>. Inside that directory, create (if it does not already exist) a new file, and name it <code>settings.json</code>. Finally, add the following lines to that file:</p>
 
@@ -27,3 +27,15 @@
 ```
 
 <p align="justify"><b>IMPORTANT</b>: if there is already content in <code>settings.json</code>, just add the two relevant lines to the already existing lines within curly brackets.</p>
+
+### Advantages
+
+<p align="justify">When coupled with <a href="https://peps.python.org/pep-0483/">Type Hints</a>, Strict syntax checking and Sonarlint will warn you of most of the real and potential errors in your code, including, but not limited to:</p>
+
+* Accessing non-existent attributes of objects.
+* Accessing attributes from potentially `None` objects.
+* Type mismatch in method arguments and variable assignings.
+* Missing or non-compliant return statements.
+* Variables shadowing builtin symbols.
+* Too high <a href="https://www.sonarsource.com/docs/CognitiveComplexity.pdf">Cognitive Complexity</a> of methods.
+ 
