@@ -1,7 +1,25 @@
-# Version 4.3.4
+# Version 4.3.7
 ## Status
 
 <p align="justify">Available on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/main">main</a> branch. New features for future versions (as well as bugfixes) are being developed on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/dev">dev</a> branch.</p>
+
+## Changes
+
+* <p align="justify">Added a PyDoc.</p>
+
+# Version 4.3.5 ~ 4.3.6
+## Status
+
+**OBSOLETE** and **UNAVAILABLE**
+
+## Changes
+
+**N/A**
+
+# Version 4.3.4
+## Status
+
+**OBSOLETE** and **UNAVAILABLE**
 
 ## Changes
 * <p align="justify">Improved error messages.</p>
