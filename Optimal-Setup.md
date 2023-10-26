@@ -28,6 +28,20 @@
 
 <p align="justify"><b>IMPORTANT</b>: if there is already content in <code>settings.json</code>, just add the two relevant lines to the already existing lines within curly brackets.</p>
 
+### Default Interpreter Path
+
+<p align="justify">In order to maximise the utility of strict syntax checking, you can add a line forcing a default Python interpreter for your project to <code>settings.json</code>. Assuming your virtualenvs directory is <code>&lt;path-to-virtualenvs-dir&gt;</code>, and your virtual environment is named <code>vw4</code>, then edit <code>settings.json</code> like this:</p>
+
+```json
+{
+    "python.defaultInterpreterPath": "<path-to-virtualenvs-dir>/vw4/bin/python",
+    "python.analysis.typeCheckingMode": "strict",
+    "python.analysis.autoImportCompletions": true
+}
+```
+
+<p align="justify"><b>IMPORTANT</b>: please remember to replace <code>&lt;path-to-virtualenvs-dir&gt;</code> with the actual path of your virtualenvs directory.</p>
+
 ### Advantages
 
 <p align="justify">When coupled with <a href="https://peps.python.org/pep-0483/">Type Hints</a>, Strict syntax checking and Sonarlint will warn you of most of the real and potential errors in your code, including, but not limited to:</p>
