@@ -45,4 +45,5 @@ from vacuumworld.model.actions.vwturn_action import VWTurnAction
 ### Misc.
 ```python
 from vacuumworld.model.actor.mind.surrogate.vwactor_mind_surrogate import VWActorMindSurrogate
+from vacuumworld.model.environment.vwlocation import VWLocation
 ```
