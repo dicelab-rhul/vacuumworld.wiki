@@ -1,7 +1,17 @@
-# Version 4.3.7
+# Version 4.3.8
 ## Status
 
 <p align="justify">Available on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/main">main</a> branch. New features for future versions (as well as bugfixes) are being developed on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/dev">dev</a> branch.</p>
+
+## Changes
+
+* <p align="justify">Updated PyStarWorldsTurbo to version 1.2.8</p>
+* <p align="justify">Replaced <code>dict[str, Any]</code> with <code>dict[str, JSONValue]</code> when appropriate.</p>
+
+# Version 4.3.7
+## Status
+
+**OBSOLETE** and **UNAVAILABLE**
 
 ## Changes
 
