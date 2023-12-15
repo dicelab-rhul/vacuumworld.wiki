@@ -5,7 +5,7 @@
 
 ## Changes
 
-* <p align="justify">Updated PyStarWorldsTurbo to version 1.2.8</p>
+* <p align="justify">Updated PyStarWorldsTurbo to version 1.2.8.</p>
 * <p align="justify">Replaced <code>dict[str, Any]</code> with <code>dict[str, JSONValue]</code> when appropriate.</p>
 
 # Version 4.3.7
