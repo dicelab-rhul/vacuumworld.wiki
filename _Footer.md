@@ -11,7 +11,7 @@
 * [[Wall]]
 * [[Actions]]
 * [[Teleoreactive Programming]]
-* [[LLM API]]
+* [[LLM Integration]]
 * [[General Tips|Tips]]
 * [[Python Tips|Python]]
 * [[Optimal Setup]]
