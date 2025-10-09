@@ -16,6 +16,7 @@ A <code>VWAction</code> is an <code>Event</code> that may cause the <code>VWEnvi
 ```python
 # Imports are omitted in this example.
 
+@override
 def decide(self) -> Iterable[VWAction]:
     # Assuming the method `__can_move_ahead()` is defined somewhere.
     if self.__can_move_ahead():
@@ -63,6 +64,7 @@ An agent is able to send a single <code>BccMessage</code> (with 1 or more recipi
 ```python
 # Imports are omitted in this example.
 
+@override
 def decide(self) -> Iterable[VWAction]:
     # Assuming `self.__is_dirty()` is defined somewhere.
     if self.__is_dirty(coord=VWCoord(1,3)):
@@ -77,6 +79,7 @@ def decide(self) -> Iterable[VWAction]:
 ```python
 # Imports are omitted in this example.
 
+@override
 def decide(self) -> Iterable[VWAction]:
     # Assuming the method `__should_clean()` is defined somewhere.
     if self.__should_clean():
