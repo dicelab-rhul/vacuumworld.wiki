@@ -55,8 +55,6 @@ In [2]: i
 Out[2]: 'whatever'
 
 In [3]:
-
-
 ```
 
 <p align="justify">
