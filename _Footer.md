@@ -15,7 +15,6 @@
 * [[General Tips|Tips]]
 * [[Python Tips|Python]]
 * [[Optimal Setup]]
-* [[PyDoc]]
 * [[Troubleshooting]]
 * [[Reporting Issues]]
 * [[Side Projects and Additional Resources]]
