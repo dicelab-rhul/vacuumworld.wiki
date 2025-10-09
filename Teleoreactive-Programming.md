@@ -49,6 +49,7 @@ For VacuumWorld we update our beliefs via the <code>revise()</code> method. An e
 ```python
 # Imports are omitted in this example.
 
+@override
 def decide(self) -> Iterable[VWAction]:
     # Condition C_1.
     if not self.get_latest_observation().is_wall_immediately_ahead() and self.get_latest_observation().get_forward().or_else_raise().has_actor():
