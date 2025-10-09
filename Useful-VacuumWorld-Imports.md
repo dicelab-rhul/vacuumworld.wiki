@@ -7,6 +7,7 @@
 ```python
 from pyoptional.pyoptional import PyOptional
 ```
+We strongly recommend you use `PyOptional` as a wrapper for values that may be `None`.
 
 ## From `pystarworldsturbo`
 
@@ -45,5 +46,6 @@ from vacuumworld.model.actions.vwturn_action import VWTurnAction
 ### Misc.
 ```python
 from vacuumworld.model.actor.mind.surrogate.vwactor_mind_surrogate import VWActorMindSurrogate
+from vacuumworld.model.actor.mind.surrogate.vw_llm_actor_mind_surrogate import VWLLMActorMindSurrogate
 from vacuumworld.model.environment.vwlocation import VWLocation
 ```
