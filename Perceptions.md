@@ -164,6 +164,7 @@ A <code>VWActor</code> may receive many messages in a single cycle, but will onl
 ```python
 # Imports are omitted in this example
 
+@override
 def revise(self):
     # You should probably do something with the observation.
     self.get_latest_observation().get_center().if_present(lambda l: print(f"Center: {l}"))
