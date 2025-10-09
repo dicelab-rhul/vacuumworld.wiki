@@ -31,6 +31,10 @@ def some_function() -> str:
         s += "foo"
 
     return s
+
+
+if __name__ == "__main__":
+    some_function()
 ```
 
 <p align="justify">
@@ -40,9 +44,9 @@ In the example above, <code>embed()</code> causes the execution to pause, and an
 test@test~$ python3 test.py
 Give me the magic word
 whatever
-Python 3.11.5 (main, Aug 29 2023, 15:31:31) [GCC 13.2.0]
+Python 3.13.7 (main, Aug 20 2025, 22:17:40) [GCC 14.3.0]
 Type 'copyright', 'credits' or 'license' for more information
-IPython 8.14.0 -- An enhanced Interactive Python. Type '?' for help.
+IPython 8.35.0 -- An enhanced Interactive Python. Type '?' for help.
 
 In [1]: s
 Out[1]: 'bar'
@@ -51,6 +55,7 @@ In [2]: i
 Out[2]: 'whatever'
 
 In [3]:
+
 
 ```
 
