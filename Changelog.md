@@ -1,7 +1,18 @@
-# Version 4.3.8
+# Version 4.3.9
 ## Status
 
 <p align="justify">Available on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/main">main</a> branch. New features for future versions (as well as bugfixes) are being developed on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/dev">dev</a> branch.</p>
+
+## Changes
+
+* <p align="justify">Updated <code>pystarworldsturbo</code> version to <code>1.2.9</code>.</p>
+* <p align="justify">Updated <code>pyjoptional</code> version to <code>1.1.3</code>.</p>
+* <p align="justify">Implemented LLM integrations.</p>
+
+# Version 4.3.8
+## Status
+
+**OBSOLETE** and **UNAVAILABLE**
 
 ## Changes
 
