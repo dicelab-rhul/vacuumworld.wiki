@@ -70,9 +70,11 @@ class DefaultMind(ActorMindSurrogate):
     def __init__(self) -> None:
         super(DefaultMind, self).__init__()
 
+    @override
     def revise(self) -> None:
         # Do something.
 
+    @override
     def decide(self) -> Iterable[VWAction]:
         return [VWTurnAction(VWDirection.left)]
 
@@ -81,12 +83,14 @@ class OrangeMind(DefaultMind):
     def __init__(self) -> None:
         super(OrangeMind, self).__init__()
 
+    @override
     def revise(self) -> None:
         # Calling the parent `revise()` (may not be needed, depending on the circumstances, especially if the parent has no `revise()` method).
         DefaultMind.revise(self)
 
         print(self.get_latest_observation())
 
+    @override
     def decide(self) -> Iterable[VWAction]:
         return [VWTurnAction(VWDirection.right)]
 
