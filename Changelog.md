@@ -1,7 +1,16 @@
-# Version 4.4.0
+# Version 4.4.1
 ## Status
 
 <p align="justify">Available on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/main">main</a> branch. New features for future versions (as well as bugfixes) are being developed on the <a href="https://github.com/dicelab-rhul/vacuumworld/tree/dev">dev</a> branch.</p>
+
+## Changes
+* <p align="justify">Modernised the installation via pip.</p>
+* <p align="justify">Improved the auto-updater.</p>
+
+# Version 4.4.0
+## Status
+
+**OBSOLETE** and **UNAVAILABLE**
 
 ## Changes
 * <p align="justify">Enhanced the LLM integration with additional logging capabilities and a mandatory fallback in case of API error.</p>
