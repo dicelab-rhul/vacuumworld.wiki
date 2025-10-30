@@ -29,7 +29,7 @@ A <code>VWActor</code> can only observe at most a 3x2, or 2x3 area (depending on
 
 ### Wall API
 
-<p align="justify">See <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Wall">Wall API</a>.</p>
+<p align="justify">See <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Wall">Wall API</a>. Use this API for everything related to the borders of the grid (e.g., grid size, walls, etc.)</p>
 
 ### `VWObservation` API 
 
