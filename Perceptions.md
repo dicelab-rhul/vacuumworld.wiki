@@ -27,6 +27,10 @@ A <code>VWActor</code> can only observe at most a 3x2, or 2x3 area (depending on
 <p align="justify">
 <b>IMPORTANT</b>: do not assume a <code>VWActor</code> is always able to observe a 3x2 or 2x3 area! Think what happens when a <code>VWActor</code> is close to an edge or a corner of the <code>VWEnvironment</code>.</p>
 
+### Wall API
+
+<p align="justify">See <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Wall">Wall API</a>.</p>
+
 ### `VWObservation` API 
 
 <p align="Justify">
@@ -75,12 +79,6 @@ It is possible to access the <code>x</code> and <code>y</code> values from a <co
 
 - <p align="justify"><code>coordinate.get_x()</code>: an <code>int</code> representing the <code>x</code> coordinate.</p>
 - <p align="justify"><code>coordinate.get_y()</code>: an <code>int</code> representing the <code>y</code> coordinate.</p>
-
-
-### Wall API
-
-<p align="justify">See <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Wall">Wall API</a>.</p>
-
 
 ### `VWActorAppearance` API
 
