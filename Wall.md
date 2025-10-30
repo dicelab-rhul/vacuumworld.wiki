@@ -35,7 +35,7 @@ For general tasks that do not require fine-grained inspection of <code>VWLocatio
 
 ## Wall API for <code>VWLocation</code>
 
-<p align="justify">For tasks requiring a more fin-grained inspection of <code>VWLocation</code> instances, <code>VWLocation</code> exposes a list of methods that allow for detailed queries about the wall. In addition to the generic <code>get_wall_info()</code> explained <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Perceptions#vwlocation-api">here</a>, the API is as follows. Suppose a <code>VWLocation</code> named <code>location</code>:</p>
+<p align="justify">For tasks requiring a more fine-grained inspection of <code>VWLocation</code> instances, each <code>VWLocation</code> exposes a list of methods that allow for detailed queries about the wall. In addition to the generic <code>get_wall_info()</code> explained <a href="https://github.com/dicelab-rhul/vacuumworld/wiki/Perceptions#vwlocation-api">here</a>, the API is as follows. Suppose a <code>VWLocation</code> named <code>location</code>:</p>
 
 - <p align="justify"><code>location.has_wall_on_north()</code>: <code>True</code> if <code>location</code> has a wall on its northern side, <code>False</code> otherwise.</p>
 - <p align="justify"><code>location.has_wall_on_south()</code>: <code>True</code> if <code>location</code> has a wall on its southern side, <code>False</code> otherwise.</p>
